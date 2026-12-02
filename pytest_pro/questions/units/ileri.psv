@@ -1,0 +1,35 @@
+# Arama · 164–168
+Karışık yoklama listesindeki adları baştan tek tek karşılaştıran yöntem nedir?|doğrusal arama/sıralı arama/lineer arama|Elemanlar sırayla incelenir.
+Artan sıralı dizide ortadaki değer hedeften küçükse ikili arama hangi yarıda sürer?|sağ/sağ yarı/sağ taraf|Daha büyük değerler sağdadır.
+İkili arama sıralanmamış her listede doğru sonucu garanti eder.|Y|Yarının elenmesi sıralamaya dayanır.
+Baştan doğrusal aramada hedef ilk kez beşinci konumda bulunuyorsa kaç eleman incelenir?|5|Hedef dahil ilk beş eleman karşılaştırılır.
+Aranan değer listede yoksa da arama sonlanabilmelidir.|D|Aday kalmaması bir bitiş durumudur.
+Artan sıralı 3, 6, 9, 12, 15 listesinde ikili aramanın ilk baktığı değer nedir?|9|Ortadaki üçüncü eleman dokuzdur.
+Doğrusal arama için önce listeyi sıralamak zorunludur.|Y|Tek tek kontrol sıralanmamış listede de çalışır.
+# Sıralama · 169–176
+Komşu çiftleri karşılaştırıp sırası yanlış olanları takas eden yöntem nedir?|kabarcık sıralaması/kabarcık sıralama/bubble sort|Her geçişte komşu çiftlere bakılır.
+Sırasız bölümde en küçüğü bulup bu bölümün başına yerleştiren yöntem nedir?|seçerek sıralama/seçmeli sıralama/selection sort|Her turda uygun eleman seçilir.
+Sıralı kartların arasına yeni kartı uygun konumda yerleştirmek hangi yönteme benzer?|eklemeli sıralama/ekleme sıralaması/insertion sort|Sıralı bölüm eklemelerle büyür.
+İki sıralı alt listeyi sıralarını koruyarak birleştirme hangi sıralamanın temel adımıdır?|birleştirme sıralaması/birleştirmeli sıralama/merge sort|Alt sonuçlar birleştirilir.
+Hızlı sıralamada bölümlere ayırma için seçilen referans değere ne denir?|pivot/pivot değer|Elemanlar pivota göre bölümlenir.
+7, 2, 5 listesine artan sıra için soldan sağa bir tam kabarcık geçişi uygulanıyor. Son konuma hangi değer gelir?|7|Yedi önce ikiyle, sonra beşle yer değiştirir.
+Artan seçerek sıralamanın ilk turunda 8, 4, 6, 1 listesinin başına hangi değer gelir?|1|Listenin en küçük sayısı seçilir.
+Sıralama aynı değere sahip iki kayıttan birini zorunlu olarak siler.|Y|Sıralama elemanların sayısını korur.
+Eklemeli sıralamada o ana kadar işlenen bölüm sıralı tutulur.|D|Yeni değer bu bölümde uygun konuma yerleşir.
+# Algoritma türleri · 177–180
+Bir işlevin daha küçük bir girdiyle kendisini çağırması hangi yaklaşımdır?|özyineleme/öz yineleme/rekürsiyon|Aynı işlem daha küçük problemde uygulanır.
+Özyinelemede durma koşuluna hiç ulaşılmaması çözümün tamamlanmasını engelleyebilir.|D|Çağrılar bitiş durumuna ilerlemelidir.
+Bir problemi bağımsız parçalara ayırıp çözümlerini birleştiren yaklaşım nedir?|böl ve yönet/böl ve fethet|Parçalar ayrı ayrı çözülür.
+Tekrarlanan alt problemlerin çözümlerini saklayıp yeniden kullanan yöntem nedir?|dinamik programlama|Aynı ara sonuç yeniden hesaplanmaz.
+Her adımda o an için en avantajlı seçimi yapan yaklaşım nedir?|açgözlü/açgözlü algoritma/açgözlü yaklaşım|Seçim yerel kazanca dayanır.
+Açgözlü seçim her problemde en iyi toplam sonucu garanti eder.|Y|Yerel seçim sonraki seçenekleri kısıtlayabilir.
+# Popüler uygulamalar · 181–182
+Müzik önerilerinde önceki dinlemelerin kullanılması kişiselleştirmeye örnektir.|D|Öneriler kullanıcının geçmişine dayanır.
+En kısa mesafeli yol trafik yoğunken de mutlaka en hızlı yoldur.|Y|Hız ve trafik de seyahat süresini etkiler.
+Arama sonuçlarını ilgililik puanına göre dizmek hangi temel işlemdir?|sıralama|Sonuçlar puana göre sıraya konur.
+# Veri madenciliği, şifreleme ve yapay sinir ağları · 183–188
+Alışveriş kayıtlarında birlikte alınan ürün örüntülerini bulma hangi alana örnektir?|veri madenciliği|Veri kümesindeki ilişkiler keşfedilir.
+İki olayın sıkça birlikte görülmesi birinin diğerine neden olduğunu tek başına kanıtlar.|Y|Birlikte görülme nedensellik kanıtı değildir.
+Mesajı bir anahtarla yetkisiz kişiler için okunması güç hâle getirme işlemine ne denir?|şifreleme|Açık metin anahtarla dönüştürülür.
+Aynı gizli anahtar hem şifrelemede hem çözmede kullanılıyorsa sistem simetrik mi asimetrik mi?|simetrik/simetrik şifreleme|İki işlem ortak anahtarı kullanır.
+Yapay sinir ağının eğitimi sırasında bağlantı ağırlıkları değişebilir.|D|Öğrenme hatalara göre ağırlık ayarlamayı içerebilir.

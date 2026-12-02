@@ -1,0 +1,26 @@
+# Operatörler ve değişkenler · 84–90
+Python'da iki değeri eşitlik açısından karşılaştıran operatörü yaz.|==|Tek eşittir atama, çift eşittir karşılaştırma yapar.
+Çarpma ile toplama aynı ifadede yer aldığında parantez işlem sırasını değiştirebilir.|D|Parantez içi önce değerlendirilir.
+İkiye bölümünden kalan sıfır olan tam sayı çift mi tek mi adlandırılır?|çift|Sayı ikiye kalansız bölünür.
+Bir değişkene yeni değer atamak eski değeri aynı değişkende korur.|Y|Değişken artık yeni değeri gösterir.
+Python'da toplam ve Toplam aynı değişken adıdır.|Y|Büyük ve küçük harf ayırt edilir.
+# Veri türleri · 91–93
+Kart numarasındaki baştaki sıfırları korumak için metin türü kullanılabilir.|D|Metin gösterimi baştaki sıfırları korur.
+Açık veya kapalı durumunu temsil eden iki değerli türün Python adı nedir?|bool|Mantıksal tür True ve False değerlerini alır.
+Python'da 12.5 sabitinin tür adı nedir?|float|Noktalı bu sabit kayan noktalı sayıdır.
+# Veri türlerini kullanma · 93–101
+Bir bayt kaç bittir?|8|Bir bayt sekiz ikili basamaktan oluşur.
+input ile klavyeden alınan 12 dönüştürülmeden önce hangi Python türündedir?|str|input metin döndürür.
+Tam sayıyı metne dönüştüren yerleşik Python işlevinin adı nedir?|str/str()|str değerin metin gösterimini verir.
+Metin olan '04' tam sayıya çevrilip yazdırılınca baştaki sıfır görünür.|Y|Tam sayı dört olarak yazdırılır.
+# Karar yapıları · 102–109
+Python'da if koşulu yanlış olduğunda başka koşul sınamadan alternatif bloğu başlatan sözcük nedir?|else|else önceki koşullar sağlanmayınca çalışır.
+Bir if-elif-else zincirinde seçilen daldan sonraki tüm elif dalları da çalışır.|Y|Yalnızca ilk uygun dal yürütülür.
+Python'da aynı bloğa ait satırları göstermek için ne kullanılır?|girinti/girintileme|Blok gövdesi aynı düzeyde girintilenir.
+# Döngü yapıları · 110–114
+Koşul doğru kaldığı sürece tekrarı sağlayan Python anahtar sözcüğü nedir?|while|while her tur başında koşulu denetler.
+while koşulu ilk kontrolde yanlışsa gövde kaç kez çalışır?|0|Koşul gövdeye girilmeden sınanır.
+Bir sayaç her turda mutlaka birer artmalıdır.|Y|Algoritma farklı bir adım büyüklüğü kullanabilir.
+# Döngü ve karar · 115–117
+Yalnızca başarılı öğrencileri saymak için her öğrencinin puanına koşul uygulanabilir.|D|Döngü öğrencileri gezer, koşul sayılacak olanları belirler.
+Beş kayıttan ikisi koşulu sağlıyor. Sıfırdan başlayan sayaç yalnızca koşul sağlandığında bir artarsa son değeri nedir?|2|İki kayıt birer artışa neden olur.

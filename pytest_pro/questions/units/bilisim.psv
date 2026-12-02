@@ -1,0 +1,32 @@
+# Temel kavramlar · 14–15
+Sensörün kaydettiği tek bir sıcaklık ölçümüne henüz yorumlanmadan ne ad verilir?|veri|Ölçüm ham veridir.
+Bir haftanın ölçümlerinden en sıcak günü belirlemek bilgi üretmeye örnektir.|D|Veriler karşılaştırılmış ve anlamlandırılmıştır.
+Kütüphane barkod okuyucusu yazılım mı donanım mı?|donanım|Okuyucu fiziksel bir aygıttır.
+Kütüphanedeki ödünç takip programı donanımdır.|Y|Program, aygıtta çalışan komutlardan oluşur.
+# Araçlar · 16–17
+Kâğıda çizilen bir krokiyi bilgisayara görüntü olarak aktaran masaüstü aygıtın adı nedir?|tarayıcı|Tarayıcı fiziksel belgeyi sayısallaştırır.
+Dokunmatik ekran giriş ve çıkış birimi olarak kullanılabilir.|D|Dokunuşu algılar ve görüntü gösterir.
+Mikrofona konuşmak ses verisi açısından giriş mi çıkış mı sağlar?|giriş|Ses bilgisayara aktarılır.
+Yalnızca RAM'de bulunan kaydedilmemiş bir çizim enerji kesilince korunur.|Y|RAM geçici bellektir.
+# Cihazların gelişimi · 18–23
+Bir mekanik hesap makinesinin toplama yapabilmek için internete bağlanması gerekir.|Y|Mekanik parçalar ağ bağlantısı olmadan hesap yapar.
+Taşınabilir bilgisayarlar farklı yerlerde çalışmayı kolaylaştırır.|D|Bilgisayar çalışma yerine taşınabilir.
+Her yeni cihaz, yapacağı görev ne olursa olsun eski cihazdan daha uygundur.|Y|Gereksinimler, maliyet ve çalışma koşulları da önemlidir.
+# Gelişimi etkileyen olaylar · 24–26
+Çok sayıda devre elemanının tek bir yongaya yerleştirilmesi bilgisayarları küçültmeyi kolaylaştırır.|D|Tümleşik devreler aynı alana daha fazla bileşen sığdırır.
+Cihazların birbirleriyle veri alışverişi için bağlandığı sisteme ne ad verilir?|ağ/bilgisayar ağı|Ağ, bağlı cihazlar arasında iletişim sağlar.
+Aynı donanım yeni yazılımla farklı bir görevi yerine getirebilir.|D|Donanımın desteklediği işlemler değişik amaçlarla programlanabilir.
+# Kullanım alanları · 27–29
+Toprak nemine göre sulama yapan bir çiftlik hangi sektörde bilişim kullanır?|tarım/tarım sektörü|Sensör sonuçları tarımsal üretimi yönlendirir.
+Bir hekimin uzaktan hasta takibi hangi hizmet alanına girer?|sağlık/sağlık hizmetleri|Hasta takibi sağlık hizmetidir.
+Ders arşivine evden erişmek uzaktan eğitime örnektir.|D|Öğrenci ve öğrenme kaynağı aynı yerde olmak zorunda değildir.
+Otobüslerin konum bilgisi durakta tahmini bekleme süresini hesaplamada kullanılamaz.|Y|Güncel konum, güzergâh ve hız tahmin yapmayı sağlar.
+# Olumlu ve olumsuz yönler · 30–32
+Ekran okuyucu, metni seslendirerek erişilebilirliği mi yoksa depolama kapasitesini mi artırır?|erişilebilirliği/erişilebilirlik|Bilgi farklı bir duyusal kanaldan sunulur.
+Her öğrencinin aynı hızda interneti olduğunu varsaymak dijital uçurumu göz ardı eder.|D|Cihaz ve bağlantı olanakları eşit olmayabilir.
+Konum etiketli bir fotoğraf paylaşmak gizlilik riski doğurabilir.|D|Paylaşım kişinin nerede olduğunu gösterebilir.
+Bir haberin çok paylaşılması doğruluğunu tek başına kanıtlar.|Y|Kaynak ve dayanak kontrol edilmelidir.
+# Teknolojik gelişmeleri takip etme · 33–35
+Bir yetişkinin mesleği boyunca yeni beceriler edinmesine hangi öğrenme yaklaşımı denir?|yaşam boyu öğrenme/hayat boyu öğrenme|Öğrenme okuldan sonra da sürer.
+Bir uygulamanın sürüm notlarına bakmak ders etkinliğinde neyin değişeceğini öngörmeye yardım eder.|D|Sürüm notları işlevlerdeki değişiklikleri açıklar.
+Teknolojik gelişmeleri izlemek yeni çıkan her cihazı satın almayı gerektirir.|Y|Yeni gelişmeler ürün satın alınmadan da öğrenilebilir.

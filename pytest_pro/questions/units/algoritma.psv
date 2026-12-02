@@ -1,0 +1,40 @@
+# Problemi tanımlama · 42–44
+Bir okulun tüm ders programında öğretmen, derslik ve saat kısıtlarının etkileşmesi problemi basit mi karmaşık mı yapar?|karmaşık/karmaşık problem|Bir karar diğer yerleştirmeleri etkiler.
+Servis gecikmesinin hangi durakta başladığını saptamak problemi tanımlamaya katkı sağlar.|D|Gecikmenin ortaya çıktığı koşullar belirginleşir.
+Bir çözümün başarısını değerlendirmek için hedefin belirsiz olması yararlıdır.|Y|Sonuç belirli bir hedefle karşılaştırılır.
+# Çözüm gereksinimleri · 45–49
+Bir gezi bütçesini sadece kişi sayısıyla hesaplamak her zaman mümkündür.|Y|Ücretler veya maliyet bilgisi de gerekir.
+Bir proje için “iki saati aşmayacak” koşulu hedef mi kısıt mı belirtir?|kısıt/kısıtlama|İşlem süresine üst sınır konur.
+Büyük bir görevi alt görevlere ayırmak çözümü kolaylaştırabilir.|D|Parçalar ayrı ayrı ele alınabilir.
+# Girdi, işlem ve çıktı · 50–52
+Bilet ücreti ve kişi sayısını alan bir sistemde birim ücret hangi aşamaya aittir?|girdi/giriş|Dışarıdan sağlanan bir değerdir.
+Dikdörtgenin iki kenarını çarpma, girdi-işlem-çıktı modelinde hangi aşamadır?|işlem|Veri üzerinde hesap yapılır.
+Gezi için hesaplanan toplam tutarın gösterilmesi hangi aşamadır?|çıktı/çıkış|Sonuç kullanıcıya sunulur.
+# Algoritma kavramı · 53–55
+“Biraz bekle” komutunu iki kişi farklı süreler olarak yorumluyor. Bu komutun hangi kusurudur?|belirsizlik/açık olmama|Bekleme süresi kesin tanımlanmamıştır.
+Bir algoritma mutlaka bir programlama dilinde yazılır.|Y|Doğal dille de açık adımlar belirtilebilir.
+Sürekli aynı adıma dönen ve bitmeyen bir çözüm sonluluk özelliğini sağlar.|Y|Sonlu bir çözüm bitişe ulaşır.
+# Algoritma yapıları · 56–58
+Adı al, kartı oluştur, kartı göster. Adımların hep bu sırada işlenmesi hangi yapıdır?|sıralı yapı/sıralı/doğrusal yapı|Dallanma ya da tekrar yoktur.
+Yaşa bakıp iki farklı ücretten birini seçmek hangi yapıyı gerektirir?|karar/karar yapısı/seçim/koşul|Koşul izlenecek yolu belirler.
+Kutuda fiş kaldığı sürece bir fiş oku. Bu tekrar yapısına ne denir?|döngü/tekrar/döngü yapısı|İşlem koşula bağlı yinelenir.
+# Programlama ve diller · 59–61
+Bir çözümü bilgisayarın uygulayabileceği komutlara dönüştürme işi nedir?|programlama/kodlama|Çözüm bir dilin komutlarıyla ifade edilir.
+Aynı algoritma farklı dillerle gerçekleştirilebilir.|D|Çözüm mantığı seçilen dilin yazımından bağımsızdır.
+Yüksek seviyeli diller genellikle makine kodundan daha kolay okunur.|D|Komutları donanım ayrıntılarını soyutlar.
+# Akış diyagramları · 62–64
+Okların yönünü değiştirmek diyagramın işlem sırasını değiştirebilir.|D|Oklar sonraki adımı gösterir.
+Bir diyagramın çizilmiş olması her girdide doğru çalıştığını kanıtlar.|Y|Davranışı test edilmelidir.
+# Diyagram elemanları · 65–71
+Koşula göre iki yoldan birini seçmek için hangi geometrik şekil kullanılır?|eşkenar dörtgen/baklava dilimi|Karar kutusundan koşula göre dallar çıkar.
+Toplamı ikiyle çarpma işlemini gösteren standart kutunun şekli nedir?|dikdörtgen|Hesaplama işlem kutusunda gösterilir.
+Genel giriş-çıkış kutusunun geometrik şekli nedir?|paralelkenar|Paralelkenar veri girişini veya çıkışını belirtir.
+Ok uçları diyagramda yalnız süsleme görevi görür.|Y|Yürütmenin yönünü gösterirler.
+# Akış diyagramı okuma · 72–74
+Karar kutusunda “kalan koltuk sıfır mı?” soruluyor. Üç koltuk varsa hangi çıkış izlenir?|hayır|Üç sıfıra eşit değildir.
+Sayaç 2 ile başlıyor, 1 artırılıyor ve yazdırılıyor. Hangi sayı görünür?|3|Yazdırma artırmadan sonra gelir.
+Bir kararın evet çıkışı sona gidiyorsa hayır çıkışı da doğrudan sona bağlanmalıdır.|Y|Her dal farklı adımlara gidebilir.
+# Akış diyagramı tasarlama · 75–77
+İki giriş değerinin ortalamasını hesaplamadan önce bu değerler alınmalıdır.|D|İşlem girdilere dayanır.
+Uyarı yalnızca stok sıfırsa gösterilecek. Bu iki durumu ayırmak için hangi kutu gerekir?|karar/karar kutusu/koşul|Stok koşulu sonraki adımı belirler.
+Koşulu etkileyen hiçbir değerin değişmediği bir döngü bazı girdiler için hiç bitmeyebilir.|D|Koşul başlangıçtaki doğruluk değerini koruyabilir.

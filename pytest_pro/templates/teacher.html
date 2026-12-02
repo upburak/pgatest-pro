@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}PGA Test Pro - Öğretmen Paneli{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/teacher.js') }}" defer></script>{% endblock %}
+{% block subheading %}Öğretmen paneli{% endblock %}
+{% block header_right %}
+  <div id="top-tools" class="top-tools hidden">
+    <span id="open-state" class="badge"></span>
+    <button id="btn-toggle-open" type="button" class="btn sm"></button>
+    <button id="btn-logout" type="button" class="btn sm">Çıkış</button>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <!-- ŞİFRE -->
+  <div id="login-stage" class="center-stage">
+    <div class="window single">
+      <form id="login" class="pane">
+        <h2>Öğretmen girişi</h2>
+        <p class="pane-note">Şifre, <code>server.py</code> çalıştırıldığında konsolda yazar.</p>
+        <label class="field">Şifre
+          <input type="password" id="pw" autocomplete="current-password">
+        </label>
+        <div id="login-err" class="err" role="alert"></div>
+        <button class="btn primary block" type="submit">Giriş yap</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PANEL: öğrenciler | sınıf özeti ya da öğrenci ayrıntısı | adres ve ayarlar -->
+  <div id="panel" class="ide hidden">
+    <nav class="files" aria-label="Sınavlar ve öğrenciler">
+      <div id="sessions-view">
+        <p class="files-head">Sınavlar</p>
+        <div id="session-list"></div>
+        <div class="files-foot">
+          <button id="btn-csv-all" type="button" class="btn sm">Tümünü Excel'e al</button>
+          <button id="btn-clear" type="button" class="btn sm danger">Tüm kayıtları sil</button>
+        </div>
+      </div>
+      <div id="students-view" class="hidden">
+        <button id="btn-back" type="button" class="back-link">← Tüm sınavlar</button>
+        <p id="session-name" class="files-title"></p>
+        <div class="files-tools">
+          <input type="search" id="search" placeholder="Ad veya no ara" aria-label="Öğrenci ara">
+        </div>
+        <div id="tiles" aria-live="off"></div>
+      </div>
+    </nav>
+
+    <section class="editor">
+      <div class="tabs">
+        <button id="tab-overview" type="button" class="tab active">sinav_ozeti.txt</button>
+        <span id="tab-detail" class="tab hidden"><span id="tab-detail-name"></span>
+          <button id="m-close" type="button" class="btn sm subtle" aria-label="Öğrenci ayrıntısını kapat">✕</button></span>
+      </div>
+      <div id="pick" class="doc"><div class="doc-inner welcome-doc">
+        <h2>Soldan bir sınav seç</h2>
+        <p>Sınavı her açışınız ayrı bir sınav olarak listelenir; en yenisi en üstte. Bir sınava tıklayınca öğrencileri,
+          istatistikleri ve konu analizi açılır.</p>
+        <p class="muted">Henüz sınav yoksa: sağdaki ayarlardan başlığı yazıp <b>Sınavı aç</b>'a basın ve adresi ya da
+          QR kodu öğrencilerle paylaşın. İlk öğrenci girdiğinde sınav listede görünür.</p>
+      </div></div>
+      <div id="overview" class="doc hidden"><div class="doc-inner">
+        <div class="row between">
+          <div>
+            <h2 id="ov-title"></h2>
+            <p id="ov-meta" class="muted"></p>
+          </div>
+          <div class="row">
+            <button id="btn-csv" type="button" class="btn sm">Excel için indir</button>
+            <button id="btn-delete-session" type="button" class="btn sm danger">Bu sınavı sil</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><p>Sınavı bitiren</p><b id="s-done">0</b></div>
+          <div class="stat"><p>Şu an sınavda</p><b id="s-live">0</b></div>
+          <div class="stat"><p>Sınıf ortalaması</p><b id="s-avg">—</b></div>
+          <div class="stat"><p>50 ve üstü alan</p><b id="s-pass">—</b></div>
+        </div>
+        <div>
+          <h3>Konu analizi</h3>
+          <p class="muted">Tamamlanan sınavlarda konulara göre doğru oranı; en zayıf konu en üstte.</p>
+          <div id="topics" class="topics"></div>
+        </div>
+        <p class="muted small">Soldaki listede sınavdaki öğrencilerin kaç soru cevapladığı canlı görünür; ayrıntı için sınavı biten bir öğrenciye tıkla.
+          Aynı sınava aynı numarayla birden fazla girilirse "Deneme #" olarak işaretlenir. Süresi dolup göndermeyen öğrencilerin son kaydedilen cevapları otomatik değerlendirilir.</p>
+      </div></div>
+      <div id="detail" class="doc hidden"><div class="doc-inner">
+        <div class="row between">
+          <h2 id="m-title"></h2>
+          <button id="m-delete" type="button" class="btn sm danger">Kaydı sil</button>
+        </div>
+        <div id="m-body"></div>
+      </div></div>
+    </section>
+
+    <aside class="pane" aria-label="Sınav adresi ve ayarlar">
+      <section class="pane-section">
+        <p class="pane-kicker">Öğrencilerin gireceği adres</p>
+        <div class="row">
+          <div class="grow">
+            <div id="url" class="url">...</div>
+            <p class="pane-note">Pratik: <span id="practice-url" class="mono"></span></p>
+          </div>
+          <img id="qr" class="qr" alt="Öğrenci adresinin QR kodu">
+        </div>
+        <p class="pane-note">Öğrenci ve öğretmen bilgisayarı aynı ağda olmalı.</p>
+      </section>
+      <section class="pane-section">
+        <h3>Sınav ayarları</h3>
+        <form id="settings-form" class="stack">
+          <label class="field">Sınav başlığı
+            <input type="text" id="set-title" maxlength="80" placeholder="Örn: 9-A PGA 1. Sınav">
+          </label>
+          <div class="form-grid">
+            <label class="field">Soru sayısı
+              <select id="set-count"></select>
+            </label>
+            <label class="field">Süre (dakika)
+              <input type="number" id="set-duration" min="1" max="180" step="1" required>
+            </label>
+          </div>
+          <fieldset class="units-box">
+            <legend>Sınava girecek üniteler <span class="muted small">(sorular eşit dağıtılır)</span></legend>
+            <div id="set-units" class="unit-checks"></div>
+          </fieldset>
+          <div>
+            <label class="check"><input type="checkbox" id="set-solutions"> Sınav sonunda çözümleri göster</label>
+            <label class="check"><input type="checkbox" id="set-retake"> Aynı numarayla tekrar girişe izin ver</label>
+            <label class="check"><input type="checkbox" id="set-practice"> Pratik modunu aç</label>
+          </div>
+          <div class="row">
+            <button type="submit" class="btn primary">Ayarları kaydet</button>
+            <span id="settings-msg" class="muted" role="status"></span>
+          </div>
+        </form>
+        <p class="pane-note">Başlık, soru sayısı, süre ve üniteler yeni başlayan sınavlara uygulanır; devam eden sınavlar
+          etkilenmez. Sınavı kapatmak yeni girişleri durdurur, sınavdaki öğrenciler devam edebilir.
+          Pratik modu çözümleri gösterdiği için sınav sırasında kapalı tutmanız önerilir.</p>
+      </section>
+    </aside>
+  </div>
+{% endblock %}
+
+{% block status %}
+  <span id="live-note"></span>
+  <span id="net-err" class="bad" role="alert"></span>
+{% endblock %}
