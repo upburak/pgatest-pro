@@ -1,26 +1,110 @@
 # Operatörler ve değişkenler · 84–90
-Python'da iki değeri eşitlik açısından karşılaştıran operatörü yaz.|==|Tek eşittir atama, çift eşittir karşılaştırma yapar.
+İki değerin aynı olup olmadığını belirleyen işlem nedir?|karşılaştırma|Karşılaştırma değerlerin ilişkisini sınar.
 Çarpma ile toplama aynı ifadede yer aldığında parantez işlem sırasını değiştirebilir.|D|Parantez içi önce değerlendirilir.
 İkiye bölümünden kalan sıfır olan tam sayı çift mi tek mi adlandırılır?|çift|Sayı ikiye kalansız bölünür.
 Bir değişkene yeni değer atamak eski değeri aynı değişkende korur.|Y|Değişken artık yeni değeri gösterir.
-Python'da toplam ve Toplam aynı değişken adıdır.|Y|Büyük ve küçük harf ayırt edilir.
+Değişkene anlamlı ad vermek algoritmayı okumayı kolaylaştırır.|D|Anlamlı ad değerin amacını açıklar.
 # Veri türleri · 91–93
 Kart numarasındaki baştaki sıfırları korumak için metin türü kullanılabilir.|D|Metin gösterimi baştaki sıfırları korur.
-Açık veya kapalı durumunu temsil eden iki değerli türün Python adı nedir?|bool|Mantıksal tür True ve False değerlerini alır.
-Python'da 12.5 sabitinin tür adı nedir?|float|Noktalı bu sabit kayan noktalı sayıdır.
+Doğru veya yanlış sonucunu tutan veri türü nedir?|mantıksal/mantıksal veri türü|Bu tür iki doğruluk durumunu temsil eder.
+12,5 gibi kesirli değerler hangi sayı türünde gösterilir?|ondalıklı/ondalık/gerçel/reel|Kesirli değer ondalıklı gösterilebilir.
 # Veri türlerini kullanma · 93–101
 Bir bayt kaç bittir?|8|Bir bayt sekiz ikili basamaktan oluşur.
-input ile klavyeden alınan 12 dönüştürülmeden önce hangi Python türündedir?|str|input metin döndürür.
-Tam sayıyı metne dönüştüren yerleşik Python işlevinin adı nedir?|str/str()|str değerin metin gösterimini verir.
+Bir öğrencinin adı hangi tür veri olarak tutulabilir?|metin/metinsel/karakter dizisi|Ad metin biçiminde tutulabilir.
+Bir değeri başka bir türde temsil etme işlemine ne denir?|tür dönüşümü/veri türü dönüşümü/dönüştürme|Değerin veri türü değiştirilir.
 Metin olan '04' tam sayıya çevrilip yazdırılınca baştaki sıfır görünür.|Y|Tam sayı dört olarak yazdırılır.
 # Karar yapıları · 102–109
-Python'da if koşulu yanlış olduğunda başka koşul sınamadan alternatif bloğu başlatan sözcük nedir?|else|else önceki koşullar sağlanmayınca çalışır.
-Bir if-elif-else zincirinde seçilen daldan sonraki tüm elif dalları da çalışır.|Y|Yalnızca ilk uygun dal yürütülür.
-Python'da aynı bloğa ait satırları göstermek için ne kullanılır?|girinti/girintileme|Blok gövdesi aynı düzeyde girintilenir.
+Bir kararın sağlanmadığı durumda izlenen çıkış ne adlandırılır?|hayır/yanlış|Koşul sağlanmadığında hayır kolu seçilir.
+Bir karar yapısında koşul sonucu izlenecek yolu belirleyebilir.|D|Koşula göre farklı adımlara geçilir.
+Bir algoritmadaki karar sonucu iki farklı adıma yönlendirme yapabilir.|D|Evet ve hayır sonuçları farklı yollar izleyebilir.
 # Döngü yapıları · 110–114
-Koşul doğru kaldığı sürece tekrarı sağlayan Python anahtar sözcüğü nedir?|while|while her tur başında koşulu denetler.
-while koşulu ilk kontrolde yanlışsa gövde kaç kez çalışır?|0|Koşul gövdeye girilmeden sınanır.
+Koşul sağlandığı sürece adımların yinelendiği yapıya ne denir?|döngü/tekrar/döngü yapısı|Tekrar koşula bağlı sürdürülür.
+Başta kontrol edilen döngü koşulu ilk seferde yanlışsa gövde kaç kez çalışır?|0|Koşul gövdeden önce denetlenir.
 Bir sayaç her turda mutlaka birer artmalıdır.|Y|Algoritma farklı bir adım büyüklüğü kullanabilir.
 # Döngü ve karar · 115–117
 Yalnızca başarılı öğrencileri saymak için her öğrencinin puanına koşul uygulanabilir.|D|Döngü öğrencileri gezer, koşul sayılacak olanları belirler.
 Beş kayıttan ikisi koşulu sağlıyor. Sıfırdan başlayan sayaç yalnızca koşul sağlandığında bir artarsa son değeri nedir?|2|İki kayıt birer artışa neden olur.
+
+# Operatörler ve değişkenler · 84–90
+A = 5, B = 3. A + B kaçtır?|8|Değerler toplanır.
+A = 7, B = 4. A + B kaçtır?|11|Değerler toplanır.
+A = 9, B = 6. A + B kaçtır?|15|Değerler toplanır.
+A = 11, B = 8. A + B kaçtır?|19|Değerler toplanır.
+A = 13, B = 10. A + B kaçtır?|23|Değerler toplanır.
+
+# Operatörler ve değişkenler · 84–90
+A = 5, B = 3. A - B kaçtır?|2|B, A'dan çıkarılır.
+A = 7, B = 4. A - B kaçtır?|3|B, A'dan çıkarılır.
+A = 9, B = 6. A - B kaçtır?|3|B, A'dan çıkarılır.
+A = 11, B = 8. A - B kaçtır?|3|B, A'dan çıkarılır.
+A = 13, B = 10. A - B kaçtır?|3|B, A'dan çıkarılır.
+
+# Operatörler ve değişkenler · 84–90
+A = 5, B = 3. A × B kaçtır?|15|Değerler çarpılır.
+A = 7, B = 4. A × B kaçtır?|28|Değerler çarpılır.
+A = 9, B = 6. A × B kaçtır?|54|Değerler çarpılır.
+A = 11, B = 8. A × B kaçtır?|88|Değerler çarpılır.
+A = 13, B = 10. A × B kaçtır?|130|Değerler çarpılır.
+
+# Operatörler ve değişkenler · 84–90
+A = 5, B = 3. A'ya B eklenirse A kaç olur?|8|A'ya toplam atanır.
+A = 7, B = 4. A'ya B eklenirse A kaç olur?|11|A'ya toplam atanır.
+A = 9, B = 6. A'ya B eklenirse A kaç olur?|15|A'ya toplam atanır.
+A = 11, B = 8. A'ya B eklenirse A kaç olur?|19|A'ya toplam atanır.
+A = 13, B = 10. A'ya B eklenirse A kaç olur?|23|A'ya toplam atanır.
+
+# Operatörler ve değişkenler · 84–90
+A = 5, B = 3. B'ye A eklenirse B kaç olur?|8|B'ye toplam atanır.
+A = 7, B = 4. B'ye A eklenirse B kaç olur?|11|B'ye toplam atanır.
+A = 9, B = 6. B'ye A eklenirse B kaç olur?|15|B'ye toplam atanır.
+A = 11, B = 8. B'ye A eklenirse B kaç olur?|19|B'ye toplam atanır.
+A = 13, B = 10. B'ye A eklenirse B kaç olur?|23|B'ye toplam atanır.
+
+# Karar yapıları · 102–109
+Kulübe en az 5 yaşındakiler alınıyor. 3 yaşındaki öğrenci kabul edilir mi?|hayır|En az ifadesi eşitliği kapsar.
+Kulübe en az 7 yaşındakiler alınıyor. 4 yaşındaki öğrenci kabul edilir mi?|hayır|En az ifadesi eşitliği kapsar.
+Kulübe en az 6 yaşındakiler alınıyor. 6 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.
+Kulübe en az 8 yaşındakiler alınıyor. 11 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.
+Kulübe en az 10 yaşındakiler alınıyor. 13 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.
+
+# Karar yapıları · 102–109
+Geçme sınırı 5 puan ve sınır dahil. 3 puan alan geçer mi?|hayır|Puan sınırla karşılaştırılır.
+Geçme sınırı 7 puan ve sınır dahil. 4 puan alan geçer mi?|hayır|Puan sınırla karşılaştırılır.
+Geçme sınırı 6 puan ve sınır dahil. 6 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.
+Geçme sınırı 8 puan ve sınır dahil. 11 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.
+Geçme sınırı 10 puan ve sınır dahil. 13 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.
+
+# Karar yapıları · 102–109
+5 veya daha az koltuk kalırsa uyarı veriliyor. 3 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.
+7 veya daha az koltuk kalırsa uyarı veriliyor. 4 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.
+6 veya daha az koltuk kalırsa uyarı veriliyor. 6 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.
+8 veya daha az koltuk kalırsa uyarı veriliyor. 11 koltukta uyarı verilir mi?|hayır|Küçük veya eşit koşulu sınanır.
+10 veya daha az koltuk kalırsa uyarı veriliyor. 13 koltukta uyarı verilir mi?|hayır|Küçük veya eşit koşulu sınanır.
+
+# Döngü yapıları · 110–114
+Sayaç 5 ile başlayıp her turda bir artıyor. 3 tur sonra kaç olur?|8|Başlangıca tur sayısı eklenir.
+Sayaç 7 ile başlayıp her turda bir artıyor. 4 tur sonra kaç olur?|11|Başlangıca tur sayısı eklenir.
+Sayaç 9 ile başlayıp her turda bir artıyor. 6 tur sonra kaç olur?|15|Başlangıca tur sayısı eklenir.
+Sayaç 11 ile başlayıp her turda bir artıyor. 8 tur sonra kaç olur?|19|Başlangıca tur sayısı eklenir.
+Sayaç 13 ile başlayıp her turda bir artıyor. 10 tur sonra kaç olur?|23|Başlangıca tur sayısı eklenir.
+
+# Döngü yapıları · 110–114
+Sayaç 5 ile başlayıp her turda iki artıyor. 3 tur sonra kaç olur?|11|Her turda iki eklenir.
+Sayaç 7 ile başlayıp her turda iki artıyor. 4 tur sonra kaç olur?|15|Her turda iki eklenir.
+Sayaç 9 ile başlayıp her turda iki artıyor. 6 tur sonra kaç olur?|21|Her turda iki eklenir.
+Sayaç 11 ile başlayıp her turda iki artıyor. 8 tur sonra kaç olur?|27|Her turda iki eklenir.
+Sayaç 13 ile başlayıp her turda iki artıyor. 10 tur sonra kaç olur?|33|Her turda iki eklenir.
+
+# Döngü yapıları · 110–114
+Sayaç 5 ile başlayıp her turda bir azalıyor. 3 tur sonra kaç olur?|2|Tur sayısı kadar azaltılır.
+Sayaç 7 ile başlayıp her turda bir azalıyor. 4 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
+Sayaç 9 ile başlayıp her turda bir azalıyor. 6 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
+Sayaç 11 ile başlayıp her turda bir azalıyor. 8 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
+Sayaç 13 ile başlayıp her turda bir azalıyor. 10 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
+
+# Döngü ve karar · 115–117
+5 işlemden 3 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|3|Yalnız başarılı işlemler sayılır.
+7 işlemden 4 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|4|Yalnız başarılı işlemler sayılır.
+9 işlemden 6 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|6|Yalnız başarılı işlemler sayılır.
+11 işlemden 8 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|8|Yalnız başarılı işlemler sayılır.
+13 işlemden 10 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|10|Yalnız başarılı işlemler sayılır.

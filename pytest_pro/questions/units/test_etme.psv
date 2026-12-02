@@ -36,3 +36,59 @@ Yanlış çıktıyı elle değiştirmek hesaplama hatasının nedenini kesin ola
 İndirim şartı en az 5 ürünken yazılım altı ve üzerini kabul ediyor. Hangi uygun ürün sayısı dışlanmıştır?|5|Beş ürün indirime dahil olmalıydı.
 Düzeltmeden sonra eskiden çalışan örnekleri yeniden denemek yeni hataları ortaya çıkarabilir.|D|Değişiklik başka davranışları etkileyebilir.
 Eksik sayaç güncellemesini eklemek ile hata mesajını gizlemek aynı etkiye sahiptir.|Y|Güncelleme döngünün davranışını düzeltir.
+
+# Algoritma testi · 126–136
+En az 5 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|4|Hemen alt değer bir eksiktir.
+En az 7 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|6|Hemen alt değer bir eksiktir.
+En az 9 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|8|Hemen alt değer bir eksiktir.
+En az 11 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|10|Hemen alt değer bir eksiktir.
+En az 13 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|12|Hemen alt değer bir eksiktir.
+
+# Algoritma testi · 126–136
+En çok 5 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|6|Hemen üst değer bir fazladır.
+En çok 7 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|8|Hemen üst değer bir fazladır.
+En çok 9 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|10|Hemen üst değer bir fazladır.
+En çok 11 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|12|Hemen üst değer bir fazladır.
+En çok 13 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|14|Hemen üst değer bir fazladır.
+
+# Algoritma testi · 126–136
+Beklenen toplam 5 + 3 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|8|İki girdi toplanır.
+Beklenen toplam 7 + 4 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|11|İki girdi toplanır.
+Beklenen toplam 9 + 6 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|15|İki girdi toplanır.
+Beklenen toplam 11 + 8 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|19|İki girdi toplanır.
+Beklenen toplam 13 + 10 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|23|İki girdi toplanır.
+
+# Algoritma testi · 126–136
+Algoritma 5 ile 3 toplamını 5 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
+Algoritma 7 ile 4 toplamını 7 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
+Algoritma 9 ile 6 toplamını 9 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
+Algoritma 11 ile 8 toplamını 11 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
+Algoritma 13 ile 10 toplamını 13 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
+
+# Akış diyagramı testi · 137–144
+Sayaç 5 ile başlayıp 3 kez iki artıyor. Son değer kaçtır?|11|Her tur iki eklenir.
+Sayaç 7 ile başlayıp 4 kez iki artıyor. Son değer kaçtır?|15|Her tur iki eklenir.
+Sayaç 9 ile başlayıp 6 kez iki artıyor. Son değer kaçtır?|21|Her tur iki eklenir.
+Sayaç 11 ile başlayıp 8 kez iki artıyor. Son değer kaçtır?|27|Her tur iki eklenir.
+Sayaç 13 ile başlayıp 10 kez iki artıyor. Son değer kaçtır?|33|Her tur iki eklenir.
+
+# Akış diyagramı testi · 137–144
+Akışta X = 5, sonra X'e 3, ardından 1 ekleniyor. Son X kaçtır?|9|İki güncelleme sırayla yapılır.
+Akışta X = 7, sonra X'e 4, ardından 1 ekleniyor. Son X kaçtır?|12|İki güncelleme sırayla yapılır.
+Akışta X = 9, sonra X'e 6, ardından 1 ekleniyor. Son X kaçtır?|16|İki güncelleme sırayla yapılır.
+Akışta X = 11, sonra X'e 8, ardından 1 ekleniyor. Son X kaçtır?|20|İki güncelleme sırayla yapılır.
+Akışta X = 13, sonra X'e 10, ardından 1 ekleniyor. Son X kaçtır?|24|İki güncelleme sırayla yapılır.
+
+# Hata kaydı ve çıktıya etki · 151–152
+Beklenen sonuç 5, gerçekleşen 3. Beklenenden gerçekleşeni çıkarınca kaç kalır?|2|İşaretli fark hesaplanır.
+Beklenen sonuç 7, gerçekleşen 4. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
+Beklenen sonuç 9, gerçekleşen 6. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
+Beklenen sonuç 11, gerçekleşen 8. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
+Beklenen sonuç 13, gerçekleşen 10. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
+
+# Hataları giderme · 153–156
+En az 5 koşulunda sistem 5 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
+En az 7 koşulunda sistem 7 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
+En az 9 koşulunda sistem 9 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
+En az 11 koşulunda sistem 11 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
+En az 13 koşulunda sistem 13 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.

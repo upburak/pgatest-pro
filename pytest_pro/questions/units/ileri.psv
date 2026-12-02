@@ -33,3 +33,59 @@ Alışveriş kayıtlarında birlikte alınan ürün örüntülerini bulma hangi 
 Mesajı bir anahtarla yetkisiz kişiler için okunması güç hâle getirme işlemine ne denir?|şifreleme|Açık metin anahtarla dönüştürülür.
 Aynı gizli anahtar hem şifrelemede hem çözmede kullanılıyorsa sistem simetrik mi asimetrik mi?|simetrik/simetrik şifreleme|İki işlem ortak anahtarı kullanır.
 Yapay sinir ağının eğitimi sırasında bağlantı ağırlıkları değişebilir.|D|Öğrenme hatalara göre ağırlık ayarlamayı içerebilir.
+
+# Arama · 164–168
+Doğrusal aramada hedef ilk kez 5. sırada. Baştan kaç eleman incelenir?|5|Hedefe kadar elemanlar incelenir.
+Doğrusal aramada hedef ilk kez 7. sırada. Baştan kaç eleman incelenir?|7|Hedefe kadar elemanlar incelenir.
+Doğrusal aramada hedef ilk kez 9. sırada. Baştan kaç eleman incelenir?|9|Hedefe kadar elemanlar incelenir.
+Doğrusal aramada hedef ilk kez 11. sırada. Baştan kaç eleman incelenir?|11|Hedefe kadar elemanlar incelenir.
+Doğrusal aramada hedef ilk kez 13. sırada. Baştan kaç eleman incelenir?|13|Hedefe kadar elemanlar incelenir.
+
+# Arama · 164–168
+Artan liste 1'den 11 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|6|Orta konum (n + 1) / 2'dir.
+Artan liste 1'den 15 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|8|Orta konum (n + 1) / 2'dir.
+Artan liste 1'den 19 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|10|Orta konum (n + 1) / 2'dir.
+Artan liste 1'den 23 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|12|Orta konum (n + 1) / 2'dir.
+Artan liste 1'den 27 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|14|Orta konum (n + 1) / 2'dir.
+
+# Arama · 164–168
+İkili aramada orta değer 3, hedef 5. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.
+İkili aramada orta değer 4, hedef 7. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.
+İkili aramada orta değer 6, hedef 9. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.
+İkili aramada orta değer 11, hedef 8. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sol|Sıralı listede büyük değerler sağdadır.
+İkili aramada orta değer 13, hedef 10. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sol|Sıralı listede büyük değerler sağdadır.
+
+# Sıralama · 169–176
+Artan sıralamada 5, 3 çiftinden hangisi önce gelir?|3|Küçük değer önce gelir.
+Artan sıralamada 7, 4 çiftinden hangisi önce gelir?|4|Küçük değer önce gelir.
+Artan sıralamada 9, 6 çiftinden hangisi önce gelir?|6|Küçük değer önce gelir.
+Artan sıralamada 11, 8 çiftinden hangisi önce gelir?|8|Küçük değer önce gelir.
+Artan sıralamada 13, 10 çiftinden hangisi önce gelir?|10|Küçük değer önce gelir.
+
+# Sıralama · 169–176
+Azalan sıralamada 5, 3 çiftinden hangisi önce gelir?|5|Büyük değer önce gelir.
+Azalan sıralamada 7, 4 çiftinden hangisi önce gelir?|7|Büyük değer önce gelir.
+Azalan sıralamada 9, 6 çiftinden hangisi önce gelir?|9|Büyük değer önce gelir.
+Azalan sıralamada 11, 8 çiftinden hangisi önce gelir?|11|Büyük değer önce gelir.
+Azalan sıralamada 13, 10 çiftinden hangisi önce gelir?|13|Büyük değer önce gelir.
+
+# Sıralama · 169–176
+Artan kabarcık sıralamada 5, 3 komşuları inceleniyor. Sonra sağda hangi değer olur?|5|Büyük değer sağa geçer.
+Artan kabarcık sıralamada 7, 4 komşuları inceleniyor. Sonra sağda hangi değer olur?|7|Büyük değer sağa geçer.
+Artan kabarcık sıralamada 9, 6 komşuları inceleniyor. Sonra sağda hangi değer olur?|9|Büyük değer sağa geçer.
+Artan kabarcık sıralamada 11, 8 komşuları inceleniyor. Sonra sağda hangi değer olur?|11|Büyük değer sağa geçer.
+Artan kabarcık sıralamada 13, 10 komşuları inceleniyor. Sonra sağda hangi değer olur?|13|Büyük değer sağa geçer.
+
+# Sıralama · 169–176
+Artan seçerek sıralamada 5, 3 sayılarından ilke hangisi seçilir?|3|En küçük değer seçilir.
+Artan seçerek sıralamada 7, 4 sayılarından ilke hangisi seçilir?|4|En küçük değer seçilir.
+Artan seçerek sıralamada 9, 6 sayılarından ilke hangisi seçilir?|6|En küçük değer seçilir.
+Artan seçerek sıralamada 11, 8 sayılarından ilke hangisi seçilir?|8|En küçük değer seçilir.
+Artan seçerek sıralamada 13, 10 sayılarından ilke hangisi seçilir?|10|En küçük değer seçilir.
+
+# Sıralama · 169–176
+5 elemanlı liste sıralandığında eleman sayısı kaç olur?|5|Sıralama eleman sayısını korur.
+7 elemanlı liste sıralandığında eleman sayısı kaç olur?|7|Sıralama eleman sayısını korur.
+9 elemanlı liste sıralandığında eleman sayısı kaç olur?|9|Sıralama eleman sayısını korur.
+11 elemanlı liste sıralandığında eleman sayısı kaç olur?|11|Sıralama eleman sayısını korur.
+13 elemanlı liste sıralandığında eleman sayısı kaç olur?|13|Sıralama eleman sayısını korur.

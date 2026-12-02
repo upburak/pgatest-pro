@@ -32,5 +32,4 @@ for order, (slug, title, level, pages) in enumerate(CHAPTERS, 1):
             number += 1
             register_item(unit, topic, number, *line.split("|"))
 
-from . import uygulamalar
-MODULES = (uygulamalar,)
+MODULES = ()

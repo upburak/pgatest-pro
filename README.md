@@ -22,13 +22,13 @@ Kaynak kitap MEB, *Bilişim Teknolojileri ve Yazılım — Programlamaya Giriş 
 | Ünite | Kitap sayfaları | Soru |
 |---|---|---:|
 | Bilişim Teknolojilerinin Programlamadaki Yeri | 12–39 | 25 |
-| Algoritma ile Problem Çözme ve Akış Diyagramı | 40–81 | 30 |
-| Programlamanın Temel Kavramları | 82–121 | 30 |
-| Algoritma ve Akış Diyagramını Test Etme | 122–161 | 30 |
-| İleri Düzey Algoritma Uygulamaları | 162–193 | 30 |
+| Algoritma ile Problem Çözme ve Akış Diyagramı | 40–81 | 105 |
+| Programlamanın Temel Kavramları | 82–121 | 80 |
+| Algoritma ve Akış Diyagramını Test Etme | 122–161 | 70 |
+| İleri Düzey Algoritma Uygulamaları | 162–193 | 70 |
 
-135 sabit soru ve farklı değerler üreten 10 Python uygulaması vardır. Soru biçimleri doğru/yanlış, kısa cevap, boşluk doldurma ve kod yazmadır. Kod yazma yanıtları sözdizimi ağacı üzerinden değerlendirilir. İlk iki ünitenin soruları programlama dili gerektirmez.
+Bankada **350 soru örneği** vardır. Bunların 215'i 43 algoritma ve problem türünün beşer sayısal varyasyonudur. Diğer 135 soru farklı kavram ve durumları ele alır. Sorular doğru/yanlış ve kısa cevap biçimindedir.
 
-Kavramsal sorular `pytest_pro/questions/units/*.psv`, değişken değerli uygulamalar `uygulamalar.py` içindedir. Konu ve soru türü dökümü için `python -m pytest_pro.questions.mufredat` komutunu kullanın.
+Soru metinleri `pytest_pro/questions/units/*.psv` dosyalarındadır. Konu ve soru türü dökümü için `python -m pytest_pro.questions.mufredat` komutunu kullanın.
 
 Altyapı [PyTest Pro](https://github.com/upburak/pytest-pro) projesinden uyarlanmıştır. Testler için sanal ortamda `python -m pip install -r requirements-dev.txt` ve ardından `python -m pytest` komutlarını çalıştırın.
