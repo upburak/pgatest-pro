@@ -14,7 +14,7 @@ from .fill import blank_why, fill_in, grade_fill, marks as _fill_marks
 from .registry import UNITS, all_generators, ordered_units
 from .short import legacy_norm, short_correct, short_key
 
-PUBLIC_KEYS = ("id", "type", "topic", "text", "code", "options", "diagram")
+PUBLIC_KEYS = ("id", "type", "topic", "text", "code", "options", "diagram", "diagram_blank_node")
 DEFAULT_UNITS = ["bilisim", "algoritma"]
 # İpucu ve yanlış şık açıklamaları tamamlanmış üniteler (testle zorunlu tutulur)
 CONTENT_UNITS = tuple(UNITS)  # ikinci teslimat: tüm üniteler

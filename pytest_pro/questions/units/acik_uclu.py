@@ -7,14 +7,14 @@ unit = UNITS['algoritma']
 @unit.question('Algoritma tasarlama · 53–58')
 def adimlar_toplam():
     return {'type': 'algorithm', 'text': 'Girilen iki sayının toplamını bulan algoritmayı adım adım yaz.',
-            'answer': 'Başla; iki sayıyı oku; toplamlarını hesapla; sonucu yaz; bitir.',
+            'answer': '1. Adım: Başla.\n2. Adım: A ve B sayılarını oku.\n3. Adım: Toplam = A + B hesapla.\n4. Adım: Toplamı yaz.\n5. Adım: Bitir.',
             'solution': 'İki girdiyi alıp toplamlarını gösteren sonlu adımlar beklenir.'}
 
 
 @unit.question('Algoritma tasarlama · 53–58')
 def adimlar_karsilastirma():
     return {'type': 'algorithm', 'text': 'Girilen iki sayıdan büyük olanı bulan, eşitlik durumunu da ele alan algoritmayı yaz.',
-            'answer': 'Başla; sayıları oku; karşılaştır; büyük olanı veya eşitliği yaz; bitir.',
+            'answer': '1. Adım: Başla.\n2. Adım: A ve B sayılarını oku.\n3. Adım: A > B ise A sayısını yaz ve 6. adıma git.\n4. Adım: B > A ise B sayısını yaz ve 6. adıma git.\n5. Adım: Sayılar eşittir yaz.\n6. Adım: Bitir.',
             'solution': 'Her üç karşılaştırma sonucunun uygun biçimde ele alınması gerekir.'}
 
 
@@ -36,7 +36,7 @@ def akis_tamamla():
 
 for generator in unit.generators:
     if generator.func.__module__ == __name__:
-        generator.func.difficulty = "zor"
+        generator.func.difficulty = "basit" if generator.func.__name__ in ("adimlar_toplam", "akis_toplam", "akis_tamamla") else "orta"
 
 # Her görev farklı bir kazanımı ölçer; cevap, öğretmenin kullanacağı değerlendirme ölçütüdür.
 EXERCISES = [
@@ -83,9 +83,13 @@ EXERCISES = [
 ]
 
 
+# Öğretmen için alternatif doğru çözümler de kabul edilebilir.
+ALGORITHM_EXAMPLES = {1: '1. Adım: Başla.\n2. Adım: Kısa kenarı ve uzun kenarı oku.\n3. Adım: Çevre = 2 × (kısa kenar + uzun kenar) hesapla.\n4. Adım: Çevreyi yaz.\n5. Adım: Bitir.', 2: '1. Adım: Başla.\n2. Adım: Adı ve sınıfı oku.\n3. Adım: Adı ve sınıfı yaz.\n4. Adım: Bitir.', 3: '1. Adım: Başla.\n2. Adım: Birim fiyatı ve miktarı oku.\n3. Adım: Tutar = birim fiyat × miktar hesapla.\n4. Adım: Tutarı yaz.\n5. Adım: Bitir.', 4: '1. Adım: Başla.\n2. Adım: Tam sayıyı oku.\n3. Adım: Sayı ikiye tam bölünüyorsa Çift yaz ve 5. adıma git.\n4. Adım: Tek yaz.\n5. Adım: Bitir.', 5: '1. Adım: Başla.\n2. Adım: Sayıyı oku.\n3. Adım: Sayı > 0 ise Pozitif yaz ve 6. adıma git.\n4. Adım: Sayı < 0 ise Negatif yaz ve 6. adıma git.\n5. Adım: Sıfır yaz.\n6. Adım: Bitir.', 6: '1. Adım: Başla.\n2. Adım: Birinci ve ikinci notu oku.\n3. Adım: Ortalama = (birinci not + ikinci not) / 2 hesapla.\n4. Adım: Ortalamayı yaz.\n5. Adım: Bitir.', 7: '1. Adım: Başla.\n2. Adım: A, B ve C sayılarını oku.\n3. Adım: En büyük = A yap.\n4. Adım: B > en büyük ise en büyük = B yap.\n5. Adım: C > en büyük ise en büyük = C yap.\n6. Adım: En büyük değerini yaz.\n7. Adım: Bitir.', 8: '1. Adım: Başla.\n2. Adım: Pozitif tam sayı N değerini oku.\n3. Adım: Toplam = 0 ve Sayaç = 1 yap.\n4. Adım: Sayaç > N ise 8. adıma git.\n5. Adım: Toplam = Toplam + Sayaç yap.\n6. Adım: Sayaç = Sayaç + 1 yap.\n7. Adım: 4. adıma git.\n8. Adım: Toplamı yaz.\n9. Adım: Bitir.', 9: '1. Adım: Başla.\n2. Adım: Pozitif sayısı = 0 ve Sayaç = 1 yap.\n3. Adım: Sayaç > 5 ise 8. adıma git.\n4. Adım: Bir sayı oku.\n5. Adım: Sayı > 0 ise pozitif sayısını 1 artır.\n6. Adım: Sayacı 1 artır.\n7. Adım: 3. adıma git.\n8. Adım: Pozitif sayısını yaz.\n9. Adım: Bitir.', 10: '1. Adım: Başla.\n2. Adım: Üç sınav notunu oku.\n3. Adım: Ortalama = (birinci not + ikinci not + üçüncü not) / 3 hesapla.\n4. Adım: Ortalama ≥ 50 ise Geçti yaz ve 6. adıma git.\n5. Adım: Kaldı yaz.\n6. Adım: Bitir.', 11: '1. Adım: Başla.\n2. Adım: Pozitif tam sayı N değerini oku.\n3. Adım: Basamak sayısı = 0 yap.\n4. Adım: N = 0 ise 8. adıma git.\n5. Adım: N değerini 10’a böl, bölümün tam kısmını N olarak al.\n6. Adım: Basamak sayısını 1 artır.\n7. Adım: 4. adıma git.\n8. Adım: Basamak sayısını yaz.\n9. Adım: Bitir.', 12: '1. Adım: Başla.\n2. Adım: Toplam = 0 yap.\n3. Adım: Bir sayı oku.\n4. Adım: Sayı = 0 ise 7. adıma git.\n5. Adım: Toplam = Toplam + sayı yap.\n6. Adım: 3. adıma git.\n7. Adım: Toplamı yaz.\n8. Adım: Bitir.'}
+
+
 def register_exercise(number, kind, level, text, rubric):
     def make_question():
-        return {'type': kind, 'text': text, 'answer': rubric, 'solution': rubric}
+        return {'type': kind, 'text': text, 'answer': ALGORITHM_EXAMPLES.get(number, rubric), 'solution': rubric}
     make_question.__name__ = f'uygulama_{number:02d}'
     make_question.difficulty = level
     topic = 'Algoritma tasarlama · 53–58' if kind == 'algorithm' else 'Akış diyagramı tasarlama · 75–77'

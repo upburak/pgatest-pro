@@ -310,7 +310,7 @@
         <div class="sol-meta">
           <div><b>Senin cevabın:</b> <span class="ans ${q.correct ? 'green-t' : 'red-t'}">${q.type === 'diagram' && q.user_answer ? 'Diyagram aşağıda gösterilir' : esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş bırakıldı')}</span></div>
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
-          ${q.correct === false ? `<div><b>Doğru cevap:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
+          ${q.correct === false ? `<div><b>${q.type === 'algorithm' || q.type === 'diagram' ? 'Örnek yanıt / değerlendirme ölçütü:' : 'Doğru cevap:'}</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
           ${q.note ? `<div class="muted">${esc(q.note)}</div>` : ''}
           ${q.teacher_note ? `<div class="sol-meta"><b>Öğretmen notu:</b> ${esc(q.teacher_note)}</div>` : ''}
           <div class="exp"><b>Açıklama:</b> ${q.solution}</div>

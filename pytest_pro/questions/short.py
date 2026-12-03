@@ -21,6 +21,7 @@ NORMS = {
     "metin": "Metin: baştaki/sondaki boşluk ve bir çift dış tırnak atılır, aradaki boşluklar teke iner; büyük/küçük "
              "harf ve Türkçe karakterler korunur.",
     "metin_esnek": "Metin (esnek): 'metin' + büyük/küçük harf ve Türkçe karakter farkı önemsenmez (Çift = cift = CIFT).",
+    "ifade": "İfade: boşluk ve büyük/küçük harf farkları önemsenmez.",
     "python": "Python değeri: ast.literal_eval ile karşılaştırılır (['a', 1] = [\"a\",1]; 5 ile 5.0, True ile 1 farklı).",
 }
 
@@ -83,6 +84,8 @@ def short_key(question, value):
         return "t:" + _text(value)
     if mode == "metin_esnek":
         return "t:" + _tr_lower(_text(value)).translate(_TR_FOLD)
+    if mode == "ifade":
+        return "t:" + "".join(_tr_lower(_text(value)).translate(_TR_FOLD).split())
     if mode == "python":
         try:
             return "p:" + _py_repr(_py_value(value))

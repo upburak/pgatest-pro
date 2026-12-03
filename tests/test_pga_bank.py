@@ -4,7 +4,7 @@ from pytest_pro.questions import UNITS, catalog, grade, public_question
 
 
 def test_book_order_counts_and_grading():
-    assert [u["templates"] for u in catalog()] == [35, 139, 91, 75, 75]
+    assert [u["templates"] for u in catalog()] == [35, 140, 91, 75, 75]
     assert list(UNITS) == ["bilisim", "algoritma", "programlama", "test_etme", "ileri"]
     for unit in UNITS.values():
         assert len({g.name for g in unit.generators}) == len(unit.generators)
@@ -24,3 +24,34 @@ def test_short_unit_capacity(client):
     from conftest import TEACHER
     r = client.put("/api/settings", json={"units": ["bilisim"], "question_count": 30, "difficulty": "zor"}, headers=TEACHER)
     assert r.status_code == 400
+
+
+def test_diagram_examples_cover_decisions_loops_and_are_connected():
+    from pytest_pro.questions.units import diyagram_okuma
+    questions = [g() for g in UNITS['algoritma'].generators if g.func.__module__.endswith('diyagram_okuma')]
+    assert len(questions) == 6
+    assert any(any(n['type'] == 'decision' for n in q['diagram']['nodes']) for q in questions)
+    assert any(any(int(e['from']) > int(e['to']) for e in q['diagram']['edges']) for q in questions)
+    for q in questions:
+        ids = {n['id'] for n in q['diagram']['nodes']}
+        assert all(e['from'] in ids and e['to'] in ids for e in q['diagram']['edges'])
+        assert grade(q, q['answer'])[0] is True
+        assert 'answer' not in public_question(q)
+        assert public_question(q)['diagram'] == q['diagram']
+
+
+def test_algorithm_examples_use_numbered_steps():
+    questions = [g() for g in UNITS['algoritma'].generators if g()['type'] == 'algorithm']
+    assert questions
+    for question in questions:
+        assert '1. Adım:' in question['answer']
+        assert '\n2. Adım:' in question['answer']
+
+
+def test_diagram_blank_accepts_equivalent_spacing_and_order():
+    from pytest_pro.questions.units.diyagram_okuma import bos_islem_toplama
+    question = bos_islem_toplama()
+    for answer in ('Toplam = A+B', 'toplam=b + a', 'A + B'):
+        assert grade(question, answer)[0] is True
+    assert grade(question, 'A - B')[0] is False
+    assert public_question(question)['diagram_blank_node'] == '3'

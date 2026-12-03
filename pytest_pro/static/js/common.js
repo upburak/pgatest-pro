@@ -29,7 +29,12 @@ window.PyTest = (function () {
     if (!vals) return String(v ?? '');
     return vals.map((x, i) => `${i + 1}) ${x.trim() === '' ? '(boş)' : x}`).join(' ');
   };
-  const fmtAnswer = (type, v) => (type === 'tf' ? tfLabel(v) : type === 'fill' ? fmtFill(v) : v);
+  const fmtAnswer = (type, v) => {
+    if (type === 'tf') return tfLabel(v);
+    if (type === 'fill') return fmtFill(v);
+    if (type === 'algorithm') return String(v ?? '').split('\n').map((step, i) => /^\s*\d+\.\s*(?:Adım)?/i.test(step) ? step : `${i + 1}. Adım: ${step}`).join('\n');
+    return v;
+  };
   const LEVEL_CLASS = { 'Başlangıç': 'b-ok', 'Orta': 'b-time', 'İleri': 'b-live' };
   const levelBadge = (level) => `<span class="badge ${LEVEL_CLASS[level] || ''}">${esc(level)}</span>`;
 
@@ -208,6 +213,19 @@ window.PyTest = (function () {
       box.appendChild(group);
       return;
     }
+    if (q.type === 'short' && q.diagram_blank_node) {
+      const node = codeBox && [...codeBox.querySelectorAll('.diagram-node')].find(el => el.dataset.nodeId === String(q.diagram_blank_node));
+      const input = node && node.querySelector('textarea');
+      if (input) {
+        node.classList.add('diagram-blank');
+        input.readOnly = false; input.value = saved; input.placeholder = 'Eksik işlemi yaz';
+        input.setAttribute('aria-label', 'Diyagramdaki boş şekil');
+        input.addEventListener('input', () => onChange(input.value));
+        box.textContent = 'Cevabını diyagramın içindeki boş şekle yaz.';
+        if (focus) input.focus();
+        return;
+      }
+    }
     if (q.type === 'short') {
       const lab = document.createElement('label');
       lab.className = 'field';
@@ -239,12 +257,30 @@ window.PyTest = (function () {
     if (q.type === 'algorithm') {
       const target = codeBox || box;
       target.innerHTML = '';
-      const editor = codeEditor(saved, onChange, focus);
-      const input = editor.querySelector('textarea');
-      input.placeholder = 'Her adımı ayrı satıra yaz';
-      input.setAttribute('aria-label', 'Algoritma adımları');
-      target.appendChild(editor);
-      box.textContent = 'Adımları satır numaralarına göre yaz. Gerekli adımlara yönlendirme yapabilirsin.';
+      const list = document.createElement('div'); list.className = 'algorithm-steps';
+      const hint = document.createElement('p'); hint.className = 'algorithm-hint';
+      hint.textContent = 'Her kutuya bir adım yaz. Araya adım ekler veya silersen “adıma git” ifadelerindeki numaraları kontrol et.';
+      const steps = saved ? saved.split('\n') : [''];
+      const persist = () => onChange(steps.join('\n'));
+      function draw(focusIndex) {
+        list.replaceChildren();
+        steps.forEach((value, index) => {
+          const row = document.createElement('div'); row.className = 'algorithm-step';
+          const number = document.createElement('span'); number.className = 'algorithm-number'; number.textContent = (index + 1) + '. Adım';
+          const input = document.createElement('textarea'); input.rows = 2; input.value = value; input.placeholder = 'Bu adımda yapılacak işlemi yaz'; input.setAttribute('aria-label', (index + 1) + '. adım');
+          input.addEventListener('input', () => { input.value = input.value.replace(/\r?\n/g, ' '); steps[index] = input.value; persist(); });
+          input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); steps.splice(index+1, 0, ''); persist(); draw(index+1); } });
+          const add = document.createElement('button'); add.type = 'button'; add.className = 'btn sm'; add.textContent = '+'; add.title = 'Bu adımın altına ekle'; add.setAttribute('aria-label', (index + 1) + '. adımın altına yeni adım ekle');
+          add.addEventListener('click', () => { steps.splice(index+1, 0, ''); persist(); draw(index+1); });
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn sm'; remove.textContent = 'Sil'; remove.setAttribute('aria-label', (index + 1) + '. adımı sil');
+          remove.addEventListener('click', () => { if (steps.length === 1) steps[0] = ''; else steps.splice(index,1); persist(); draw(Math.min(index,steps.length-1)); });
+          row.append(number,input,add,remove); list.append(row);
+        });
+        if (focusIndex != null) list.querySelectorAll('textarea')[focusIndex].focus();
+      }
+      draw(null); target.append(hint,list);
+      box.textContent = 'Algoritmanı numaralı adımlar hâlinde yaz. Koşul ve döngülerde hangi adıma gidileceğini belirt.';
+      if (focus) setTimeout(() => { const first = list.querySelector('textarea'); if (first) first.focus(); }, 0);
       return;
     }
     if (q.type === 'diagram') {

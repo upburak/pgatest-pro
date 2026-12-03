@@ -381,7 +381,7 @@
           <div class="sol-meta"><b>Öğrenci:</b> <span class="ans">${q.type === "diagram" && q.user_answer ? 'Diyagram aşağıda gösterilir' : esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş')}</span></div>
           ${q.type === "diagram" && q.user_answer ? `<div data-diagram="${q.id}"></div>` : ''}
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
-          ${!q.correct ? `<div class="sol-meta"><b>Doğru:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
+          ${!q.correct ? `<div class="sol-meta"><b>${q.type === 'algorithm' || q.type === 'diagram' ? 'Örnek yanıt / değerlendirme ölçütü:' : 'Doğru:'}</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
           ${q.note ? `<div class="muted">${esc(q.note)}</div>` : ''}
           ${q.has_trace ? `<div class="row trace-row"><button type="button" class="btn sm${q.correct ? ' subtle' : ''}" data-trace="${q.id}">Kodu adım adım izle</button></div>
           <div class="trace-box hidden" data-trace-box="${q.id}"></div>` : ''}
