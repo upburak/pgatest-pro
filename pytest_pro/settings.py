@@ -21,6 +21,8 @@ def default_settings(exam_seconds):
         "allow_retake": True,
         "practice_open": False,
         "include_practical": False,
+        "algorithm_count": 1,
+        "diagram_count": 1,
         "difficulty": "karma",
     }
 
@@ -54,6 +56,12 @@ def validate(data):
         if isinstance(d, bool) or not isinstance(d, int) or not 1 <= d <= 180:
             raise ValueError("Süre 1-180 dakika arasında bir tam sayı olmalı.")
         out["duration_min"] = d
+    for key in ("algorithm_count", "diagram_count"):
+        if key in data:
+            value = data[key]
+            if type(value) is not int or not 0 <= value <= 30:
+                raise ValueError("Uygulamalı soru sayısı 0 ile 30 arasında olmalı.")
+            out[key] = value
     if "difficulty" in data:
         if data["difficulty"] not in ("basit", "orta", "zor", "karma"):
             raise ValueError("Geçersiz zorluk düzeyi.")

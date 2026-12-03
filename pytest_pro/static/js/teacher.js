@@ -103,8 +103,17 @@
     $('set-retake').checked = s.allow_retake;
     $('set-practice').checked = s.practice_open;
     $('set-practical').checked = s.include_practical;
+    $('set-algorithm-count').value = String(s.algorithm_count);
+    $('set-diagram-count').value = String(s.diagram_count);
+    togglePracticalCounts();
     $('set-units').querySelectorAll('input').forEach((i) => { i.checked = s.units.includes(i.value); });
     applyOpenState(s);
+  }
+
+  function togglePracticalCounts() {
+    const disabled = !$('set-practical').checked;
+    $('set-algorithm-count').disabled = disabled;
+    $('set-diagram-count').disabled = disabled;
   }
 
   function applyOpenState(s) {
@@ -131,6 +140,8 @@
       allow_retake: $('set-retake').checked,
       practice_open: $('set-practice').checked,
       include_practical: $('set-practical').checked,
+      algorithm_count: Number($('set-algorithm-count').value),
+      diagram_count: Number($('set-diagram-count').value),
     };
   }
 
@@ -361,6 +372,9 @@
         <div class="sol ${q.correct === null ? 'pending' : q.correct ? 'ok' : 'no'}">
           <div class="sol-head"><span>Soru ${i + 1}: ${esc(q.topic)} <span class="muted small">${esc(q.unit)}</span></span><span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span></div>
           <div class="sol-text">${P.formatQuestion(q.text)}</div>
+        ${q.diagram && q.type !== 'diagram' ? `<div data-prompt-diagram="${q.id}"></div>` : ''}
+          <label class="field">Öğretmen notu <textarea maxlength="500" data-review-note="${q.id}">${esc(q.teacher_note || '')}</textarea></label>
+          ${q.correct !== null ? `<button type="button" class="btn sm" data-review="${q.id}" data-value="${q.correct}">Notu kaydet</button>` : ''}
           <button type="button" class="btn sm" data-review="${q.id}" data-value="${!q.correct}"> ${q.correct ? "Yanlış olarak işaretle" : "Doğru olarak işaretle"}</button>
           ${q.correct === null ? `<button type="button" class="btn sm" data-review="${q.id}" data-value="false">Yanlış olarak işaretle</button>` : ''}
           ${q.code ? `<pre class="snippet"><code class="codeview">${P.highlight(q.code)}</code></pre>` : ''}
@@ -368,11 +382,15 @@
           ${q.type === "diagram" && q.user_answer ? `<div data-diagram="${q.id}"></div>` : ''}
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
           ${!q.correct ? `<div class="sol-meta"><b>Doğru:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
-          ${q.note ? `<div class="muted">${q.note}</div>` : ''}
+          ${q.note ? `<div class="muted">${esc(q.note)}</div>` : ''}
           ${q.has_trace ? `<div class="row trace-row"><button type="button" class="btn sm${q.correct ? ' subtle' : ''}" data-trace="${q.id}">Kodu adım adım izle</button></div>
           <div class="trace-box hidden" data-trace-box="${q.id}"></div>` : ''}
         </div>`).join('');
       const examId = d.id;
+      d.details.filter(q => q.diagram && q.type !== 'diagram').forEach(q => {
+        const host = $('m-body').querySelector('[data-prompt-diagram="' + q.id + '"]');
+        window.PGADiagram.renderReadOnly(host, '', q.diagram);
+      });
       d.details.filter(q => q.type === 'diagram' && q.user_answer).forEach(q => {
         const host = $('m-body').querySelector('[data-diagram="' + q.id + '"]');
         window.PGADiagram.render(host, q.user_answer, () => {}, null);
@@ -383,7 +401,7 @@
           try {
             await api('/api/results/' + encodeURIComponent(examId) + '/review/' + btn.dataset.review, {
               method: 'PUT', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({correct: btn.dataset.value === 'true'}),
+              body: JSON.stringify({correct: btn.dataset.value === 'true', note: $('m-body').querySelector(`[data-review-note="${btn.dataset.review}"]`).value}),
             });
             await detail(examId);
           } catch (e) { $('net-err').textContent = 'Değerlendirme kaydedilemedi: ' + e.message; }
@@ -460,6 +478,7 @@
   $('btn-logout').addEventListener('click', () => logout(''));
   $('settings-form').addEventListener('submit', saveSettings);
   $('set-count').addEventListener('change', saveQuestionCount);
+  $('set-practical').addEventListener('change', togglePracticalCounts);
   $('btn-toggle-open').addEventListener('click', toggleOpen);
   $('search').addEventListener('input', renderTable);
   $('btn-csv').addEventListener('click', () => downloadCSV(false));

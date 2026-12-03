@@ -29,7 +29,7 @@ def valid_unit_ids(ids):
     return [u for u in dict.fromkeys(ids) if u in UNITS and UNITS[u].generators]
 
 
-def generate_questions(count, unit_ids=None, practical=False, difficulty="karma"):
+def generate_questions(count, unit_ids=None, practical=False, difficulty="karma", practical_counts=None):
     """
     Seçilen ünitelerden dengeli soru üretir: üniteler sırayla birer soru verir,
     her ünite kendi şablonlarını tekrar etmeden karışık sırayla kullanır.
@@ -42,10 +42,16 @@ def generate_questions(count, unit_ids=None, practical=False, difficulty="karma"
     practical_gens = [g for u in chosen for g in u.generators if g.func.__module__.endswith("acik_uclu")]
     pool = []
     if practical:
+        practical_counts = practical_counts or {"algorithm": 1, "diagram": 1}
         for kind in ("algorithm", "diagram"):
-            options = [g for g in practical_gens if g()["type"] == kind]
-            if options and (difficulty in ("karma", "zor")):
-                pool.append(random.choice(options))
+            wanted_count = practical_counts.get(kind, 0)
+            options = [g for g in practical_gens if g()["type"] == kind
+                       and (difficulty == "karma" or g.func.difficulty == difficulty)]
+            if wanted_count > len(options):
+                raise ValueError("Seçilen türde yeterli uygulamalı soru yok.")
+            pool.extend(random.sample(options, wanted_count))
+        if len(pool) > count:
+            raise ValueError("Uygulamalı soru sayısı sınavdaki toplam soruyu aşamaz.")
     capacity = len(pool) + sum(
         1 for unit in chosen for gen in unit.generators
         if not gen.func.__module__.endswith("acik_uclu")

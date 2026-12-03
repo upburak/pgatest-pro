@@ -275,13 +275,17 @@ window.PyTest = (function () {
    */
   function renderQuestion(els, q, n) {
     const isCode = q.type === 'code' || q.type === 'algorithm' || q.type === 'diagram';
+    const promptDiagram = !!q.diagram && q.type !== 'diagram';
     const ext = q.type === 'code' ? '.py' : '.txt';
     els.tab.textContent = (isCode ? 'cevap_' : 'soru_') + String(n).padStart(2, '0') + ext;
     els.code.classList.toggle('hidden', !q.code);
     els.prose.classList.toggle('hidden', !!q.code);
     els.prose.classList.toggle('task', isCode);
-    els.slot.classList.toggle('hidden', !isCode);
+    els.slot.classList.toggle('hidden', !isCode && !promptDiagram);
     if (!isCode) els.slot.innerHTML = '';
+    if (promptDiagram) {
+      window.PGADiagram.renderReadOnly(els.slot, '', q.diagram);
+    }
     // uzun görev metinleri başlık yazısıyla değil, okunaklı gövde yazısıyla gösterilir
     const plain = String(q.text).replace(/<[^>]*>/g, '');
     els.text.classList.toggle('long', plain.length > 90 && !!q.code);

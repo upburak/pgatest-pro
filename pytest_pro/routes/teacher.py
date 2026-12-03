@@ -55,10 +55,19 @@ def update_settings():
     before = settings.get_settings(db)
     proposed = {**before, **updates}
     capacity = sum(sum(not g.func.__module__.endswith("acik_uclu") and (proposed["difficulty"] == "karma" or g.func.difficulty == proposed["difficulty"]) for g in qs.UNITS[u].generators) for u in proposed["units"])
-    if proposed["include_practical"] and "algoritma" in proposed["units"] and proposed["difficulty"] in ("karma", "zor"):
-        capacity += 2
-    if proposed["include_practical"] and proposed["difficulty"] not in ("karma", "zor"):
-        return error("Uygulamalı sorular için zor veya karma düzeyi seçin.", 400)
+    if proposed["include_practical"] and "algoritma" in proposed["units"]:
+        requested = {"algorithm": proposed["algorithm_count"], "diagram": proposed["diagram_count"]}
+        generators = [g for u in proposed["units"] for g in qs.UNITS[u].generators
+                      if g.func.__module__.endswith("acik_uclu")
+                      and (proposed["difficulty"] == "karma" or g.func.difficulty == proposed["difficulty"])]
+        for kind, count in requested.items():
+            available = sum(g()["type"] == kind for g in generators)
+            if count > available:
+                label = "Algoritma" if kind == "algorithm" else "Diyagram"
+                return error(f"{label} için en fazla {available} soru seçilebilir.", 400)
+        if sum(requested.values()) > proposed["question_count"]:
+            return error("Uygulamalı soru sayısı toplam soru sayısını aşamaz.", 400)
+        capacity += sum(requested.values())
     if proposed["include_practical"] and not any(u == "algoritma" for u in proposed["units"]):
         return error("Uygulamalı sorular için 2. üniteyi seçin.", 400)
     if proposed["question_count"] > capacity:
@@ -151,8 +160,8 @@ def result_detail(exam_id):
     details = []
     for q, res in zip(questions, exams.results_of(row, questions, answers)):
         details.append({"id": q["id"], "type": q["type"], "unit": qs.unit_title(q.get("unit")), "topic": q["topic"],
-                        "text": q["text"], "code": q.get("code"), "user_answer": answers.get(str(q["id"]), ""),
-                        "answer": q["answer"], "correct": res["correct"], "note": res["note"],
+                        "text": q["text"], "code": q.get("code"), "diagram": q.get("diagram"), "user_answer": answers.get(str(q["id"]), ""),
+                        "answer": q["answer"], "correct": res["correct"], "note": res["note"], "teacher_note": res.get("teacher_note", ""),
                         "why": exams.why_of(q, answers.get(str(q["id"]), ""), res["correct"]),
                         "has_trace": bool(qs.trace_source(q))})
     return jsonify({"id": row["id"], "name": row["name"], "no": row["no"], "title": row["title"],
@@ -168,6 +177,9 @@ def review_answer(exam_id, question_id):
     data = request.get_json(silent=True)
     if not isinstance(data, dict) or type(data.get("correct")) is not bool:
         return error("Doğruluk değeri gerekli.", 400)
+    note = data.get("note")
+    if note is not None and (not isinstance(note, str) or len(note) > 500):
+        return error("Öğretmen notu en fazla 500 karakter olmalı.", 400)
     db = get_db()
     db.execute("BEGIN IMMEDIATE")
     row = exams.get(db, exam_id)
@@ -184,7 +196,9 @@ def review_answer(exam_id, question_id):
         return error("Soru bulunamadı.", 404)
     answers = json.loads(row["answers"] or "{}")
     results = exams.results_of(row, questions, answers)
-    results[index] = {"correct": data["correct"], "note": "Öğretmen tarafından değerlendirildi."}
+    teacher_note = results[index].get("teacher_note", "") if note is None else note.strip()
+    results[index] = {"correct": data["correct"], "note": "Öğretmen tarafından değerlendirildi.",
+                      "teacher_note": teacher_note}
     count = sum(item["correct"] is True for item in results)
     pending = sum(item["correct"] is None for item in results)
     total = len(questions)

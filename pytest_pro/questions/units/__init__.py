@@ -9,7 +9,7 @@ CHAPTERS = [["bilisim","Bilişim Teknolojilerinin Programlamadaki Yeri","Başlan
     ["ileri","İleri Düzey Algoritma Uygulamaları","İleri","162–193"]]
 
 
-def register_item(unit, topic, number, text, key, solution):
+def register_item(unit, topic, number, text, key, solution, difficulty):
     def item():
         if key in ("D", "Y"):
             answer, wrong = ("True", "False") if key == "D" else ("False", "True")
@@ -18,9 +18,9 @@ def register_item(unit, topic, number, text, key, solution):
         return dict(type="short", text=text, answer=answer, accept=alternatives, solution=solution,
                     norm="sayi_degeri" if answer.isdigit() else "metin_esnek")
 
-    item.difficulty = ("basit" if key in ("D", "Y") else
-                       "zor" if any(x in text.lower() for x in ("adıma git", "geçiş", "döngü", "ikili arama", "sınır"))
-                       else "orta")
+    if difficulty not in ("basit", "orta", "zor"):
+        raise ValueError(f"Geçersiz soru zorluk düzeyi: {difficulty}")
+    item.difficulty = difficulty
     item.__name__ = f"soru_{number:02d}"
     unit.question(topic)(item)
 
@@ -35,5 +35,5 @@ for order, (slug, title, level, pages) in enumerate(CHAPTERS, 1):
             number += 1
             register_item(unit, topic, number, *line.split("|"))
 
-from . import acik_uclu
-MODULES = (acik_uclu,)
+from . import acik_uclu, diyagram_okuma
+MODULES = (acik_uclu, diyagram_okuma)

@@ -21,17 +21,19 @@ Kaynak kitap MEB, *Bilişim Teknolojileri ve Yazılım — Programlamaya Giriş 
 
 | Ünite | Kitap sayfaları | Soru |
 |---|---|---:|
-| Bilişim Teknolojilerinin Programlamadaki Yeri | 12–39 | 25 |
-| Algoritma ile Problem Çözme ve Akış Diyagramı | 40–81 | 109 |
-| Programlamanın Temel Kavramları | 82–121 | 80 |
-| Algoritma ve Akış Diyagramını Test Etme | 122–161 | 70 |
-| İleri Düzey Algoritma Uygulamaları | 162–193 | 70 |
+| Bilişim Teknolojilerinin Programlamadaki Yeri | 12–39 | 35 |
+| Algoritma ile Problem Çözme ve Akış Diyagramı | 40–81 | 139 |
+| Programlamanın Temel Kavramları | 82–121 | 91 |
+| Algoritma ve Akış Diyagramını Test Etme | 122–161 | 75 |
+| İleri Düzey Algoritma Uygulamaları | 162–193 | 75 |
 
-Bankada **354 soru örneği** vardır. Bunların 215'i 43 algoritma ve problem türünün beşer sayısal varyasyonudur. Diğer 135 soru farklı kavram ve durumları ele alır. Dört yeni uygulama sorusu algoritma yazma ve akış diyagramı çizme veya tamamlamayı içerir.
+Bankada **415 soru örneği** vardır. Bunların 215'i 43 algoritma ve problem türünün beşer sayısal varyasyonudur. Diğer 176 soru farklı kavram ve durumları ele alır. Algoritma yazma ve akış diyagramı çizme veya tamamlama için 24 uygulamalı görev vardır.
 
-Öğretmen sınav ayarlarından basit, orta, zor veya karma düzeyini seçebilir. Düzeyler ilk sürümde soru tipi ve ifadelerdeki ipuçlarına göre belirlenmiş yaklaşık sınıflandırmalardır. Seçili ünitelerde yeterli soru yoksa ayarlar kaydedilmez. Karma sınavda mevcut düzeyler sırayla tercih edilir.
+Öğretmen sınav ayarlarından basit, orta, zor veya karma düzeyini seçebilir. Zorluk etiketleri kavram tanıma, uygulama ve çok adımlı akıl yürütme ölçütleriyle soru grubu bazında belirlenmiştir. Seçili ünitelerde veya türde yeterli soru yoksa ayarlar kaydedilmez. Karma sınavda mevcut düzeyler sırayla tercih edilir.
 
-İkinci ünite seçiliyken ve zor veya karma düzeyinde, “Algoritma yazma ve diyagram çizme soruları ekle” seçeneği bir algoritma yazma ve bir diyagram sorusu ekler. Öğrenci şekil araçlarıyla diyagramı oluşturur. Bağlantı için kaynak ve hedef şekillerin başlıklarına sırayla tıklanır. Algoritma ve diyagram yanıtları öğretmen incelemesi bekler. Öğretmen iki yanıtı da doğru veya yanlış olarak işaretlediğinde başarı yüzdesi gösterilir. Öğrenci sonuç ekranını açık tuttuğunda öğretmen değerlendirmesi tamamlanınca başarı oranı kendiliğinden güncellenir. Bu sorular pratik modundaki otomatik değerlendirmeye dahil edilmez.
+İkinci ünite seçiliyken “Algoritma yazma ve diyagram çizme soruları ekle” seçeneğinden her türün sayısı ayrı ayrı belirlenir. Her düzeydeki kullanılabilir soru sayısı farklıdır. Öğrenci şekil araçlarıyla diyagramı oluşturur. Bağlantı için kaynak ve hedef şekillerin başlıklarına sırayla tıklanır. Bağlantılar listesinde ok silinebilir ve etiketi değiştirilebilir.
+
+Algoritma ve diyagram yanıtları öğretmen incelemesi bekler. Öğretmen her cevabı doğru veya yanlış olarak işaretleyip isteğe bağlı not bırakabilir. Tüm incelemeler tamamlandığında başarı yüzdesi gösterilir. Öğrenci sonuç ekranını açık tuttuğunda sonuç kendiliğinden güncellenir. Bu sorular pratik modundaki otomatik değerlendirmeye dahil edilmez.
 
 Soru metinleri `pytest_pro/questions/units/*.psv` dosyalarındadır. Konu ve soru türü dökümü için `python -m pytest_pro.questions.mufredat` komutunu kullanın.
 

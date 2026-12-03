@@ -1,94 +1,109 @@
 # Test süreci · 124–125
-Bir testte beklenen çıktıyı programın ürettiği sonuçtan bağımsız belirlemek gerekir.|D|Hatalı çıktıyı ölçüt almak hatayı gizler.
-Bir programın başlaması bütün hesaplarının doğru olduğunu kanıtlar.|Y|Çalışan program mantık hatası içerebilir.
-Tek bir doğum yılını denemek bütün geçerli yılların davranışını gösterir.|Y|Tek örnek diğer girdileri kapsamaz.
+Bir testte beklenen çıktıyı programın ürettiği sonuçtan bağımsız belirlemek gerekir.|D|Hatalı çıktıyı ölçüt almak hatayı gizler.|orta
+Bir programın başlaması bütün hesaplarının doğru olduğunu kanıtlar.|Y|Çalışan program mantık hatası içerebilir.|orta
+Tek bir doğum yılını denemek bütün geçerli yılların davranışını gösterir.|Y|Tek örnek diğer girdileri kapsamaz.|orta
 # Algoritma testi · 126–136
-En az 20 kitap için indirim uygulayan sistemde indirime hak kazanan en küçük tam sayı kaçtır?|20|Eşitlik en az koşuluna dahildir.
-1 ile 50 dahil arasındaki değerleri kabul eden sistemde üst sınırın hemen dışındaki ilk tam sayı nedir?|51|Elli bir izin verilen en büyük değerden bir fazladır.
-Bölen olarak sıfırı denemek istisnai bir durumu sınar.|D|Sıfıra bölme normal bir sayısal sonuç üretmez.
-En büyük sayıyı bulan algoritmada yalnız ilk sayının büyük olduğu örnekler yeterlidir.|Y|İkinci sayının büyük ve sayıların eşit olduğu durumlar da önemlidir.
-Beklenen çıktı 18, alınan çıktı 16 ise test geçti mi kaldı mı?|kaldı/başarısız/başarısız oldu|Gerçekleşen değer beklentiden farklıdır.
+En az 20 kitap için indirim uygulayan sistemde indirime hak kazanan en küçük tam sayı kaçtır?|20|Eşitlik en az koşuluna dahildir.|orta
+1 ile 50 dahil arasındaki değerleri kabul eden sistemde üst sınırın hemen dışındaki ilk tam sayı nedir?|51|Elli bir izin verilen en büyük değerden bir fazladır.|orta
+Bölen olarak sıfırı denemek istisnai bir durumu sınar.|D|Sıfıra bölme normal bir sayısal sonuç üretmez.|orta
+En büyük sayıyı bulan algoritmada yalnız ilk sayının büyük olduğu örnekler yeterlidir.|Y|İkinci sayının büyük ve sayıların eşit olduğu durumlar da önemlidir.|orta
+Beklenen çıktı 18, alınan çıktı 16 ise test geçti mi kaldı mı?|kaldı/başarısız/başarısız oldu|Gerçekleşen değer beklentiden farklıdır.|orta
 # Akış diyagramı testi · 137–144
-Her kararın yalnızca evet yolunu izlemek her çıkışı dener.|Y|Hayır dalı sınanmamıştır.
-Karar “sıcaklık 10'dan küçük mü?” ise 10 için hangi çıkış izlenir?|hayır|Eşitlik küçüklük koşuluna dahil değildir.
-Ara değerleri tabloya kaydetmek ilk sapmanın yerini bulmayı kolaylaştırır.|D|Beklenen ve gerçekleşen ara değerler karşılaştırılabilir.
-Sayaç sıfırdan başlayıp her geçişte iki artıyor. Üç geçişten sonra kaçtır?|6|Üç kez iki eklenir.
-İki ayrı karar dalı aynı bitiş kutusunda birleşebilir.|D|Farklı yolların ortak sonu olabilir.
+Her kararın yalnızca evet yolunu izlemek her çıkışı dener.|Y|Hayır dalı sınanmamıştır.|orta
+Karar “sıcaklık 10'dan küçük mü?” ise 10 için hangi çıkış izlenir?|hayır|Eşitlik küçüklük koşuluna dahil değildir.|orta
+Ara değerleri tabloya kaydetmek ilk sapmanın yerini bulmayı kolaylaştırır.|D|Beklenen ve gerçekleşen ara değerler karşılaştırılabilir.|orta
+Sayaç sıfırdan başlayıp her geçişte iki artıyor. Üç geçişten sonra kaçtır?|6|Üç kez iki eklenir.|orta
+İki ayrı karar dalı aynı bitiş kutusunda birleşebilir.|D|Farklı yolların ortak sonu olabilir.|basit
 # Hataların olası sonuçları · 145–146
-Bir öğrencinin puanını iki kez toplamak sınıf ortalamasını etkileyebilir.|D|Veri yanlış ağırlıkla hesaba katılır.
-Rota uzunluğunu yanlış bulmak yalnızca ekrandaki yazı tipini etkiler.|Y|Süre ve yakıt tahminleri de uzunluğa dayanabilir.
+Bir öğrencinin puanını iki kez toplamak sınıf ortalamasını etkileyebilir.|D|Veri yanlış ağırlıkla hesaba katılır.|orta
+Rota uzunluğunu yanlış bulmak yalnızca ekrandaki yazı tipini etkiler.|Y|Süre ve yakıt tahminleri de uzunluğa dayanabilir.|orta
 # Hata ayıklama yöntemleri · 147–148
-Kodu çalıştırmadan yapılan inceleme statik mi dinamik mi adlandırılır?|statik/statik analiz|Kaynak metin yürütme olmadan incelenir.
-Tek bir işlevi diğer bileşenlerden bağımsız denetleyen test nedir?|birim testi/birim|Küçük bir bileşen tek başına sınanır.
-İki modülün veri alışverişini denetleyen testin adı nedir?|entegrasyon testi/bütünleştirme testi|Bileşenlerin birlikte çalışması sınanır.
-Hata ayıklayıcıda yürütmeyi seçilen satırda durduran işaretin adı nedir?|kesme noktası/durma noktası/breakpoint|O andaki değişken değerleri incelenebilir.
+Kodu çalıştırmadan yapılan inceleme statik mi dinamik mi adlandırılır?|statik/statik analiz|Kaynak metin yürütme olmadan incelenir.|basit
+Tek bir işlevi diğer bileşenlerden bağımsız denetleyen test nedir?|birim testi/birim|Küçük bir bileşen tek başına sınanır.|basit
+İki modülün veri alışverişini denetleyen testin adı nedir?|entegrasyon testi/bütünleştirme testi|Bileşenlerin birlikte çalışması sınanır.|basit
+Hata ayıklayıcıda yürütmeyi seçilen satırda durduran işaretin adı nedir?|kesme noktası/durma noktası/breakpoint|O andaki değişken değerleri incelenebilir.|basit
 # Hata türleri · 148–150
-Komutun yazımı dilin kurallarını bozuyorsa hangi hata türü oluşur?|söz dizimi hatası/sözdizimi hatası/sentaks hatası/yazım hatası|Dilin biçim kurallarına uyulmamıştır.
-Dikdörtgenin alanı için kenarları çarpmak yerine toplamak hangi tür hatadır?|mantık hatası/mantıksal hata|Program çalışsa bile yanlış işlem yapar.
-Geçerli bir program bulunmayan bir dosyayı açmaya çalıştığında yürütme sırasında hata verebilir.|D|Bazı hatalar kullanılan veriye ve ortama bağlıdır.
+Komutun yazımı dilin kurallarını bozuyorsa hangi hata türü oluşur?|söz dizimi hatası/sözdizimi hatası/sentaks hatası/yazım hatası|Dilin biçim kurallarına uyulmamıştır.|basit
+Dikdörtgenin alanı için kenarları çarpmak yerine toplamak hangi tür hatadır?|mantık hatası/mantıksal hata|Program çalışsa bile yanlış işlem yapar.|orta
+Geçerli bir program bulunmayan bir dosyayı açmaya çalıştığında yürütme sırasında hata verebilir.|D|Bazı hatalar kullanılan veriye ve ortama bağlıdır.|orta
 # Hata kaydı ve çıktıya etki · 151–152
-Hatayı ortaya çıkaran girdi değerlerini yazmak tekrarlanabilir bir hata kaydına katkı sağlar.|D|Aynı koşullar yeniden kurulabilir.
-Sadece “çalışmadı” yazmak, beklenen ve gerçekleşen sonuçları yazmak kadar açıklayıcıdır.|Y|Hangi davranışta sapma olduğu anlaşılmaz.
-Üç puanın toplamı 240 iken algoritma yanlışlıkla ikiye bölüyor. Hatalı çıktı kaçtır?|120|240 ikiye bölünmüştür.
+Hatayı ortaya çıkaran girdi değerlerini yazmak tekrarlanabilir bir hata kaydına katkı sağlar.|D|Aynı koşullar yeniden kurulabilir.|orta
+Sadece “çalışmadı” yazmak, beklenen ve gerçekleşen sonuçları yazmak kadar açıklayıcıdır.|Y|Hangi davranışta sapma olduğu anlaşılmaz.|orta
+Üç puanın toplamı 240 iken algoritma yanlışlıkla ikiye bölüyor. Hatalı çıktı kaçtır?|120|240 ikiye bölünmüştür.|orta
 # Hataları giderme · 153–156
-Bir eşik düzeltildikten sonra eşiğin altı, kendisi ve üstü denenmelidir.|D|Komşu değerler iki dalın sınırını denetler.
-Yanlış çıktıyı elle değiştirmek hesaplama hatasının nedenini kesin olarak giderir.|Y|İşlem başka girdilerde yine yanlış çıkabilir.
-İndirim şartı en az 5 ürünken yazılım altı ve üzerini kabul ediyor. Hangi uygun ürün sayısı dışlanmıştır?|5|Beş ürün indirime dahil olmalıydı.
-Düzeltmeden sonra eskiden çalışan örnekleri yeniden denemek yeni hataları ortaya çıkarabilir.|D|Değişiklik başka davranışları etkileyebilir.
-Eksik sayaç güncellemesini eklemek ile hata mesajını gizlemek aynı etkiye sahiptir.|Y|Güncelleme döngünün davranışını düzeltir.
+Bir eşik düzeltildikten sonra eşiğin altı, kendisi ve üstü denenmelidir.|D|Komşu değerler iki dalın sınırını denetler.|orta
+Yanlış çıktıyı elle değiştirmek hesaplama hatasının nedenini kesin olarak giderir.|Y|İşlem başka girdilerde yine yanlış çıkabilir.|orta
+İndirim şartı en az 5 ürünken yazılım altı ve üzerini kabul ediyor. Hangi uygun ürün sayısı dışlanmıştır?|5|Beş ürün indirime dahil olmalıydı.|orta
+Düzeltmeden sonra eskiden çalışan örnekleri yeniden denemek yeni hataları ortaya çıkarabilir.|D|Değişiklik başka davranışları etkileyebilir.|orta
+Eksik sayaç güncellemesini eklemek ile hata mesajını gizlemek aynı etkiye sahiptir.|Y|Güncelleme döngünün davranışını düzeltir.|orta
 
 # Algoritma testi · 126–136
-En az 5 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|4|Hemen alt değer bir eksiktir.
-En az 7 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|6|Hemen alt değer bir eksiktir.
-En az 9 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|8|Hemen alt değer bir eksiktir.
-En az 11 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|10|Hemen alt değer bir eksiktir.
-En az 13 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|12|Hemen alt değer bir eksiktir.
+En az 5 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|4|Hemen alt değer bir eksiktir.|orta
+En az 7 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|6|Hemen alt değer bir eksiktir.|orta
+En az 9 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|8|Hemen alt değer bir eksiktir.|orta
+En az 11 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|10|Hemen alt değer bir eksiktir.|orta
+En az 13 puan koşulunda sınırın hemen altındaki tam sayı kaçtır?|12|Hemen alt değer bir eksiktir.|orta
 
 # Algoritma testi · 126–136
-En çok 5 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|6|Hemen üst değer bir fazladır.
-En çok 7 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|8|Hemen üst değer bir fazladır.
-En çok 9 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|10|Hemen üst değer bir fazladır.
-En çok 11 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|12|Hemen üst değer bir fazladır.
-En çok 13 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|14|Hemen üst değer bir fazladır.
+En çok 5 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|6|Hemen üst değer bir fazladır.|orta
+En çok 7 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|8|Hemen üst değer bir fazladır.|orta
+En çok 9 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|10|Hemen üst değer bir fazladır.|orta
+En çok 11 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|12|Hemen üst değer bir fazladır.|orta
+En çok 13 kişilik kapasiteyi aşan en küçük tam sayı kaçtır?|14|Hemen üst değer bir fazladır.|orta
 
 # Algoritma testi · 126–136
-Beklenen toplam 5 + 3 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|8|İki girdi toplanır.
-Beklenen toplam 7 + 4 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|11|İki girdi toplanır.
-Beklenen toplam 9 + 6 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|15|İki girdi toplanır.
-Beklenen toplam 11 + 8 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|19|İki girdi toplanır.
-Beklenen toplam 13 + 10 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|23|İki girdi toplanır.
+Beklenen toplam 5 + 3 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|8|İki girdi toplanır.|orta
+Beklenen toplam 7 + 4 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|11|İki girdi toplanır.|orta
+Beklenen toplam 9 + 6 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|15|İki girdi toplanır.|orta
+Beklenen toplam 11 + 8 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|19|İki girdi toplanır.|orta
+Beklenen toplam 13 + 10 iken sistem yalnız ilk sayıyı gösteriyor. Beklenen çıktı kaçtır?|23|İki girdi toplanır.|orta
 
 # Algoritma testi · 126–136
-Algoritma 5 ile 3 toplamını 5 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
-Algoritma 7 ile 4 toplamını 7 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
-Algoritma 9 ile 6 toplamını 9 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
-Algoritma 11 ile 8 toplamını 11 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
-Algoritma 13 ile 10 toplamını 13 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.
+Algoritma 5 ile 3 toplamını 5 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.|orta
+Algoritma 7 ile 4 toplamını 7 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.|orta
+Algoritma 9 ile 6 toplamını 9 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.|orta
+Algoritma 11 ile 8 toplamını 11 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.|orta
+Algoritma 13 ile 10 toplamını 13 hesaplıyor. Sonuç hatalı mı?|evet|İkinci sayı da toplama katılmalıdır.|orta
 
 # Akış diyagramı testi · 137–144
-Sayaç 5 ile başlayıp 3 kez iki artıyor. Son değer kaçtır?|11|Her tur iki eklenir.
-Sayaç 7 ile başlayıp 4 kez iki artıyor. Son değer kaçtır?|15|Her tur iki eklenir.
-Sayaç 9 ile başlayıp 6 kez iki artıyor. Son değer kaçtır?|21|Her tur iki eklenir.
-Sayaç 11 ile başlayıp 8 kez iki artıyor. Son değer kaçtır?|27|Her tur iki eklenir.
-Sayaç 13 ile başlayıp 10 kez iki artıyor. Son değer kaçtır?|33|Her tur iki eklenir.
+Sayaç 5 ile başlayıp 3 kez iki artıyor. Son değer kaçtır?|11|Her tur iki eklenir.|zor
+Sayaç 7 ile başlayıp 4 kez iki artıyor. Son değer kaçtır?|15|Her tur iki eklenir.|zor
+Sayaç 9 ile başlayıp 6 kez iki artıyor. Son değer kaçtır?|21|Her tur iki eklenir.|zor
+Sayaç 11 ile başlayıp 8 kez iki artıyor. Son değer kaçtır?|27|Her tur iki eklenir.|zor
+Sayaç 13 ile başlayıp 10 kez iki artıyor. Son değer kaçtır?|33|Her tur iki eklenir.|zor
 
 # Akış diyagramı testi · 137–144
-Akışta X = 5, sonra X'e 3, ardından 1 ekleniyor. Son X kaçtır?|9|İki güncelleme sırayla yapılır.
-Akışta X = 7, sonra X'e 4, ardından 1 ekleniyor. Son X kaçtır?|12|İki güncelleme sırayla yapılır.
-Akışta X = 9, sonra X'e 6, ardından 1 ekleniyor. Son X kaçtır?|16|İki güncelleme sırayla yapılır.
-Akışta X = 11, sonra X'e 8, ardından 1 ekleniyor. Son X kaçtır?|20|İki güncelleme sırayla yapılır.
-Akışta X = 13, sonra X'e 10, ardından 1 ekleniyor. Son X kaçtır?|24|İki güncelleme sırayla yapılır.
+Akışta X = 5, sonra X'e 3, ardından 1 ekleniyor. Son X kaçtır?|9|İki güncelleme sırayla yapılır.|zor
+Akışta X = 7, sonra X'e 4, ardından 1 ekleniyor. Son X kaçtır?|12|İki güncelleme sırayla yapılır.|zor
+Akışta X = 9, sonra X'e 6, ardından 1 ekleniyor. Son X kaçtır?|16|İki güncelleme sırayla yapılır.|zor
+Akışta X = 11, sonra X'e 8, ardından 1 ekleniyor. Son X kaçtır?|20|İki güncelleme sırayla yapılır.|zor
+Akışta X = 13, sonra X'e 10, ardından 1 ekleniyor. Son X kaçtır?|24|İki güncelleme sırayla yapılır.|zor
 
 # Hata kaydı ve çıktıya etki · 151–152
-Beklenen sonuç 5, gerçekleşen 3. Beklenenden gerçekleşeni çıkarınca kaç kalır?|2|İşaretli fark hesaplanır.
-Beklenen sonuç 7, gerçekleşen 4. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
-Beklenen sonuç 9, gerçekleşen 6. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
-Beklenen sonuç 11, gerçekleşen 8. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
-Beklenen sonuç 13, gerçekleşen 10. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.
+Beklenen sonuç 5, gerçekleşen 3. Beklenenden gerçekleşeni çıkarınca kaç kalır?|2|İşaretli fark hesaplanır.|orta
+Beklenen sonuç 7, gerçekleşen 4. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.|orta
+Beklenen sonuç 9, gerçekleşen 6. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.|orta
+Beklenen sonuç 11, gerçekleşen 8. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.|orta
+Beklenen sonuç 13, gerçekleşen 10. Beklenenden gerçekleşeni çıkarınca kaç kalır?|3|İşaretli fark hesaplanır.|orta
 
 # Hataları giderme · 153–156
-En az 5 koşulunda sistem 5 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
-En az 7 koşulunda sistem 7 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
-En az 9 koşulunda sistem 9 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
-En az 11 koşulunda sistem 11 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
-En az 13 koşulunda sistem 13 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.
+En az 5 koşulunda sistem 5 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.|orta
+En az 7 koşulunda sistem 7 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.|orta
+En az 9 koşulunda sistem 9 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.|orta
+En az 11 koşulunda sistem 11 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.|orta
+En az 13 koşulunda sistem 13 değerini reddediyor. Bu değer kabul edilmeli mi?|evet|En az sınır değerini kapsar.|orta
+
+# Algoritma testi · 126–136
+Geçerli yaş aralığı 10–15 dahil ise sınır değerlerinden biri olan en küçük geçerli yaş kaçtır?|10|Alt sınır aralığa dahildir.|orta
+
+# Akış diyagramı testi · 137–144
+Bir diyagramda kararın her iki çıkışını sınamak, yalnızca bir çıkışını sınamaktan daha çok yolu kapsar.|D|Evet ve hayır kolları ayrı ayrı kontrol edilir.|orta
+
+# Hata türleri · 148–150
+Çalışan bir algoritmanın ortalama yerine toplam göstermesi mantık hatasına örnek olabilir.|D|İşlem yapılır fakat istenen sonuç üretilmez.|orta
+
+# Hata kaydı ve çıktıya etki · 151–152
+Bir hata raporuna kullanılan girdi ve beklenen sonucu eklemek sorunu yeniden üretmeye yardımcı olur.|D|Aynı durum tekrar kurulabilir ve sonuç karşılaştırılabilir.|orta
+
+# Hataları giderme · 153–156
+Bir hata giderildikten sonra önceki doğru örnekleri tekrar çalıştırmak yeni hataları bulmaya yardımcı olur.|D|Düzeltme başka davranışları etkileyebilir.|orta

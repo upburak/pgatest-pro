@@ -29,8 +29,9 @@ def start():
         return error("Ad Soyad ve Okul No zorunludur.", 400)
 
     db = get_db()
-    settings = get_settings(db)
     exams.finalize_expired(db)
+    db.execute("BEGIN IMMEDIATE")
+    settings = get_settings(db)
     t = clock.now()
 
     active = db.execute(
@@ -39,10 +40,14 @@ def start():
     if active:
         # Aynı öğrenci (sayfa yenileme, cihaz değişikliği) -> kaldığı yerden devam
         if active["name"].casefold() == name.casefold():
-            return jsonify(exams.state(active, t))
+            state = exams.state(active, t)
+            db.rollback()
+            return jsonify(state)
+        db.rollback()
         return error("Bu okul numarasıyla devam eden başka bir sınav var. Öğretmenine başvur.", 409)
 
     if not settings["exam_open"]:
+        db.rollback()
         return error("Sınav şu an kapalı. Öğretmenin sınavı açınca tekrar dene.", 403)
     session_id = sessions.ensure_open(db, settings["title"], t)
     if not settings["allow_retake"] and db.execute(
@@ -129,8 +134,10 @@ def _result(row, db):
     results = exams.results_of(row, questions, answers)
     for q, res in zip(questions, results):
         item = {"id": q["id"], "topic": q["topic"], "correct": res["correct"]}
+        if res.get("teacher_note"):
+            item["teacher_note"] = res["teacher_note"]
         if show:
-            item.update({"type": q["type"], "text": q["text"], "code": q.get("code"),
+            item.update({"type": q["type"], "text": q["text"], "code": q.get("code"), "diagram": q.get("diagram"),
                          "user_answer": answers.get(str(q["id"]), ""), "answer": q["answer"],
                          "note": res["note"], "solution": q["solution"],
                          "why": exams.why_of(q, answers.get(str(q["id"]), ""), res["correct"]),

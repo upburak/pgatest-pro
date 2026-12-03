@@ -1,145 +1,160 @@
 # Problemi tanımlama · 42–44
-Bir okulun tüm ders programında öğretmen, derslik ve saat kısıtlarının etkileşmesi problemi basit mi karmaşık mı yapar?|karmaşık/karmaşık problem|Bir karar diğer yerleştirmeleri etkiler.
-Servis gecikmesinin hangi durakta başladığını saptamak problemi tanımlamaya katkı sağlar.|D|Gecikmenin ortaya çıktığı koşullar belirginleşir.
-Bir çözümün başarısını değerlendirmek için hedefin belirsiz olması yararlıdır.|Y|Sonuç belirli bir hedefle karşılaştırılır.
+Bir okulun tüm ders programında öğretmen, derslik ve saat kısıtlarının etkileşmesi problemi basit mi karmaşık mı yapar?|karmaşık/karmaşık problem|Bir karar diğer yerleştirmeleri etkiler.|orta
+Servis gecikmesinin hangi durakta başladığını saptamak problemi tanımlamaya katkı sağlar.|D|Gecikmenin ortaya çıktığı koşullar belirginleşir.|orta
+Bir çözümün başarısını değerlendirmek için hedefin belirsiz olması yararlıdır.|Y|Sonuç belirli bir hedefle karşılaştırılır.|orta
 # Çözüm gereksinimleri · 45–49
-Bir gezi bütçesini sadece kişi sayısıyla hesaplamak her zaman mümkündür.|Y|Ücretler veya maliyet bilgisi de gerekir.
-Bir proje için “iki saati aşmayacak” koşulu hedef mi kısıt mı belirtir?|kısıt/kısıtlama|İşlem süresine üst sınır konur.
-Büyük bir görevi alt görevlere ayırmak çözümü kolaylaştırabilir.|D|Parçalar ayrı ayrı ele alınabilir.
+Bir gezi bütçesini sadece kişi sayısıyla hesaplamak her zaman mümkündür.|Y|Ücretler veya maliyet bilgisi de gerekir.|orta
+Bir proje için “iki saati aşmayacak” koşulu hedef mi kısıt mı belirtir?|kısıt/kısıtlama|İşlem süresine üst sınır konur.|orta
+Büyük bir görevi alt görevlere ayırmak çözümü kolaylaştırabilir.|D|Parçalar ayrı ayrı ele alınabilir.|orta
 # Girdi, işlem ve çıktı · 50–52
-Bilet ücreti ve kişi sayısını alan bir sistemde birim ücret hangi aşamaya aittir?|girdi/giriş|Dışarıdan sağlanan bir değerdir.
-Dikdörtgenin iki kenarını çarpma, girdi-işlem-çıktı modelinde hangi aşamadır?|işlem|Veri üzerinde hesap yapılır.
-Gezi için hesaplanan toplam tutarın gösterilmesi hangi aşamadır?|çıktı/çıkış|Sonuç kullanıcıya sunulur.
+Bilet ücreti ve kişi sayısını alan bir sistemde birim ücret hangi aşamaya aittir?|girdi/giriş|Dışarıdan sağlanan bir değerdir.|orta
+Dikdörtgenin iki kenarını çarpma, girdi-işlem-çıktı modelinde hangi aşamadır?|işlem|Veri üzerinde hesap yapılır.|orta
+Gezi için hesaplanan toplam tutarın gösterilmesi hangi aşamadır?|çıktı/çıkış|Sonuç kullanıcıya sunulur.|orta
 # Algoritma kavramı · 53–55
-“Biraz bekle” komutunu iki kişi farklı süreler olarak yorumluyor. Bu komutun hangi kusurudur?|belirsizlik/açık olmama|Bekleme süresi kesin tanımlanmamıştır.
-Bir algoritma mutlaka bir programlama dilinde yazılır.|Y|Doğal dille de açık adımlar belirtilebilir.
-Sürekli aynı adıma dönen ve bitmeyen bir çözüm sonluluk özelliğini sağlar.|Y|Sonlu bir çözüm bitişe ulaşır.
+“Biraz bekle” komutunu iki kişi farklı süreler olarak yorumluyor. Bu komutun hangi kusurudur?|belirsizlik/açık olmama|Bekleme süresi kesin tanımlanmamıştır.|orta
+Bir algoritma mutlaka bir programlama dilinde yazılır.|Y|Doğal dille de açık adımlar belirtilebilir.|basit
+Sürekli aynı adıma dönen ve bitmeyen bir çözüm sonluluk özelliğini sağlar.|Y|Sonlu bir çözüm bitişe ulaşır.|orta
 # Algoritma yapıları · 56–58
-Adı al, kartı oluştur, kartı göster. Adımların hep bu sırada işlenmesi hangi yapıdır?|sıralı yapı/sıralı/doğrusal yapı|Dallanma ya da tekrar yoktur.
-Yaşa bakıp iki farklı ücretten birini seçmek hangi yapıyı gerektirir?|karar/karar yapısı/seçim/koşul|Koşul izlenecek yolu belirler.
-Kutuda fiş kaldığı sürece bir fiş oku. Bu tekrar yapısına ne denir?|döngü/tekrar/döngü yapısı|İşlem koşula bağlı yinelenir.
+Adı al, kartı oluştur, kartı göster. Adımların hep bu sırada işlenmesi hangi yapıdır?|sıralı yapı/sıralı/doğrusal yapı|Dallanma ya da tekrar yoktur.|basit
+Yaşa bakıp iki farklı ücretten birini seçmek hangi yapıyı gerektirir?|karar/karar yapısı/seçim/koşul|Koşul izlenecek yolu belirler.|orta
+Kutuda fiş kaldığı sürece bir fiş oku. Bu tekrar yapısına ne denir?|döngü/tekrar/döngü yapısı|İşlem koşula bağlı yinelenir.|basit
 # Programlama ve diller · 59–61
-Bir çözümü bilgisayarın uygulayabileceği komutlara dönüştürme işi nedir?|programlama/kodlama|Çözüm bir dilin komutlarıyla ifade edilir.
-Aynı algoritma farklı dillerle gerçekleştirilebilir.|D|Çözüm mantığı seçilen dilin yazımından bağımsızdır.
-Yüksek seviyeli diller genellikle makine kodundan daha kolay okunur.|D|Komutları donanım ayrıntılarını soyutlar.
+Bir çözümü bilgisayarın uygulayabileceği komutlara dönüştürme işi nedir?|programlama/kodlama|Çözüm bir dilin komutlarıyla ifade edilir.|basit
+Aynı algoritma farklı dillerle gerçekleştirilebilir.|D|Çözüm mantığı seçilen dilin yazımından bağımsızdır.|orta
+Yüksek seviyeli diller genellikle makine kodundan daha kolay okunur.|D|Komutları donanım ayrıntılarını soyutlar.|basit
 # Akış diyagramları · 62–64
-Okların yönünü değiştirmek diyagramın işlem sırasını değiştirebilir.|D|Oklar sonraki adımı gösterir.
-Bir diyagramın çizilmiş olması her girdide doğru çalıştığını kanıtlar.|Y|Davranışı test edilmelidir.
+Okların yönünü değiştirmek diyagramın işlem sırasını değiştirebilir.|D|Oklar sonraki adımı gösterir.|orta
+Bir diyagramın çizilmiş olması her girdide doğru çalıştığını kanıtlar.|Y|Davranışı test edilmelidir.|orta
 # Diyagram elemanları · 65–71
-Koşula göre iki yoldan birini seçmek için hangi geometrik şekil kullanılır?|eşkenar dörtgen/baklava dilimi|Karar kutusundan koşula göre dallar çıkar.
-Toplamı ikiyle çarpma işlemini gösteren standart kutunun şekli nedir?|dikdörtgen|Hesaplama işlem kutusunda gösterilir.
-Genel giriş-çıkış kutusunun geometrik şekli nedir?|paralelkenar|Paralelkenar veri girişini veya çıkışını belirtir.
-Ok uçları diyagramda yalnız süsleme görevi görür.|Y|Yürütmenin yönünü gösterirler.
+Koşula göre iki yoldan birini seçmek için hangi geometrik şekil kullanılır?|eşkenar dörtgen/baklava dilimi|Karar kutusundan koşula göre dallar çıkar.|basit
+Toplamı ikiyle çarpma işlemini gösteren standart kutunun şekli nedir?|dikdörtgen|Hesaplama işlem kutusunda gösterilir.|basit
+Genel giriş-çıkış kutusunun geometrik şekli nedir?|paralelkenar|Paralelkenar veri girişini veya çıkışını belirtir.|basit
+Ok uçları diyagramda yalnız süsleme görevi görür.|Y|Yürütmenin yönünü gösterirler.|basit
 # Akış diyagramı okuma · 72–74
-Karar kutusunda “kalan koltuk sıfır mı?” soruluyor. Üç koltuk varsa hangi çıkış izlenir?|hayır|Üç sıfıra eşit değildir.
-Sayaç 2 ile başlıyor, 1 artırılıyor ve yazdırılıyor. Hangi sayı görünür?|3|Yazdırma artırmadan sonra gelir.
-Bir kararın evet çıkışı sona gidiyorsa hayır çıkışı da doğrudan sona bağlanmalıdır.|Y|Her dal farklı adımlara gidebilir.
+Karar kutusunda “kalan koltuk sıfır mı?” soruluyor. Üç koltuk varsa hangi çıkış izlenir?|hayır|Üç sıfıra eşit değildir.|orta
+Sayaç 2 ile başlıyor, 1 artırılıyor ve yazdırılıyor. Hangi sayı görünür?|3|Yazdırma artırmadan sonra gelir.|orta
+Bir kararın evet çıkışı sona gidiyorsa hayır çıkışı da doğrudan sona bağlanmalıdır.|Y|Her dal farklı adımlara gidebilir.|orta
 # Akış diyagramı tasarlama · 75–77
-İki giriş değerinin ortalamasını hesaplamadan önce bu değerler alınmalıdır.|D|İşlem girdilere dayanır.
-Uyarı yalnızca stok sıfırsa gösterilecek. Bu iki durumu ayırmak için hangi kutu gerekir?|karar/karar kutusu/koşul|Stok koşulu sonraki adımı belirler.
-Koşulu etkileyen hiçbir değerin değişmediği bir döngü bazı girdiler için hiç bitmeyebilir.|D|Koşul başlangıçtaki doğruluk değerini koruyabilir.
+İki giriş değerinin ortalamasını hesaplamadan önce bu değerler alınmalıdır.|D|İşlem girdilere dayanır.|orta
+Uyarı yalnızca stok sıfırsa gösterilecek. Bu iki durumu ayırmak için hangi kutu gerekir?|karar/karar kutusu/koşul|Stok koşulu sonraki adımı belirler.|orta
+Koşulu etkileyen hiçbir değerin değişmediği bir döngü bazı girdiler için hiç bitmeyebilir.|D|Koşul başlangıçtaki doğruluk değerini koruyabilir.|orta
 
 # Girdi, işlem ve çıktı · 50–52
-Kenarları 5 ve 3 birim olan dikdörtgenin çevresi kaçtır?|16|Kenarların toplamının iki katı alınır.
-Kenarları 7 ve 4 birim olan dikdörtgenin çevresi kaçtır?|22|Kenarların toplamının iki katı alınır.
-Kenarları 9 ve 6 birim olan dikdörtgenin çevresi kaçtır?|30|Kenarların toplamının iki katı alınır.
-Kenarları 11 ve 8 birim olan dikdörtgenin çevresi kaçtır?|38|Kenarların toplamının iki katı alınır.
-Kenarları 13 ve 10 birim olan dikdörtgenin çevresi kaçtır?|46|Kenarların toplamının iki katı alınır.
+Kenarları 5 ve 3 birim olan dikdörtgenin çevresi kaçtır?|16|Kenarların toplamının iki katı alınır.|orta
+Kenarları 7 ve 4 birim olan dikdörtgenin çevresi kaçtır?|22|Kenarların toplamının iki katı alınır.|orta
+Kenarları 9 ve 6 birim olan dikdörtgenin çevresi kaçtır?|30|Kenarların toplamının iki katı alınır.|orta
+Kenarları 11 ve 8 birim olan dikdörtgenin çevresi kaçtır?|38|Kenarların toplamının iki katı alınır.|orta
+Kenarları 13 ve 10 birim olan dikdörtgenin çevresi kaçtır?|46|Kenarların toplamının iki katı alınır.|orta
 
 # Girdi, işlem ve çıktı · 50–52
-Kenarları 5 ve 3 birim olan dikdörtgenin alanı kaçtır?|15|İki kenar çarpılır.
-Kenarları 7 ve 4 birim olan dikdörtgenin alanı kaçtır?|28|İki kenar çarpılır.
-Kenarları 9 ve 6 birim olan dikdörtgenin alanı kaçtır?|54|İki kenar çarpılır.
-Kenarları 11 ve 8 birim olan dikdörtgenin alanı kaçtır?|88|İki kenar çarpılır.
-Kenarları 13 ve 10 birim olan dikdörtgenin alanı kaçtır?|130|İki kenar çarpılır.
+Kenarları 5 ve 3 birim olan dikdörtgenin alanı kaçtır?|15|İki kenar çarpılır.|orta
+Kenarları 7 ve 4 birim olan dikdörtgenin alanı kaçtır?|28|İki kenar çarpılır.|orta
+Kenarları 9 ve 6 birim olan dikdörtgenin alanı kaçtır?|54|İki kenar çarpılır.|orta
+Kenarları 11 ve 8 birim olan dikdörtgenin alanı kaçtır?|88|İki kenar çarpılır.|orta
+Kenarları 13 ve 10 birim olan dikdörtgenin alanı kaçtır?|130|İki kenar çarpılır.|orta
 
 # Girdi, işlem ve çıktı · 50–52
-Bir kalem 5 TL ise 3 kalem kaç TL'dir?|15|Birim fiyat adetle çarpılır.
-Bir kalem 7 TL ise 4 kalem kaç TL'dir?|28|Birim fiyat adetle çarpılır.
-Bir kalem 9 TL ise 6 kalem kaç TL'dir?|54|Birim fiyat adetle çarpılır.
-Bir kalem 11 TL ise 8 kalem kaç TL'dir?|88|Birim fiyat adetle çarpılır.
-Bir kalem 13 TL ise 10 kalem kaç TL'dir?|130|Birim fiyat adetle çarpılır.
+Bir kalem 5 TL ise 3 kalem kaç TL'dir?|15|Birim fiyat adetle çarpılır.|basit
+Bir kalem 7 TL ise 4 kalem kaç TL'dir?|28|Birim fiyat adetle çarpılır.|basit
+Bir kalem 9 TL ise 6 kalem kaç TL'dir?|54|Birim fiyat adetle çarpılır.|basit
+Bir kalem 11 TL ise 8 kalem kaç TL'dir?|88|Birim fiyat adetle çarpılır.|basit
+Bir kalem 13 TL ise 10 kalem kaç TL'dir?|130|Birim fiyat adetle çarpılır.|basit
 
 # Girdi, işlem ve çıktı · 50–52
-5 kutuda 3 silgi varsa toplam kaç silgi vardır?|15|Kutu sayısı ve her kutudaki adet çarpılır.
-7 kutuda 4 silgi varsa toplam kaç silgi vardır?|28|Kutu sayısı ve her kutudaki adet çarpılır.
-9 kutuda 6 silgi varsa toplam kaç silgi vardır?|54|Kutu sayısı ve her kutudaki adet çarpılır.
-11 kutuda 8 silgi varsa toplam kaç silgi vardır?|88|Kutu sayısı ve her kutudaki adet çarpılır.
-13 kutuda 10 silgi varsa toplam kaç silgi vardır?|130|Kutu sayısı ve her kutudaki adet çarpılır.
+5 kutuda 3 silgi varsa toplam kaç silgi vardır?|15|Kutu sayısı ve her kutudaki adet çarpılır.|basit
+7 kutuda 4 silgi varsa toplam kaç silgi vardır?|28|Kutu sayısı ve her kutudaki adet çarpılır.|basit
+9 kutuda 6 silgi varsa toplam kaç silgi vardır?|54|Kutu sayısı ve her kutudaki adet çarpılır.|basit
+11 kutuda 8 silgi varsa toplam kaç silgi vardır?|88|Kutu sayısı ve her kutudaki adet çarpılır.|basit
+13 kutuda 10 silgi varsa toplam kaç silgi vardır?|130|Kutu sayısı ve her kutudaki adet çarpılır.|basit
 
 # Girdi, işlem ve çıktı · 50–52
-5 TL'ye 3 TL eklenirse toplam kaç TL olur?|8|Tutarlar toplanır.
-7 TL'ye 4 TL eklenirse toplam kaç TL olur?|11|Tutarlar toplanır.
-9 TL'ye 6 TL eklenirse toplam kaç TL olur?|15|Tutarlar toplanır.
-11 TL'ye 8 TL eklenirse toplam kaç TL olur?|19|Tutarlar toplanır.
-13 TL'ye 10 TL eklenirse toplam kaç TL olur?|23|Tutarlar toplanır.
+5 TL'ye 3 TL eklenirse toplam kaç TL olur?|8|Tutarlar toplanır.|basit
+7 TL'ye 4 TL eklenirse toplam kaç TL olur?|11|Tutarlar toplanır.|basit
+9 TL'ye 6 TL eklenirse toplam kaç TL olur?|15|Tutarlar toplanır.|basit
+11 TL'ye 8 TL eklenirse toplam kaç TL olur?|19|Tutarlar toplanır.|basit
+13 TL'ye 10 TL eklenirse toplam kaç TL olur?|23|Tutarlar toplanır.|basit
 
 # Algoritma yapıları · 56–58
-1. Başla  2. Sayı = 5  3. Sayıyı 3 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|8|Başlangıca artış eklenir.
-1. Başla  2. Sayı = 7  3. Sayıyı 4 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|11|Başlangıca artış eklenir.
-1. Başla  2. Sayı = 9  3. Sayıyı 6 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|15|Başlangıca artış eklenir.
-1. Başla  2. Sayı = 11  3. Sayıyı 8 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|19|Başlangıca artış eklenir.
-1. Başla  2. Sayı = 13  3. Sayıyı 10 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|23|Başlangıca artış eklenir.
+1. Başla  2. Sayı = 5  3. Sayıyı 3 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|8|Başlangıca artış eklenir.|orta
+1. Başla  2. Sayı = 7  3. Sayıyı 4 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|11|Başlangıca artış eklenir.|orta
+1. Başla  2. Sayı = 9  3. Sayıyı 6 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|15|Başlangıca artış eklenir.|orta
+1. Başla  2. Sayı = 11  3. Sayıyı 8 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|19|Başlangıca artış eklenir.|orta
+1. Başla  2. Sayı = 13  3. Sayıyı 10 artır  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|23|Başlangıca artış eklenir.|orta
 
 # Algoritma yapıları · 56–58
-1. Başla  2. Sayı = 5  3. Sayıdan 3 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|2|Başlangıçtan belirtilen miktar çıkarılır.
-1. Başla  2. Sayı = 7  3. Sayıdan 4 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.
-1. Başla  2. Sayı = 9  3. Sayıdan 6 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.
-1. Başla  2. Sayı = 11  3. Sayıdan 8 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.
-1. Başla  2. Sayı = 13  3. Sayıdan 10 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.
+1. Başla  2. Sayı = 5  3. Sayıdan 3 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|2|Başlangıçtan belirtilen miktar çıkarılır.|orta
+1. Başla  2. Sayı = 7  3. Sayıdan 4 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.|orta
+1. Başla  2. Sayı = 9  3. Sayıdan 6 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.|orta
+1. Başla  2. Sayı = 11  3. Sayıdan 8 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.|orta
+1. Başla  2. Sayı = 13  3. Sayıdan 10 çıkar  4. Sonucu yaz  5. Bitir. Çıktı nedir?|3|Başlangıçtan belirtilen miktar çıkarılır.|orta
 
 # Algoritma yapıları · 56–58
-1. Başla  2. X = 5  3. X'i iki katına çıkar  4. X'e 3 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|13|Önce iki kat alınır sonra ekleme yapılır.
-1. Başla  2. X = 7  3. X'i iki katına çıkar  4. X'e 4 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|18|Önce iki kat alınır sonra ekleme yapılır.
-1. Başla  2. X = 9  3. X'i iki katına çıkar  4. X'e 6 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|24|Önce iki kat alınır sonra ekleme yapılır.
-1. Başla  2. X = 11  3. X'i iki katına çıkar  4. X'e 8 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|30|Önce iki kat alınır sonra ekleme yapılır.
-1. Başla  2. X = 13  3. X'i iki katına çıkar  4. X'e 10 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|36|Önce iki kat alınır sonra ekleme yapılır.
+1. Başla  2. X = 5  3. X'i iki katına çıkar  4. X'e 3 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|13|Önce iki kat alınır sonra ekleme yapılır.|orta
+1. Başla  2. X = 7  3. X'i iki katına çıkar  4. X'e 4 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|18|Önce iki kat alınır sonra ekleme yapılır.|orta
+1. Başla  2. X = 9  3. X'i iki katına çıkar  4. X'e 6 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|24|Önce iki kat alınır sonra ekleme yapılır.|orta
+1. Başla  2. X = 11  3. X'i iki katına çıkar  4. X'e 8 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|30|Önce iki kat alınır sonra ekleme yapılır.|orta
+1. Başla  2. X = 13  3. X'i iki katına çıkar  4. X'e 10 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|36|Önce iki kat alınır sonra ekleme yapılır.|orta
 
 # Algoritma yapıları · 56–58
-1. Başla  2. X = 5  3. X'e 3 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|16|Önce toplama sonra iki kat yapılır.
-1. Başla  2. X = 7  3. X'e 4 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|22|Önce toplama sonra iki kat yapılır.
-1. Başla  2. X = 9  3. X'e 6 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|30|Önce toplama sonra iki kat yapılır.
-1. Başla  2. X = 11  3. X'e 8 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|38|Önce toplama sonra iki kat yapılır.
-1. Başla  2. X = 13  3. X'e 10 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|46|Önce toplama sonra iki kat yapılır.
+1. Başla  2. X = 5  3. X'e 3 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|16|Önce toplama sonra iki kat yapılır.|orta
+1. Başla  2. X = 7  3. X'e 4 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|22|Önce toplama sonra iki kat yapılır.|orta
+1. Başla  2. X = 9  3. X'e 6 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|30|Önce toplama sonra iki kat yapılır.|orta
+1. Başla  2. X = 11  3. X'e 8 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|38|Önce toplama sonra iki kat yapılır.|orta
+1. Başla  2. X = 13  3. X'e 10 ekle  4. X'i iki katına çıkar  5. X'i yaz  6. Bitir. Çıktı nedir?|46|Önce toplama sonra iki kat yapılır.|orta
 
 # Algoritma yapıları · 56–58
-1. Başla  2. X = 3  3. X, 5'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|4|Koşul doğruysa 4. adım atlanır.
-1. Başla  2. X = 4  3. X, 7'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|5|Koşul doğruysa 4. adım atlanır.
-1. Başla  2. X = 6  3. X, 6'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|7|Koşul doğruysa 4. adım atlanır.
-1. Başla  2. X = 11  3. X, 8'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|11|Koşul doğruysa 4. adım atlanır.
-1. Başla  2. X = 13  3. X, 10'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|13|Koşul doğruysa 4. adım atlanır.
+1. Başla  2. X = 3  3. X, 5'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|4|Koşul doğruysa 4. adım atlanır.|zor
+1. Başla  2. X = 4  3. X, 7'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|5|Koşul doğruysa 4. adım atlanır.|zor
+1. Başla  2. X = 6  3. X, 6'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|7|Koşul doğruysa 4. adım atlanır.|zor
+1. Başla  2. X = 11  3. X, 8'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|11|Koşul doğruysa 4. adım atlanır.|zor
+1. Başla  2. X = 13  3. X, 10'den büyükse 5. adıma git  4. X'e 1 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|13|Koşul doğruysa 4. adım atlanır.|zor
 
 # Algoritma yapıları · 56–58
-1. Başla  2. X = 3  3. X, 5'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|3|Koşul doğruysa ekleme atlanır.
-1. Başla  2. X = 4  3. X, 7'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|4|Koşul doğruysa ekleme atlanır.
-1. Başla  2. X = 6  3. X, 6'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|8|Koşul doğruysa ekleme atlanır.
-1. Başla  2. X = 11  3. X, 8'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|13|Koşul doğruysa ekleme atlanır.
-1. Başla  2. X = 13  3. X, 10'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|15|Koşul doğruysa ekleme atlanır.
+1. Başla  2. X = 3  3. X, 5'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|3|Koşul doğruysa ekleme atlanır.|zor
+1. Başla  2. X = 4  3. X, 7'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|4|Koşul doğruysa ekleme atlanır.|zor
+1. Başla  2. X = 6  3. X, 6'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|8|Koşul doğruysa ekleme atlanır.|zor
+1. Başla  2. X = 11  3. X, 8'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|13|Koşul doğruysa ekleme atlanır.|zor
+1. Başla  2. X = 13  3. X, 10'den küçükse 5. adıma git  4. X'e 2 ekle  5. X'i yaz  6. Bitir. Çıktı nedir?|15|Koşul doğruysa ekleme atlanır.|zor
 
 # Algoritma yapıları · 56–58
-1. Başla  2. X = 5  3. X'i 1 artır  4. X 3'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|6|Artırma en az bir kez yapılır.
-1. Başla  2. X = 7  3. X'i 1 artır  4. X 4'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|8|Artırma en az bir kez yapılır.
-1. Başla  2. X = 9  3. X'i 1 artır  4. X 6'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|10|Artırma en az bir kez yapılır.
-1. Başla  2. X = 11  3. X'i 1 artır  4. X 8'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|12|Artırma en az bir kez yapılır.
-1. Başla  2. X = 13  3. X'i 1 artır  4. X 10'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|14|Artırma en az bir kez yapılır.
+1. Başla  2. X = 5  3. X'i 1 artır  4. X 3'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|6|Artırma en az bir kez yapılır.|zor
+1. Başla  2. X = 7  3. X'i 1 artır  4. X 4'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|8|Artırma en az bir kez yapılır.|zor
+1. Başla  2. X = 9  3. X'i 1 artır  4. X 6'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|10|Artırma en az bir kez yapılır.|zor
+1. Başla  2. X = 11  3. X'i 1 artır  4. X 8'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|12|Artırma en az bir kez yapılır.|zor
+1. Başla  2. X = 13  3. X'i 1 artır  4. X 10'den küçükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|14|Artırma en az bir kez yapılır.|zor
 
 # Algoritma yapıları · 56–58
-1. Başla  2. X = 5  3. X'i 1 azalt  4. X 3'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|3|Azaltma en az bir kez yapılır.
-1. Başla  2. X = 7  3. X'i 1 azalt  4. X 4'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|4|Azaltma en az bir kez yapılır.
-1. Başla  2. X = 9  3. X'i 1 azalt  4. X 6'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|6|Azaltma en az bir kez yapılır.
-1. Başla  2. X = 11  3. X'i 1 azalt  4. X 8'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|8|Azaltma en az bir kez yapılır.
-1. Başla  2. X = 13  3. X'i 1 azalt  4. X 10'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|10|Azaltma en az bir kez yapılır.
+1. Başla  2. X = 5  3. X'i 1 azalt  4. X 3'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|3|Azaltma en az bir kez yapılır.|zor
+1. Başla  2. X = 7  3. X'i 1 azalt  4. X 4'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|4|Azaltma en az bir kez yapılır.|zor
+1. Başla  2. X = 9  3. X'i 1 azalt  4. X 6'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|6|Azaltma en az bir kez yapılır.|zor
+1. Başla  2. X = 11  3. X'i 1 azalt  4. X 8'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|8|Azaltma en az bir kez yapılır.|zor
+1. Başla  2. X = 13  3. X'i 1 azalt  4. X 10'den büyükse 3. adıma git  5. X'i yaz  6. Bitir. Çıktı nedir?|10|Azaltma en az bir kez yapılır.|zor
 
 # Akış diyagramı okuma · 72–74
-Karar kutusunda “3, 5'den büyük mü?” yazıyor. Hangi kol izlenir?|hayır|Karşılaştırmaya göre karar kolu seçilir.
-Karar kutusunda “4, 7'den büyük mü?” yazıyor. Hangi kol izlenir?|hayır|Karşılaştırmaya göre karar kolu seçilir.
-Karar kutusunda “6, 6'den büyük mü?” yazıyor. Hangi kol izlenir?|hayır|Karşılaştırmaya göre karar kolu seçilir.
-Karar kutusunda “11, 8'den büyük mü?” yazıyor. Hangi kol izlenir?|evet|Karşılaştırmaya göre karar kolu seçilir.
-Karar kutusunda “13, 10'den büyük mü?” yazıyor. Hangi kol izlenir?|evet|Karşılaştırmaya göre karar kolu seçilir.
+Karar kutusunda “3, 5'den büyük mü?” yazıyor. Hangi kol izlenir?|hayır|Karşılaştırmaya göre karar kolu seçilir.|orta
+Karar kutusunda “4, 7'den büyük mü?” yazıyor. Hangi kol izlenir?|hayır|Karşılaştırmaya göre karar kolu seçilir.|orta
+Karar kutusunda “6, 6'den büyük mü?” yazıyor. Hangi kol izlenir?|hayır|Karşılaştırmaya göre karar kolu seçilir.|orta
+Karar kutusunda “11, 8'den büyük mü?” yazıyor. Hangi kol izlenir?|evet|Karşılaştırmaya göre karar kolu seçilir.|orta
+Karar kutusunda “13, 10'den büyük mü?” yazıyor. Hangi kol izlenir?|evet|Karşılaştırmaya göre karar kolu seçilir.|orta
 
 # Akış diyagramı okuma · 72–74
-Karar kutusunda “3, 5'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.
-Karar kutusunda “4, 7'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.
-Karar kutusunda “6, 6'ye eşit mi?” yazıyor. Hangi kol izlenir?|evet|Eşitlik sağlanırsa evet seçilir.
-Karar kutusunda “11, 8'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.
-Karar kutusunda “13, 10'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.
+Karar kutusunda “3, 5'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.|orta
+Karar kutusunda “4, 7'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.|orta
+Karar kutusunda “6, 6'ye eşit mi?” yazıyor. Hangi kol izlenir?|evet|Eşitlik sağlanırsa evet seçilir.|orta
+Karar kutusunda “11, 8'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.|orta
+Karar kutusunda “13, 10'ye eşit mi?” yazıyor. Hangi kol izlenir?|hayır|Eşitlik sağlanırsa evet seçilir.|orta
+
+# Çözüm gereksinimleri · 45–49
+Bir okul etkinliğinde bütçenin 2000 TL ile sınırlanması hedef değil kısıt olarak ele alınır.|D|Üst sınır uygulanabilecek çözümleri sınırlar.|orta
+
+# Girdi, işlem ve çıktı · 50–52
+Öğrencinin boyu alınıp santimetreden metreye çevrildiğinde dönüştürme hangi aşamadır?|işlem|Dönüştürme girdi üzerinde yapılan işlemdir.|orta
+
+# Algoritma kavramı · 53–55
+Bir algoritmanın aynı girdiler için anlaşılmaz bir adım içermesi belirli olma özelliğini güçlendirir.|Y|Adımlar açık ve anlaşılır olmalıdır.|orta
+
+# Diyagram elemanları · 65–71
+Akış diyagramında Başla ve Bitir adımları hangi temel sembolle gösterilir?|oval/elips/oval şekil|Başlangıç ve bitiş sonlandırıcı sembolle gösterilir.|basit
+
+# Akış diyagramı okuma · 72–74
+Bir karar kutusunda “yaş 18 veya daha büyük mü?” soruluyor. Yaş 18 ise hangi kol izlenir?|evet|Büyük veya eşit karşılaştırması eşitliği kapsar.|orta

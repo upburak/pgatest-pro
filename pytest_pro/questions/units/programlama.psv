@@ -1,110 +1,133 @@
 # Operatörler ve değişkenler · 84–90
-İki değerin aynı olup olmadığını belirleyen işlem nedir?|karşılaştırma|Karşılaştırma değerlerin ilişkisini sınar.
-Çarpma ile toplama aynı ifadede yer aldığında parantez işlem sırasını değiştirebilir.|D|Parantez içi önce değerlendirilir.
-İkiye bölümünden kalan sıfır olan tam sayı çift mi tek mi adlandırılır?|çift|Sayı ikiye kalansız bölünür.
-Bir değişkene yeni değer atamak eski değeri aynı değişkende korur.|Y|Değişken artık yeni değeri gösterir.
-Değişkene anlamlı ad vermek algoritmayı okumayı kolaylaştırır.|D|Anlamlı ad değerin amacını açıklar.
+İki değerin aynı olup olmadığını belirleyen işlem nedir?|karşılaştırma|Karşılaştırma değerlerin ilişkisini sınar.|basit
+Çarpma ile toplama aynı ifadede yer aldığında parantez işlem sırasını değiştirebilir.|D|Parantez içi önce değerlendirilir.|orta
+İkiye bölümünden kalan sıfır olan tam sayı çift mi tek mi adlandırılır?|çift|Sayı ikiye kalansız bölünür.|basit
+Bir değişkene yeni değer atamak eski değeri aynı değişkende korur.|Y|Değişken artık yeni değeri gösterir.|basit
+Değişkene anlamlı ad vermek algoritmayı okumayı kolaylaştırır.|D|Anlamlı ad değerin amacını açıklar.|basit
 # Veri türleri · 91–93
-Kart numarasındaki baştaki sıfırları korumak için metin türü kullanılabilir.|D|Metin gösterimi baştaki sıfırları korur.
-Doğru veya yanlış sonucunu tutan veri türü nedir?|mantıksal/mantıksal veri türü|Bu tür iki doğruluk durumunu temsil eder.
-12,5 gibi kesirli değerler hangi sayı türünde gösterilir?|ondalıklı/ondalık/gerçel/reel|Kesirli değer ondalıklı gösterilebilir.
+Kart numarasındaki baştaki sıfırları korumak için metin türü kullanılabilir.|D|Metin gösterimi baştaki sıfırları korur.|orta
+Doğru veya yanlış sonucunu tutan veri türü nedir?|mantıksal/mantıksal veri türü|Bu tür iki doğruluk durumunu temsil eder.|basit
+12,5 gibi kesirli değerler hangi sayı türünde gösterilir?|ondalıklı/ondalık/gerçel/reel|Kesirli değer ondalıklı gösterilebilir.|basit
 # Veri türlerini kullanma · 93–101
-Bir bayt kaç bittir?|8|Bir bayt sekiz ikili basamaktan oluşur.
-Bir öğrencinin adı hangi tür veri olarak tutulabilir?|metin/metinsel/karakter dizisi|Ad metin biçiminde tutulabilir.
-Bir değeri başka bir türde temsil etme işlemine ne denir?|tür dönüşümü/veri türü dönüşümü/dönüştürme|Değerin veri türü değiştirilir.
-Metin olan '04' tam sayıya çevrilip yazdırılınca baştaki sıfır görünür.|Y|Tam sayı dört olarak yazdırılır.
+Bir bayt kaç bittir?|8|Bir bayt sekiz ikili basamaktan oluşur.|basit
+Bir öğrencinin adı hangi tür veri olarak tutulabilir?|metin/metinsel/karakter dizisi|Ad metin biçiminde tutulabilir.|basit
+Bir değeri başka bir türde temsil etme işlemine ne denir?|tür dönüşümü/veri türü dönüşümü/dönüştürme|Değerin veri türü değiştirilir.|basit
+Metin olan '04' tam sayıya çevrilip yazdırılınca baştaki sıfır görünür.|Y|Tam sayı dört olarak yazdırılır.|orta
 # Karar yapıları · 102–109
-Bir kararın sağlanmadığı durumda izlenen çıkış ne adlandırılır?|hayır/yanlış|Koşul sağlanmadığında hayır kolu seçilir.
-Bir karar yapısında koşul sonucu izlenecek yolu belirleyebilir.|D|Koşula göre farklı adımlara geçilir.
-Bir algoritmadaki karar sonucu iki farklı adıma yönlendirme yapabilir.|D|Evet ve hayır sonuçları farklı yollar izleyebilir.
+Bir kararın sağlanmadığı durumda izlenen çıkış ne adlandırılır?|hayır/yanlış|Koşul sağlanmadığında hayır kolu seçilir.|basit
+Bir karar yapısında koşul sonucu izlenecek yolu belirleyebilir.|D|Koşula göre farklı adımlara geçilir.|orta
+Bir algoritmadaki karar sonucu iki farklı adıma yönlendirme yapabilir.|D|Evet ve hayır sonuçları farklı yollar izleyebilir.|orta
 # Döngü yapıları · 110–114
-Koşul sağlandığı sürece adımların yinelendiği yapıya ne denir?|döngü/tekrar/döngü yapısı|Tekrar koşula bağlı sürdürülür.
-Başta kontrol edilen döngü koşulu ilk seferde yanlışsa gövde kaç kez çalışır?|0|Koşul gövdeden önce denetlenir.
-Bir sayaç her turda mutlaka birer artmalıdır.|Y|Algoritma farklı bir adım büyüklüğü kullanabilir.
+Koşul sağlandığı sürece adımların yinelendiği yapıya ne denir?|döngü/tekrar/döngü yapısı|Tekrar koşula bağlı sürdürülür.|basit
+Başta kontrol edilen döngü koşulu ilk seferde yanlışsa gövde kaç kez çalışır?|0|Koşul gövdeden önce denetlenir.|orta
+Bir sayaç her turda mutlaka birer artmalıdır.|Y|Algoritma farklı bir adım büyüklüğü kullanabilir.|basit
 # Döngü ve karar · 115–117
-Yalnızca başarılı öğrencileri saymak için her öğrencinin puanına koşul uygulanabilir.|D|Döngü öğrencileri gezer, koşul sayılacak olanları belirler.
-Beş kayıttan ikisi koşulu sağlıyor. Sıfırdan başlayan sayaç yalnızca koşul sağlandığında bir artarsa son değeri nedir?|2|İki kayıt birer artışa neden olur.
+Yalnızca başarılı öğrencileri saymak için her öğrencinin puanına koşul uygulanabilir.|D|Döngü öğrencileri gezer, koşul sayılacak olanları belirler.|orta
+Beş kayıttan ikisi koşulu sağlıyor. Sıfırdan başlayan sayaç yalnızca koşul sağlandığında bir artarsa son değeri nedir?|2|İki kayıt birer artışa neden olur.|orta
 
 # Operatörler ve değişkenler · 84–90
-A = 5, B = 3. A + B kaçtır?|8|Değerler toplanır.
-A = 7, B = 4. A + B kaçtır?|11|Değerler toplanır.
-A = 9, B = 6. A + B kaçtır?|15|Değerler toplanır.
-A = 11, B = 8. A + B kaçtır?|19|Değerler toplanır.
-A = 13, B = 10. A + B kaçtır?|23|Değerler toplanır.
+A = 5, B = 3. A + B kaçtır?|8|Değerler toplanır.|basit
+A = 7, B = 4. A + B kaçtır?|11|Değerler toplanır.|basit
+A = 9, B = 6. A + B kaçtır?|15|Değerler toplanır.|basit
+A = 11, B = 8. A + B kaçtır?|19|Değerler toplanır.|basit
+A = 13, B = 10. A + B kaçtır?|23|Değerler toplanır.|basit
 
 # Operatörler ve değişkenler · 84–90
-A = 5, B = 3. A - B kaçtır?|2|B, A'dan çıkarılır.
-A = 7, B = 4. A - B kaçtır?|3|B, A'dan çıkarılır.
-A = 9, B = 6. A - B kaçtır?|3|B, A'dan çıkarılır.
-A = 11, B = 8. A - B kaçtır?|3|B, A'dan çıkarılır.
-A = 13, B = 10. A - B kaçtır?|3|B, A'dan çıkarılır.
+A = 5, B = 3. A - B kaçtır?|2|B, A'dan çıkarılır.|basit
+A = 7, B = 4. A - B kaçtır?|3|B, A'dan çıkarılır.|basit
+A = 9, B = 6. A - B kaçtır?|3|B, A'dan çıkarılır.|basit
+A = 11, B = 8. A - B kaçtır?|3|B, A'dan çıkarılır.|basit
+A = 13, B = 10. A - B kaçtır?|3|B, A'dan çıkarılır.|basit
 
 # Operatörler ve değişkenler · 84–90
-A = 5, B = 3. A × B kaçtır?|15|Değerler çarpılır.
-A = 7, B = 4. A × B kaçtır?|28|Değerler çarpılır.
-A = 9, B = 6. A × B kaçtır?|54|Değerler çarpılır.
-A = 11, B = 8. A × B kaçtır?|88|Değerler çarpılır.
-A = 13, B = 10. A × B kaçtır?|130|Değerler çarpılır.
+A = 5, B = 3. A × B kaçtır?|15|Değerler çarpılır.|basit
+A = 7, B = 4. A × B kaçtır?|28|Değerler çarpılır.|basit
+A = 9, B = 6. A × B kaçtır?|54|Değerler çarpılır.|basit
+A = 11, B = 8. A × B kaçtır?|88|Değerler çarpılır.|basit
+A = 13, B = 10. A × B kaçtır?|130|Değerler çarpılır.|basit
 
 # Operatörler ve değişkenler · 84–90
-A = 5, B = 3. A'ya B eklenirse A kaç olur?|8|A'ya toplam atanır.
-A = 7, B = 4. A'ya B eklenirse A kaç olur?|11|A'ya toplam atanır.
-A = 9, B = 6. A'ya B eklenirse A kaç olur?|15|A'ya toplam atanır.
-A = 11, B = 8. A'ya B eklenirse A kaç olur?|19|A'ya toplam atanır.
-A = 13, B = 10. A'ya B eklenirse A kaç olur?|23|A'ya toplam atanır.
+A = 5, B = 3. A'ya B eklenirse A kaç olur?|8|A'ya toplam atanır.|orta
+A = 7, B = 4. A'ya B eklenirse A kaç olur?|11|A'ya toplam atanır.|orta
+A = 9, B = 6. A'ya B eklenirse A kaç olur?|15|A'ya toplam atanır.|orta
+A = 11, B = 8. A'ya B eklenirse A kaç olur?|19|A'ya toplam atanır.|orta
+A = 13, B = 10. A'ya B eklenirse A kaç olur?|23|A'ya toplam atanır.|orta
 
 # Operatörler ve değişkenler · 84–90
-A = 5, B = 3. B'ye A eklenirse B kaç olur?|8|B'ye toplam atanır.
-A = 7, B = 4. B'ye A eklenirse B kaç olur?|11|B'ye toplam atanır.
-A = 9, B = 6. B'ye A eklenirse B kaç olur?|15|B'ye toplam atanır.
-A = 11, B = 8. B'ye A eklenirse B kaç olur?|19|B'ye toplam atanır.
-A = 13, B = 10. B'ye A eklenirse B kaç olur?|23|B'ye toplam atanır.
+A = 5, B = 3. B'ye A eklenirse B kaç olur?|8|B'ye toplam atanır.|orta
+A = 7, B = 4. B'ye A eklenirse B kaç olur?|11|B'ye toplam atanır.|orta
+A = 9, B = 6. B'ye A eklenirse B kaç olur?|15|B'ye toplam atanır.|orta
+A = 11, B = 8. B'ye A eklenirse B kaç olur?|19|B'ye toplam atanır.|orta
+A = 13, B = 10. B'ye A eklenirse B kaç olur?|23|B'ye toplam atanır.|orta
 
 # Karar yapıları · 102–109
-Kulübe en az 5 yaşındakiler alınıyor. 3 yaşındaki öğrenci kabul edilir mi?|hayır|En az ifadesi eşitliği kapsar.
-Kulübe en az 7 yaşındakiler alınıyor. 4 yaşındaki öğrenci kabul edilir mi?|hayır|En az ifadesi eşitliği kapsar.
-Kulübe en az 6 yaşındakiler alınıyor. 6 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.
-Kulübe en az 8 yaşındakiler alınıyor. 11 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.
-Kulübe en az 10 yaşındakiler alınıyor. 13 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.
+Kulübe en az 5 yaşındakiler alınıyor. 3 yaşındaki öğrenci kabul edilir mi?|hayır|En az ifadesi eşitliği kapsar.|orta
+Kulübe en az 7 yaşındakiler alınıyor. 4 yaşındaki öğrenci kabul edilir mi?|hayır|En az ifadesi eşitliği kapsar.|orta
+Kulübe en az 6 yaşındakiler alınıyor. 6 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.|orta
+Kulübe en az 8 yaşındakiler alınıyor. 11 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.|orta
+Kulübe en az 10 yaşındakiler alınıyor. 13 yaşındaki öğrenci kabul edilir mi?|evet|En az ifadesi eşitliği kapsar.|orta
 
 # Karar yapıları · 102–109
-Geçme sınırı 5 puan ve sınır dahil. 3 puan alan geçer mi?|hayır|Puan sınırla karşılaştırılır.
-Geçme sınırı 7 puan ve sınır dahil. 4 puan alan geçer mi?|hayır|Puan sınırla karşılaştırılır.
-Geçme sınırı 6 puan ve sınır dahil. 6 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.
-Geçme sınırı 8 puan ve sınır dahil. 11 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.
-Geçme sınırı 10 puan ve sınır dahil. 13 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.
+Geçme sınırı 5 puan ve sınır dahil. 3 puan alan geçer mi?|hayır|Puan sınırla karşılaştırılır.|orta
+Geçme sınırı 7 puan ve sınır dahil. 4 puan alan geçer mi?|hayır|Puan sınırla karşılaştırılır.|orta
+Geçme sınırı 6 puan ve sınır dahil. 6 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.|orta
+Geçme sınırı 8 puan ve sınır dahil. 11 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.|orta
+Geçme sınırı 10 puan ve sınır dahil. 13 puan alan geçer mi?|evet|Puan sınırla karşılaştırılır.|orta
 
 # Karar yapıları · 102–109
-5 veya daha az koltuk kalırsa uyarı veriliyor. 3 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.
-7 veya daha az koltuk kalırsa uyarı veriliyor. 4 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.
-6 veya daha az koltuk kalırsa uyarı veriliyor. 6 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.
-8 veya daha az koltuk kalırsa uyarı veriliyor. 11 koltukta uyarı verilir mi?|hayır|Küçük veya eşit koşulu sınanır.
-10 veya daha az koltuk kalırsa uyarı veriliyor. 13 koltukta uyarı verilir mi?|hayır|Küçük veya eşit koşulu sınanır.
+5 veya daha az koltuk kalırsa uyarı veriliyor. 3 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.|orta
+7 veya daha az koltuk kalırsa uyarı veriliyor. 4 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.|orta
+6 veya daha az koltuk kalırsa uyarı veriliyor. 6 koltukta uyarı verilir mi?|evet|Küçük veya eşit koşulu sınanır.|orta
+8 veya daha az koltuk kalırsa uyarı veriliyor. 11 koltukta uyarı verilir mi?|hayır|Küçük veya eşit koşulu sınanır.|orta
+10 veya daha az koltuk kalırsa uyarı veriliyor. 13 koltukta uyarı verilir mi?|hayır|Küçük veya eşit koşulu sınanır.|orta
 
 # Döngü yapıları · 110–114
-Sayaç 5 ile başlayıp her turda bir artıyor. 3 tur sonra kaç olur?|8|Başlangıca tur sayısı eklenir.
-Sayaç 7 ile başlayıp her turda bir artıyor. 4 tur sonra kaç olur?|11|Başlangıca tur sayısı eklenir.
-Sayaç 9 ile başlayıp her turda bir artıyor. 6 tur sonra kaç olur?|15|Başlangıca tur sayısı eklenir.
-Sayaç 11 ile başlayıp her turda bir artıyor. 8 tur sonra kaç olur?|19|Başlangıca tur sayısı eklenir.
-Sayaç 13 ile başlayıp her turda bir artıyor. 10 tur sonra kaç olur?|23|Başlangıca tur sayısı eklenir.
+Sayaç 5 ile başlayıp her turda bir artıyor. 3 tur sonra kaç olur?|8|Başlangıca tur sayısı eklenir.|orta
+Sayaç 7 ile başlayıp her turda bir artıyor. 4 tur sonra kaç olur?|11|Başlangıca tur sayısı eklenir.|orta
+Sayaç 9 ile başlayıp her turda bir artıyor. 6 tur sonra kaç olur?|15|Başlangıca tur sayısı eklenir.|orta
+Sayaç 11 ile başlayıp her turda bir artıyor. 8 tur sonra kaç olur?|19|Başlangıca tur sayısı eklenir.|orta
+Sayaç 13 ile başlayıp her turda bir artıyor. 10 tur sonra kaç olur?|23|Başlangıca tur sayısı eklenir.|orta
 
 # Döngü yapıları · 110–114
-Sayaç 5 ile başlayıp her turda iki artıyor. 3 tur sonra kaç olur?|11|Her turda iki eklenir.
-Sayaç 7 ile başlayıp her turda iki artıyor. 4 tur sonra kaç olur?|15|Her turda iki eklenir.
-Sayaç 9 ile başlayıp her turda iki artıyor. 6 tur sonra kaç olur?|21|Her turda iki eklenir.
-Sayaç 11 ile başlayıp her turda iki artıyor. 8 tur sonra kaç olur?|27|Her turda iki eklenir.
-Sayaç 13 ile başlayıp her turda iki artıyor. 10 tur sonra kaç olur?|33|Her turda iki eklenir.
+Sayaç 5 ile başlayıp her turda iki artıyor. 3 tur sonra kaç olur?|11|Her turda iki eklenir.|orta
+Sayaç 7 ile başlayıp her turda iki artıyor. 4 tur sonra kaç olur?|15|Her turda iki eklenir.|orta
+Sayaç 9 ile başlayıp her turda iki artıyor. 6 tur sonra kaç olur?|21|Her turda iki eklenir.|orta
+Sayaç 11 ile başlayıp her turda iki artıyor. 8 tur sonra kaç olur?|27|Her turda iki eklenir.|orta
+Sayaç 13 ile başlayıp her turda iki artıyor. 10 tur sonra kaç olur?|33|Her turda iki eklenir.|orta
 
 # Döngü yapıları · 110–114
-Sayaç 5 ile başlayıp her turda bir azalıyor. 3 tur sonra kaç olur?|2|Tur sayısı kadar azaltılır.
-Sayaç 7 ile başlayıp her turda bir azalıyor. 4 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
-Sayaç 9 ile başlayıp her turda bir azalıyor. 6 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
-Sayaç 11 ile başlayıp her turda bir azalıyor. 8 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
-Sayaç 13 ile başlayıp her turda bir azalıyor. 10 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.
+Sayaç 5 ile başlayıp her turda bir azalıyor. 3 tur sonra kaç olur?|2|Tur sayısı kadar azaltılır.|orta
+Sayaç 7 ile başlayıp her turda bir azalıyor. 4 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.|orta
+Sayaç 9 ile başlayıp her turda bir azalıyor. 6 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.|orta
+Sayaç 11 ile başlayıp her turda bir azalıyor. 8 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.|orta
+Sayaç 13 ile başlayıp her turda bir azalıyor. 10 tur sonra kaç olur?|3|Tur sayısı kadar azaltılır.|orta
 
 # Döngü ve karar · 115–117
-5 işlemden 3 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|3|Yalnız başarılı işlemler sayılır.
-7 işlemden 4 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|4|Yalnız başarılı işlemler sayılır.
-9 işlemden 6 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|6|Yalnız başarılı işlemler sayılır.
-11 işlemden 8 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|8|Yalnız başarılı işlemler sayılır.
-13 işlemden 10 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|10|Yalnız başarılı işlemler sayılır.
+5 işlemden 3 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|3|Yalnız başarılı işlemler sayılır.|orta
+7 işlemden 4 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|4|Yalnız başarılı işlemler sayılır.|orta
+9 işlemden 6 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|6|Yalnız başarılı işlemler sayılır.|orta
+11 işlemden 8 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|8|Yalnız başarılı işlemler sayılır.|orta
+13 işlemden 10 tanesi başarılı. Sıfırdan başlayan sayaç her başarıda bir artarsa kaç olur?|10|Yalnız başarılı işlemler sayılır.|orta
+
+# Operatörler ve değişkenler · 84–90
+Bir değişkenin değerini kullanmadan önce ona uygun bir başlangıç değeri vermek bazı algoritmalarda gereklidir.|D|Örneğin toplam sayacı kullanılmadan önce sıfırlanır.|orta
+
+# Veri türleri · 91–93
+Bir posta kodu hesaplamaya katılmayacak ve baştaki sıfır korunacaksa metin olarak tutulabilir.|D|Metin gösterimi baştaki sıfırı korur.|orta
+
+# Karar yapıları · 102–109
+Bir eşik değerini de kapsamak için yalnızca “büyüktür” karşılaştırması yeterlidir.|Y|Eşitliği de kabul eden bir karşılaştırma gerekir.|orta
+
+# Döngü yapıları · 110–114
+Sayaç 2 ile başlayıp üç kez 3 artırılırsa son değer kaçtır?|11|2 + 3 + 3 + 3 = 11.|orta
+
+# Döngü ve karar · 115–117
+Tekrar edilen her işlemde bir koşulun sınanması, yalnız koşulu sağlayan kayıtların seçilmesini sağlayabilir.|D|Döngü kayıtları dolaşır, karar ilgili kayıtları seçer.|orta
+
+# Döngü ve karar · 115–117
+Sayaç 0'dan başlar. 1'den 6'ya kadar sayılar sırayla incelenir; sayı çiftse sayaç 1 artırılır. Son sayaç kaçtır?|3|2, 4 ve 6 çift olduğu için sayaç üç kez artar.|zor
+Toplam 0'dan başlar. 1, 2 ve 3 sayıları sırayla toplam değişkenine eklenir. Son toplam kaçtır?|6|Üç sayı sırayla eklendiğinde toplam 6 olur.|zor
+Bir döngüde sayaç 1'den başlar ve her tur sonunda 1 artar. Sayaç 4 olduğunda koşul yanlışsa gövde toplam kaç kez çalışmıştır?|3|Sayaç 1, 2 ve 3 değerlerindeyken gövde çalışır.|zor
+Başlangıçta toplam 5'tir. Bir işlem üç kez tekrarlanır ve her tekrarda toplama 2 eklenir. Son toplam kaçtır?|11|Başlangıçtaki 5'e üç kez 2 eklenir.|zor
+A = 3 ve B = 8. Önce A'ya B'nin değeri atanır, ardından B'ye A'nın yeni değeri atanır. Son B değeri kaçtır?|8|İlk atamadan sonra A 8 olduğundan ikinci atama da B'ye 8 yazar.|zor
+Sıfırdan başlayan sayaç yalnızca girilen not 50 veya üzerindeyse bir artıyor. 49, 50 ve 70 notları girilirse son sayaç kaçtır?|2|50 sınır değer dahil olmak üzere iki not koşulu sağlar.|zor

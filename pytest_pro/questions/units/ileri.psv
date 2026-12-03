@@ -1,91 +1,106 @@
 # Arama · 164–168
-Karışık yoklama listesindeki adları baştan tek tek karşılaştıran yöntem nedir?|doğrusal arama/sıralı arama/lineer arama|Elemanlar sırayla incelenir.
-Artan sıralı dizide ortadaki değer hedeften küçükse ikili arama hangi yarıda sürer?|sağ/sağ yarı/sağ taraf|Daha büyük değerler sağdadır.
-İkili arama sıralanmamış her listede doğru sonucu garanti eder.|Y|Yarının elenmesi sıralamaya dayanır.
-Baştan doğrusal aramada hedef ilk kez beşinci konumda bulunuyorsa kaç eleman incelenir?|5|Hedef dahil ilk beş eleman karşılaştırılır.
-Aranan değer listede yoksa da arama sonlanabilmelidir.|D|Aday kalmaması bir bitiş durumudur.
-Artan sıralı 3, 6, 9, 12, 15 listesinde ikili aramanın ilk baktığı değer nedir?|9|Ortadaki üçüncü eleman dokuzdur.
-Doğrusal arama için önce listeyi sıralamak zorunludur.|Y|Tek tek kontrol sıralanmamış listede de çalışır.
+Karışık yoklama listesindeki adları baştan tek tek karşılaştıran yöntem nedir?|doğrusal arama/sıralı arama/lineer arama|Elemanlar sırayla incelenir.|basit
+Artan sıralı dizide ortadaki değer hedeften küçükse ikili arama hangi yarıda sürer?|sağ/sağ yarı/sağ taraf|Daha büyük değerler sağdadır.|orta
+İkili arama sıralanmamış her listede doğru sonucu garanti eder.|Y|Yarının elenmesi sıralamaya dayanır.|orta
+Baştan doğrusal aramada hedef ilk kez beşinci konumda bulunuyorsa kaç eleman incelenir?|5|Hedef dahil ilk beş eleman karşılaştırılır.|orta
+Aranan değer listede yoksa da arama sonlanabilmelidir.|D|Aday kalmaması bir bitiş durumudur.|orta
+Artan sıralı 3, 6, 9, 12, 15 listesinde ikili aramanın ilk baktığı değer nedir?|9|Ortadaki üçüncü eleman dokuzdur.|orta
+Doğrusal arama için önce listeyi sıralamak zorunludur.|Y|Tek tek kontrol sıralanmamış listede de çalışır.|orta
 # Sıralama · 169–176
-Komşu çiftleri karşılaştırıp sırası yanlış olanları takas eden yöntem nedir?|kabarcık sıralaması/kabarcık sıralama/bubble sort|Her geçişte komşu çiftlere bakılır.
-Sırasız bölümde en küçüğü bulup bu bölümün başına yerleştiren yöntem nedir?|seçerek sıralama/seçmeli sıralama/selection sort|Her turda uygun eleman seçilir.
-Sıralı kartların arasına yeni kartı uygun konumda yerleştirmek hangi yönteme benzer?|eklemeli sıralama/ekleme sıralaması/insertion sort|Sıralı bölüm eklemelerle büyür.
-İki sıralı alt listeyi sıralarını koruyarak birleştirme hangi sıralamanın temel adımıdır?|birleştirme sıralaması/birleştirmeli sıralama/merge sort|Alt sonuçlar birleştirilir.
-Hızlı sıralamada bölümlere ayırma için seçilen referans değere ne denir?|pivot/pivot değer|Elemanlar pivota göre bölümlenir.
-7, 2, 5 listesine artan sıra için soldan sağa bir tam kabarcık geçişi uygulanıyor. Son konuma hangi değer gelir?|7|Yedi önce ikiyle, sonra beşle yer değiştirir.
-Artan seçerek sıralamanın ilk turunda 8, 4, 6, 1 listesinin başına hangi değer gelir?|1|Listenin en küçük sayısı seçilir.
-Sıralama aynı değere sahip iki kayıttan birini zorunlu olarak siler.|Y|Sıralama elemanların sayısını korur.
-Eklemeli sıralamada o ana kadar işlenen bölüm sıralı tutulur.|D|Yeni değer bu bölümde uygun konuma yerleşir.
+Komşu çiftleri karşılaştırıp sırası yanlış olanları takas eden yöntem nedir?|kabarcık sıralaması/kabarcık sıralama/bubble sort|Her geçişte komşu çiftlere bakılır.|basit
+Sırasız bölümde en küçüğü bulup bu bölümün başına yerleştiren yöntem nedir?|seçerek sıralama/seçmeli sıralama/selection sort|Her turda uygun eleman seçilir.|basit
+Sıralı kartların arasına yeni kartı uygun konumda yerleştirmek hangi yönteme benzer?|eklemeli sıralama/ekleme sıralaması/insertion sort|Sıralı bölüm eklemelerle büyür.|basit
+İki sıralı alt listeyi sıralarını koruyarak birleştirme hangi sıralamanın temel adımıdır?|birleştirme sıralaması/birleştirmeli sıralama/merge sort|Alt sonuçlar birleştirilir.|basit
+Hızlı sıralamada bölümlere ayırma için seçilen referans değere ne denir?|pivot/pivot değer|Elemanlar pivota göre bölümlenir.|basit
+7, 2, 5 listesine artan sıra için soldan sağa bir tam kabarcık geçişi uygulanıyor. Son konuma hangi değer gelir?|7|Yedi önce ikiyle, sonra beşle yer değiştirir.|zor
+Artan seçerek sıralamanın ilk turunda 8, 4, 6, 1 listesinin başına hangi değer gelir?|1|Listenin en küçük sayısı seçilir.|orta
+Sıralama aynı değere sahip iki kayıttan birini zorunlu olarak siler.|Y|Sıralama elemanların sayısını korur.|orta
+Eklemeli sıralamada o ana kadar işlenen bölüm sıralı tutulur.|D|Yeni değer bu bölümde uygun konuma yerleşir.|orta
 # Algoritma türleri · 177–180
-Bir işlevin daha küçük bir girdiyle kendisini çağırması hangi yaklaşımdır?|özyineleme/öz yineleme/rekürsiyon|Aynı işlem daha küçük problemde uygulanır.
-Özyinelemede durma koşuluna hiç ulaşılmaması çözümün tamamlanmasını engelleyebilir.|D|Çağrılar bitiş durumuna ilerlemelidir.
-Bir problemi bağımsız parçalara ayırıp çözümlerini birleştiren yaklaşım nedir?|böl ve yönet/böl ve fethet|Parçalar ayrı ayrı çözülür.
-Tekrarlanan alt problemlerin çözümlerini saklayıp yeniden kullanan yöntem nedir?|dinamik programlama|Aynı ara sonuç yeniden hesaplanmaz.
-Her adımda o an için en avantajlı seçimi yapan yaklaşım nedir?|açgözlü/açgözlü algoritma/açgözlü yaklaşım|Seçim yerel kazanca dayanır.
-Açgözlü seçim her problemde en iyi toplam sonucu garanti eder.|Y|Yerel seçim sonraki seçenekleri kısıtlayabilir.
+Bir işlevin daha küçük bir girdiyle kendisini çağırması hangi yaklaşımdır?|özyineleme/öz yineleme/rekürsiyon|Aynı işlem daha küçük problemde uygulanır.|basit
+Özyinelemede durma koşuluna hiç ulaşılmaması çözümün tamamlanmasını engelleyebilir.|D|Çağrılar bitiş durumuna ilerlemelidir.|orta
+Bir problemi bağımsız parçalara ayırıp çözümlerini birleştiren yaklaşım nedir?|böl ve yönet/böl ve fethet|Parçalar ayrı ayrı çözülür.|basit
+Tekrarlanan alt problemlerin çözümlerini saklayıp yeniden kullanan yöntem nedir?|dinamik programlama|Aynı ara sonuç yeniden hesaplanmaz.|basit
+Her adımda o an için en avantajlı seçimi yapan yaklaşım nedir?|açgözlü/açgözlü algoritma/açgözlü yaklaşım|Seçim yerel kazanca dayanır.|basit
+Açgözlü seçim her problemde en iyi toplam sonucu garanti eder.|Y|Yerel seçim sonraki seçenekleri kısıtlayabilir.|orta
 # Popüler uygulamalar · 181–182
-Müzik önerilerinde önceki dinlemelerin kullanılması kişiselleştirmeye örnektir.|D|Öneriler kullanıcının geçmişine dayanır.
-En kısa mesafeli yol trafik yoğunken de mutlaka en hızlı yoldur.|Y|Hız ve trafik de seyahat süresini etkiler.
-Arama sonuçlarını ilgililik puanına göre dizmek hangi temel işlemdir?|sıralama|Sonuçlar puana göre sıraya konur.
+Müzik önerilerinde önceki dinlemelerin kullanılması kişiselleştirmeye örnektir.|D|Öneriler kullanıcının geçmişine dayanır.|orta
+En kısa mesafeli yol trafik yoğunken de mutlaka en hızlı yoldur.|Y|Hız ve trafik de seyahat süresini etkiler.|orta
+Arama sonuçlarını ilgililik puanına göre dizmek hangi temel işlemdir?|sıralama|Sonuçlar puana göre sıraya konur.|orta
 # Veri madenciliği, şifreleme ve yapay sinir ağları · 183–188
-Alışveriş kayıtlarında birlikte alınan ürün örüntülerini bulma hangi alana örnektir?|veri madenciliği|Veri kümesindeki ilişkiler keşfedilir.
-İki olayın sıkça birlikte görülmesi birinin diğerine neden olduğunu tek başına kanıtlar.|Y|Birlikte görülme nedensellik kanıtı değildir.
-Mesajı bir anahtarla yetkisiz kişiler için okunması güç hâle getirme işlemine ne denir?|şifreleme|Açık metin anahtarla dönüştürülür.
-Aynı gizli anahtar hem şifrelemede hem çözmede kullanılıyorsa sistem simetrik mi asimetrik mi?|simetrik/simetrik şifreleme|İki işlem ortak anahtarı kullanır.
-Yapay sinir ağının eğitimi sırasında bağlantı ağırlıkları değişebilir.|D|Öğrenme hatalara göre ağırlık ayarlamayı içerebilir.
+Alışveriş kayıtlarında birlikte alınan ürün örüntülerini bulma hangi alana örnektir?|veri madenciliği|Veri kümesindeki ilişkiler keşfedilir.|orta
+İki olayın sıkça birlikte görülmesi birinin diğerine neden olduğunu tek başına kanıtlar.|Y|Birlikte görülme nedensellik kanıtı değildir.|orta
+Mesajı bir anahtarla yetkisiz kişiler için okunması güç hâle getirme işlemine ne denir?|şifreleme|Açık metin anahtarla dönüştürülür.|basit
+Aynı gizli anahtar hem şifrelemede hem çözmede kullanılıyorsa sistem simetrik mi asimetrik mi?|simetrik/simetrik şifreleme|İki işlem ortak anahtarı kullanır.|basit
+Yapay sinir ağının eğitimi sırasında bağlantı ağırlıkları değişebilir.|D|Öğrenme hatalara göre ağırlık ayarlamayı içerebilir.|orta
 
 # Arama · 164–168
-Doğrusal aramada hedef ilk kez 5. sırada. Baştan kaç eleman incelenir?|5|Hedefe kadar elemanlar incelenir.
-Doğrusal aramada hedef ilk kez 7. sırada. Baştan kaç eleman incelenir?|7|Hedefe kadar elemanlar incelenir.
-Doğrusal aramada hedef ilk kez 9. sırada. Baştan kaç eleman incelenir?|9|Hedefe kadar elemanlar incelenir.
-Doğrusal aramada hedef ilk kez 11. sırada. Baştan kaç eleman incelenir?|11|Hedefe kadar elemanlar incelenir.
-Doğrusal aramada hedef ilk kez 13. sırada. Baştan kaç eleman incelenir?|13|Hedefe kadar elemanlar incelenir.
+Doğrusal aramada hedef ilk kez 5. sırada. Baştan kaç eleman incelenir?|5|Hedefe kadar elemanlar incelenir.|orta
+Doğrusal aramada hedef ilk kez 7. sırada. Baştan kaç eleman incelenir?|7|Hedefe kadar elemanlar incelenir.|orta
+Doğrusal aramada hedef ilk kez 9. sırada. Baştan kaç eleman incelenir?|9|Hedefe kadar elemanlar incelenir.|orta
+Doğrusal aramada hedef ilk kez 11. sırada. Baştan kaç eleman incelenir?|11|Hedefe kadar elemanlar incelenir.|orta
+Doğrusal aramada hedef ilk kez 13. sırada. Baştan kaç eleman incelenir?|13|Hedefe kadar elemanlar incelenir.|orta
 
 # Arama · 164–168
-Artan liste 1'den 11 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|6|Orta konum (n + 1) / 2'dir.
-Artan liste 1'den 15 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|8|Orta konum (n + 1) / 2'dir.
-Artan liste 1'den 19 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|10|Orta konum (n + 1) / 2'dir.
-Artan liste 1'den 23 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|12|Orta konum (n + 1) / 2'dir.
-Artan liste 1'den 27 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|14|Orta konum (n + 1) / 2'dir.
+Artan liste 1'den 11 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|6|Orta konum (n + 1) / 2'dir.|orta
+Artan liste 1'den 15 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|8|Orta konum (n + 1) / 2'dir.|orta
+Artan liste 1'den 19 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|10|Orta konum (n + 1) / 2'dir.|orta
+Artan liste 1'den 23 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|12|Orta konum (n + 1) / 2'dir.|orta
+Artan liste 1'den 27 sayısına kadar. Eleman sayısı tekse orta konum kaçtır?|14|Orta konum (n + 1) / 2'dir.|orta
 
 # Arama · 164–168
-İkili aramada orta değer 3, hedef 5. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.
-İkili aramada orta değer 4, hedef 7. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.
-İkili aramada orta değer 6, hedef 9. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.
-İkili aramada orta değer 11, hedef 8. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sol|Sıralı listede büyük değerler sağdadır.
-İkili aramada orta değer 13, hedef 10. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sol|Sıralı listede büyük değerler sağdadır.
+İkili aramada orta değer 3, hedef 5. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.|zor
+İkili aramada orta değer 4, hedef 7. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.|zor
+İkili aramada orta değer 6, hedef 9. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sağ|Sıralı listede büyük değerler sağdadır.|zor
+İkili aramada orta değer 11, hedef 8. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sol|Sıralı listede büyük değerler sağdadır.|zor
+İkili aramada orta değer 13, hedef 10. Hedef büyükse sağ, küçükse sol yarı aranır. Hangi yarı aranır?|sol|Sıralı listede büyük değerler sağdadır.|zor
 
 # Sıralama · 169–176
-Artan sıralamada 5, 3 çiftinden hangisi önce gelir?|3|Küçük değer önce gelir.
-Artan sıralamada 7, 4 çiftinden hangisi önce gelir?|4|Küçük değer önce gelir.
-Artan sıralamada 9, 6 çiftinden hangisi önce gelir?|6|Küçük değer önce gelir.
-Artan sıralamada 11, 8 çiftinden hangisi önce gelir?|8|Küçük değer önce gelir.
-Artan sıralamada 13, 10 çiftinden hangisi önce gelir?|10|Küçük değer önce gelir.
+Artan sıralamada 5, 3 çiftinden hangisi önce gelir?|3|Küçük değer önce gelir.|orta
+Artan sıralamada 7, 4 çiftinden hangisi önce gelir?|4|Küçük değer önce gelir.|orta
+Artan sıralamada 9, 6 çiftinden hangisi önce gelir?|6|Küçük değer önce gelir.|orta
+Artan sıralamada 11, 8 çiftinden hangisi önce gelir?|8|Küçük değer önce gelir.|orta
+Artan sıralamada 13, 10 çiftinden hangisi önce gelir?|10|Küçük değer önce gelir.|orta
 
 # Sıralama · 169–176
-Azalan sıralamada 5, 3 çiftinden hangisi önce gelir?|5|Büyük değer önce gelir.
-Azalan sıralamada 7, 4 çiftinden hangisi önce gelir?|7|Büyük değer önce gelir.
-Azalan sıralamada 9, 6 çiftinden hangisi önce gelir?|9|Büyük değer önce gelir.
-Azalan sıralamada 11, 8 çiftinden hangisi önce gelir?|11|Büyük değer önce gelir.
-Azalan sıralamada 13, 10 çiftinden hangisi önce gelir?|13|Büyük değer önce gelir.
+Azalan sıralamada 5, 3 çiftinden hangisi önce gelir?|5|Büyük değer önce gelir.|orta
+Azalan sıralamada 7, 4 çiftinden hangisi önce gelir?|7|Büyük değer önce gelir.|orta
+Azalan sıralamada 9, 6 çiftinden hangisi önce gelir?|9|Büyük değer önce gelir.|orta
+Azalan sıralamada 11, 8 çiftinden hangisi önce gelir?|11|Büyük değer önce gelir.|orta
+Azalan sıralamada 13, 10 çiftinden hangisi önce gelir?|13|Büyük değer önce gelir.|orta
 
 # Sıralama · 169–176
-Artan kabarcık sıralamada 5, 3 komşuları inceleniyor. Sonra sağda hangi değer olur?|5|Büyük değer sağa geçer.
-Artan kabarcık sıralamada 7, 4 komşuları inceleniyor. Sonra sağda hangi değer olur?|7|Büyük değer sağa geçer.
-Artan kabarcık sıralamada 9, 6 komşuları inceleniyor. Sonra sağda hangi değer olur?|9|Büyük değer sağa geçer.
-Artan kabarcık sıralamada 11, 8 komşuları inceleniyor. Sonra sağda hangi değer olur?|11|Büyük değer sağa geçer.
-Artan kabarcık sıralamada 13, 10 komşuları inceleniyor. Sonra sağda hangi değer olur?|13|Büyük değer sağa geçer.
+Artan kabarcık sıralamada 5, 3 komşuları inceleniyor. Sonra sağda hangi değer olur?|5|Büyük değer sağa geçer.|orta
+Artan kabarcık sıralamada 7, 4 komşuları inceleniyor. Sonra sağda hangi değer olur?|7|Büyük değer sağa geçer.|orta
+Artan kabarcık sıralamada 9, 6 komşuları inceleniyor. Sonra sağda hangi değer olur?|9|Büyük değer sağa geçer.|orta
+Artan kabarcık sıralamada 11, 8 komşuları inceleniyor. Sonra sağda hangi değer olur?|11|Büyük değer sağa geçer.|orta
+Artan kabarcık sıralamada 13, 10 komşuları inceleniyor. Sonra sağda hangi değer olur?|13|Büyük değer sağa geçer.|orta
 
 # Sıralama · 169–176
-Artan seçerek sıralamada 5, 3 sayılarından ilke hangisi seçilir?|3|En küçük değer seçilir.
-Artan seçerek sıralamada 7, 4 sayılarından ilke hangisi seçilir?|4|En küçük değer seçilir.
-Artan seçerek sıralamada 9, 6 sayılarından ilke hangisi seçilir?|6|En küçük değer seçilir.
-Artan seçerek sıralamada 11, 8 sayılarından ilke hangisi seçilir?|8|En küçük değer seçilir.
-Artan seçerek sıralamada 13, 10 sayılarından ilke hangisi seçilir?|10|En küçük değer seçilir.
+Artan seçerek sıralamada 5, 3 sayılarından ilke hangisi seçilir?|3|En küçük değer seçilir.|orta
+Artan seçerek sıralamada 7, 4 sayılarından ilke hangisi seçilir?|4|En küçük değer seçilir.|orta
+Artan seçerek sıralamada 9, 6 sayılarından ilke hangisi seçilir?|6|En küçük değer seçilir.|orta
+Artan seçerek sıralamada 11, 8 sayılarından ilke hangisi seçilir?|8|En küçük değer seçilir.|orta
+Artan seçerek sıralamada 13, 10 sayılarından ilke hangisi seçilir?|10|En küçük değer seçilir.|orta
 
 # Sıralama · 169–176
-5 elemanlı liste sıralandığında eleman sayısı kaç olur?|5|Sıralama eleman sayısını korur.
-7 elemanlı liste sıralandığında eleman sayısı kaç olur?|7|Sıralama eleman sayısını korur.
-9 elemanlı liste sıralandığında eleman sayısı kaç olur?|9|Sıralama eleman sayısını korur.
-11 elemanlı liste sıralandığında eleman sayısı kaç olur?|11|Sıralama eleman sayısını korur.
-13 elemanlı liste sıralandığında eleman sayısı kaç olur?|13|Sıralama eleman sayısını korur.
+5 elemanlı liste sıralandığında eleman sayısı kaç olur?|5|Sıralama eleman sayısını korur.|basit
+7 elemanlı liste sıralandığında eleman sayısı kaç olur?|7|Sıralama eleman sayısını korur.|basit
+9 elemanlı liste sıralandığında eleman sayısı kaç olur?|9|Sıralama eleman sayısını korur.|basit
+11 elemanlı liste sıralandığında eleman sayısı kaç olur?|11|Sıralama eleman sayısını korur.|basit
+13 elemanlı liste sıralandığında eleman sayısı kaç olur?|13|Sıralama eleman sayısını korur.|basit
+
+# Arama · 164–168
+Sıralı bir listede orta elemanı karşılaştırarak arama alanını daraltan yöntem nedir?|ikili arama/binary search|Karşılaştırma sonrasında uygun yarıda aramaya devam edilir.|basit
+
+# Sıralama · 169–176
+Artan sıralamada 4, 2, 7 değerlerinin en küçüğü kaçtır?|2|Üç değer karşılaştırıldığında en küçük değer 2’dir.|basit
+
+# Algoritma türleri · 177–180
+Özyinelemeli bir çözümün bitiş durumu, çağrıların sonlanması için gereklidir.|D|Bitiş durumu yeni çağrı yapılmasını durdurur.|orta
+
+# Popüler uygulamalar · 181–182
+Bir navigasyon uygulamasının yeni trafik bilgisiyle rota süresini yeniden hesaplaması mümkündür.|D|Değişen trafik bilgisi süre tahminini etkileyebilir.|orta
+
+# Veri madenciliği, şifreleme ve yapay sinir ağları · 183–188
+Şifreleme sırasında kullanılan anahtarın korunması, şifrelenen bilginin gizliliği açısından önemlidir.|D|Gizli anahtarın ele geçirilmesi korumayı zayıflatabilir.|orta

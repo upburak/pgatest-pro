@@ -1,32 +1,54 @@
 # Temel kavramlar · 14–15
-Sensörün kaydettiği tek bir sıcaklık ölçümüne henüz yorumlanmadan ne ad verilir?|veri|Ölçüm ham veridir.
-Bir haftanın ölçümlerinden en sıcak günü belirlemek bilgi üretmeye örnektir.|D|Veriler karşılaştırılmış ve anlamlandırılmıştır.
-Kütüphane barkod okuyucusu yazılım mı donanım mı?|donanım|Okuyucu fiziksel bir aygıttır.
-Kütüphanedeki ödünç takip programı donanımdır.|Y|Program, aygıtta çalışan komutlardan oluşur.
+Sensörün kaydettiği tek bir sıcaklık ölçümüne henüz yorumlanmadan ne ad verilir?|veri|Ölçüm ham veridir.|basit
+Bir haftanın ölçümlerinden en sıcak günü belirlemek bilgi üretmeye örnektir.|D|Veriler karşılaştırılmış ve anlamlandırılmıştır.|orta
+Kütüphane barkod okuyucusu yazılım mı donanım mı?|donanım|Okuyucu fiziksel bir aygıttır.|basit
+Kütüphanedeki ödünç takip programı donanımdır.|Y|Program, aygıtta çalışan komutlardan oluşur.|basit
 # Araçlar · 16–17
-Kâğıda çizilen bir krokiyi bilgisayara görüntü olarak aktaran masaüstü aygıtın adı nedir?|tarayıcı|Tarayıcı fiziksel belgeyi sayısallaştırır.
-Dokunmatik ekran giriş ve çıkış birimi olarak kullanılabilir.|D|Dokunuşu algılar ve görüntü gösterir.
-Mikrofona konuşmak ses verisi açısından giriş mi çıkış mı sağlar?|giriş|Ses bilgisayara aktarılır.
-Yalnızca RAM'de bulunan kaydedilmemiş bir çizim enerji kesilince korunur.|Y|RAM geçici bellektir.
+Kâğıda çizilen bir krokiyi bilgisayara görüntü olarak aktaran masaüstü aygıtın adı nedir?|tarayıcı|Tarayıcı fiziksel belgeyi sayısallaştırır.|basit
+Dokunmatik ekran giriş ve çıkış birimi olarak kullanılabilir.|D|Dokunuşu algılar ve görüntü gösterir.|basit
+Mikrofona konuşmak ses verisi açısından giriş mi çıkış mı sağlar?|giriş|Ses bilgisayara aktarılır.|basit
+Yalnızca RAM'de bulunan kaydedilmemiş bir çizim enerji kesilince korunur.|Y|RAM geçici bellektir.|basit
 # Cihazların gelişimi · 18–23
-Bir mekanik hesap makinesinin toplama yapabilmek için internete bağlanması gerekir.|Y|Mekanik parçalar ağ bağlantısı olmadan hesap yapar.
-Taşınabilir bilgisayarlar farklı yerlerde çalışmayı kolaylaştırır.|D|Bilgisayar çalışma yerine taşınabilir.
-Her yeni cihaz, yapacağı görev ne olursa olsun eski cihazdan daha uygundur.|Y|Gereksinimler, maliyet ve çalışma koşulları da önemlidir.
+Bir mekanik hesap makinesinin toplama yapabilmek için internete bağlanması gerekir.|Y|Mekanik parçalar ağ bağlantısı olmadan hesap yapar.|orta
+Taşınabilir bilgisayarlar farklı yerlerde çalışmayı kolaylaştırır.|D|Bilgisayar çalışma yerine taşınabilir.|basit
+Her yeni cihaz, yapacağı görev ne olursa olsun eski cihazdan daha uygundur.|Y|Gereksinimler, maliyet ve çalışma koşulları da önemlidir.|orta
 # Gelişimi etkileyen olaylar · 24–26
-Çok sayıda devre elemanının tek bir yongaya yerleştirilmesi bilgisayarları küçültmeyi kolaylaştırır.|D|Tümleşik devreler aynı alana daha fazla bileşen sığdırır.
-Cihazların birbirleriyle veri alışverişi için bağlandığı sisteme ne ad verilir?|ağ/bilgisayar ağı|Ağ, bağlı cihazlar arasında iletişim sağlar.
-Aynı donanım yeni yazılımla farklı bir görevi yerine getirebilir.|D|Donanımın desteklediği işlemler değişik amaçlarla programlanabilir.
+Çok sayıda devre elemanının tek bir yongaya yerleştirilmesi bilgisayarları küçültmeyi kolaylaştırır.|D|Tümleşik devreler aynı alana daha fazla bileşen sığdırır.|orta
+Cihazların birbirleriyle veri alışverişi için bağlandığı sisteme ne ad verilir?|ağ/bilgisayar ağı|Ağ, bağlı cihazlar arasında iletişim sağlar.|basit
+Aynı donanım yeni yazılımla farklı bir görevi yerine getirebilir.|D|Donanımın desteklediği işlemler değişik amaçlarla programlanabilir.|orta
 # Kullanım alanları · 27–29
-Toprak nemine göre sulama yapan bir çiftlik hangi sektörde bilişim kullanır?|tarım/tarım sektörü|Sensör sonuçları tarımsal üretimi yönlendirir.
-Bir hekimin uzaktan hasta takibi hangi hizmet alanına girer?|sağlık/sağlık hizmetleri|Hasta takibi sağlık hizmetidir.
-Ders arşivine evden erişmek uzaktan eğitime örnektir.|D|Öğrenci ve öğrenme kaynağı aynı yerde olmak zorunda değildir.
-Otobüslerin konum bilgisi durakta tahmini bekleme süresini hesaplamada kullanılamaz.|Y|Güncel konum, güzergâh ve hız tahmin yapmayı sağlar.
+Toprak nemine göre sulama yapan bir çiftlik hangi sektörde bilişim kullanır?|tarım/tarım sektörü|Sensör sonuçları tarımsal üretimi yönlendirir.|basit
+Bir hekimin uzaktan hasta takibi hangi hizmet alanına girer?|sağlık/sağlık hizmetleri|Hasta takibi sağlık hizmetidir.|basit
+Ders arşivine evden erişmek uzaktan eğitime örnektir.|D|Öğrenci ve öğrenme kaynağı aynı yerde olmak zorunda değildir.|basit
+Otobüslerin konum bilgisi durakta tahmini bekleme süresini hesaplamada kullanılamaz.|Y|Güncel konum, güzergâh ve hız tahmin yapmayı sağlar.|orta
 # Olumlu ve olumsuz yönler · 30–32
-Ekran okuyucu, metni seslendirerek erişilebilirliği mi yoksa depolama kapasitesini mi artırır?|erişilebilirliği/erişilebilirlik|Bilgi farklı bir duyusal kanaldan sunulur.
-Her öğrencinin aynı hızda interneti olduğunu varsaymak dijital uçurumu göz ardı eder.|D|Cihaz ve bağlantı olanakları eşit olmayabilir.
-Konum etiketli bir fotoğraf paylaşmak gizlilik riski doğurabilir.|D|Paylaşım kişinin nerede olduğunu gösterebilir.
-Bir haberin çok paylaşılması doğruluğunu tek başına kanıtlar.|Y|Kaynak ve dayanak kontrol edilmelidir.
+Ekran okuyucu, metni seslendirerek erişilebilirliği mi yoksa depolama kapasitesini mi artırır?|erişilebilirliği/erişilebilirlik|Bilgi farklı bir duyusal kanaldan sunulur.|orta
+Her öğrencinin aynı hızda interneti olduğunu varsaymak dijital uçurumu göz ardı eder.|D|Cihaz ve bağlantı olanakları eşit olmayabilir.|orta
+Konum etiketli bir fotoğraf paylaşmak gizlilik riski doğurabilir.|D|Paylaşım kişinin nerede olduğunu gösterebilir.|orta
+Bir haberin çok paylaşılması doğruluğunu tek başına kanıtlar.|Y|Kaynak ve dayanak kontrol edilmelidir.|orta
 # Teknolojik gelişmeleri takip etme · 33–35
-Bir yetişkinin mesleği boyunca yeni beceriler edinmesine hangi öğrenme yaklaşımı denir?|yaşam boyu öğrenme/hayat boyu öğrenme|Öğrenme okuldan sonra da sürer.
-Bir uygulamanın sürüm notlarına bakmak ders etkinliğinde neyin değişeceğini öngörmeye yardım eder.|D|Sürüm notları işlevlerdeki değişiklikleri açıklar.
-Teknolojik gelişmeleri izlemek yeni çıkan her cihazı satın almayı gerektirir.|Y|Yeni gelişmeler ürün satın alınmadan da öğrenilebilir.
+Bir yetişkinin mesleği boyunca yeni beceriler edinmesine hangi öğrenme yaklaşımı denir?|yaşam boyu öğrenme/hayat boyu öğrenme|Öğrenme okuldan sonra da sürer.|basit
+Bir uygulamanın sürüm notlarına bakmak ders etkinliğinde neyin değişeceğini öngörmeye yardım eder.|D|Sürüm notları işlevlerdeki değişiklikleri açıklar.|orta
+Teknolojik gelişmeleri izlemek yeni çıkan her cihazı satın almayı gerektirir.|Y|Yeni gelişmeler ürün satın alınmadan da öğrenilebilir.|orta
+
+# Bilişim teknolojisi araçları · 16–17
+Bir bilgisayardaki görüntüyü kâğıda aktaran çıkış aygıtının adı nedir?|yazıcı|Yazıcı sayısal bilgiyi kâğıda aktarır.|basit
+
+# Bilişim teknolojisi araçları · 16–17
+Klavye ile girilen karakterler bilgisayar açısından girdi midir, çıktı mıdır?|girdi/giriş|Karakterler bilgisayara dışarıdan verilir.|basit
+
+# Kullanım alanları · 27–29
+Bir harita uygulamasının trafik yoğunluğunu göstermesi ulaşım planlamasında kullanılabilir.|D|Trafik verisi yol seçimine yardımcı olur.|orta
+
+# Olumlu ve olumsuz yönler · 30–32
+Güçlü bir parolayı başkalarıyla paylaşmak hesap güvenliğini artırır.|Y|Parolanın paylaşılması yetkisiz erişimi kolaylaştırabilir.|orta
+
+# Teknolojik gelişmeleri takip etme · 33–35
+Bir dijital aracın güncel kullanım kılavuzunu okumak yeni özelliklerini öğrenmeye yardımcı olur.|D|Kılavuz uygulamanın özelliklerini açıklar.|basit
+
+# Bilişim teknolojilerinin olumlu ve olumsuz yönleri · 30–32
+Bir okulda aynı haberi üç ayrı grup paylaşıyor, ancak hepsi tek bir doğrulanmamış kaynağa dayanıyor. Bağımsız kaynak sayısı kaçtır?|1|Üç paylaşım aynı kaynağı kullandığından tek kaynak vardır.|zor
+Bir sınıfta 24 öğrencinin 18'inin evinde internet vardır. Bağlantısı olmayan kaç öğrenci vardır?|6|24 öğrenciden bağlantısı olan 18 öğrenci çıkarılır.|zor
+Bir parolanın hem güçlü hem gizli tutulması, tek başına yalnızca uzun bir parola kullanmaktan daha fazla güvenlik önlemi içerir.|D|Güç ve gizlilik farklı riskleri azaltır.|zor
+Bir okulun çevrim içi formunda istenen kişisel bilgilerin amaçla sınırlı olması gerekliliğini değerlendirirken toplanan verinin hangi amaçla kullanılacağı incelenir.|D|İstenen bilgi kullanım amacıyla ilişkilendirilmelidir.|zor
+Bir araç görme engelli öğrenciye sesli okuma sağlıyor ama aynı zamanda konumunu izinsiz paylaşıyorsa hem erişilebilirlik yararı hem gizlilik riski bulunur.|D|Aynı aracın farklı yönleri ayrı ayrı değerlendirilebilir.|zor

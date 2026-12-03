@@ -11,7 +11,7 @@ import random
 from .registry import ordered_units
 
 TYPE_NAMES = {"mc": "Çoktan seçmeli", "tf": "Doğru / Yanlış", "short": "Kısa cevap", "code": "Kod yazma",
-              "fill": "Boşluk doldurma"}
+              "fill": "Boşluk doldurma", "algorithm": "Algoritma yazma", "diagram": "Akış diyagramı"}
 VERIFY_NAMES = {
     "output": "Kod çalıştırılıp çıktı karşılaştırılır",
     "error": "Kod çalıştırılıp hata türü karşılaştırılır",
@@ -35,8 +35,7 @@ def render():
         "Bu dosya koddan otomatik üretilir; elle düzenlemeyin:",
         "`python -m pytest_pro.questions.mufredat > docs/MUFREDAT.md`",
         "",
-        f"Toplam **{len(unit_list)} ünite**, **{total} soru şablonu**. Kavramsal sorular sabittir. Python uygulamaları "
-        "farklı değerlerle üretilir.",
+        f"Toplam **{len(unit_list)} ünite**, **{total} soru örneği**.",
         "",
         "| # | Ünite | Seviye | Şablon |",
         "|---|---|---|---|",
@@ -44,10 +43,10 @@ def render():
     lines += [f"| {u.order} | {u.title} | {u.level} | {len(u.generators)} |" for u in unit_list]
     for u in unit_list:
         lines += ["", f"## {u.order}. {u.title}", "", f"**Seviye:** {u.level} · **Kimlik:** `{u.id}`", "",
-                  u.description, "", "| Konu | Soru tipi | Cevap anahtarı doğrulaması |", "|---|---|---|"]
+                  u.description, "", "| Konu | Soru tipi | Zorluk | Cevap anahtarı doğrulaması |", "|---|---|---|---|"]
         for g in u.generators:
             random.seed(0)
-            lines.append(f"| {g.topic} | {TYPE_NAMES[g()['type']]} | {VERIFY_NAMES[g.verify]} |")
+            lines.append(f"| {g.topic} | {TYPE_NAMES[g()['type']]} | {g.func.difficulty} | {VERIFY_NAMES[g.verify]} |")
     random.setstate(state)
     return "\n".join(lines) + "\n"
 

@@ -4,7 +4,7 @@ from pytest_pro.questions import UNITS, catalog, grade, public_question
 
 
 def test_book_order_counts_and_grading():
-    assert [u["templates"] for u in catalog()] == [25, 109, 80, 70, 70]
+    assert [u["templates"] for u in catalog()] == [35, 139, 91, 75, 75]
     assert list(UNITS) == ["bilisim", "algoritma", "programlama", "test_etme", "ileri"]
     for unit in UNITS.values():
         assert len({g.name for g in unit.generators}) == len(unit.generators)
@@ -22,5 +22,5 @@ def test_book_order_counts_and_grading():
 
 def test_short_unit_capacity(client):
     from conftest import TEACHER
-    r = client.put("/api/settings", json={"units": ["bilisim"], "question_count": 30}, headers=TEACHER)
+    r = client.put("/api/settings", json={"units": ["bilisim"], "question_count": 30, "difficulty": "zor"}, headers=TEACHER)
     assert r.status_code == 400

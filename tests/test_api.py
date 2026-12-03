@@ -506,3 +506,21 @@ def test_code_font_ligatures_are_off_everywhere(client):
     """Kod yazı tipi >= ve <= işaretlerini ≥ ≤ gibi tek simgeye çevirmesin (font: kısaltması ezemesin)."""
     css = client.get("/static/css/style.css").data.decode("utf-8")
     assert "*, *::before, *::after { font-variant-ligatures: none !important;" in css
+
+
+def test_simultaneous_start_resumes_single_exam(app):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    barrier = Barrier(8)
+
+    def start_same_student(_):
+        with app.test_client() as client:
+            barrier.wait(timeout=10)
+            response = client.post('/api/start', json={'name': 'Deniz Yılmaz', 'no': '987'})
+            assert response.status_code == 200
+            return response.get_json()['exam_id']
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        ids = list(pool.map(start_same_student, range(8)))
+    assert len(set(ids)) == 1

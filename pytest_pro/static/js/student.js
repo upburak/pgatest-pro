@@ -245,13 +245,18 @@
   }
 
   let reviewTimer = null;
+  let reviewGeneration = 0;
   function showResult(d) {
     clearTimeout(reviewTimer);
-    if (d.pending && d.exam_id) {
+    const generation = ++reviewGeneration;
+    if (d.exam_id) {
+      const snapshot = JSON.stringify([d.correct, d.wrong, d.pending, d.score, d.show_solutions, d.details]);
       const poll = async () => {
         const r = await P.request('/api/result/' + encodeURIComponent(d.exam_id));
-        if (r.ok && !r.data.pending) showResult(Object.assign({exam_id: d.exam_id}, r.data));
-        else reviewTimer = setTimeout(poll, 10000);
+        if (generation !== reviewGeneration) return;
+        if (r.ok && JSON.stringify([r.data.correct, r.data.wrong, r.data.pending, r.data.score, r.data.show_solutions, r.data.details]) !== snapshot) {
+          showResult(Object.assign({exam_id: d.exam_id}, r.data));
+        } else reviewTimer = setTimeout(poll, 10000);
       };
       reviewTimer = setTimeout(poll, 10000);
     }
@@ -288,7 +293,7 @@
       $('solutions').innerHTML = '<p class="muted">Öğretmenin bu sınavda çözümleri göstermiyor.</p>' +
         d.details.map((q, i) => `<div id="sol-${i}" class="sol ${q.correct === null ? 'pending' : q.correct ? 'ok' : 'no'}"><div class="sol-head">
           <span>Soru ${i + 1}: ${esc(q.topic)}</span><span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span>
-        </div></div>`).join('');
+        </div>${q.teacher_note ? `<div class="sol-meta"><b>Öğretmen notu:</b> ${esc(q.teacher_note)}</div>` : ''}</div>`).join('');
       return;
     }
     $('sol-filter').classList.toggle('hidden', d.wrong === 0);
@@ -300,12 +305,14 @@
           <span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span>
         </div>
         <div class="sol-text">${P.formatQuestion(q.text)}</div>
+        ${q.diagram && q.type !== 'diagram' ? `<div data-prompt-diagram="${q.id}"></div>` : ''}
         ${q.code ? `<pre class="snippet">${'<code class="codeview">' + P.highlight(q.code) + '</code>'}</pre>` : ''}
         <div class="sol-meta">
           <div><b>Senin cevabın:</b> <span class="ans ${q.correct ? 'green-t' : 'red-t'}">${q.type === 'diagram' && q.user_answer ? 'Diyagram aşağıda gösterilir' : esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş bırakıldı')}</span></div>
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
           ${q.correct === false ? `<div><b>Doğru cevap:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
-          ${q.note ? `<div class="muted">${q.note}</div>` : ''}
+          ${q.note ? `<div class="muted">${esc(q.note)}</div>` : ''}
+          ${q.teacher_note ? `<div class="sol-meta"><b>Öğretmen notu:</b> ${esc(q.teacher_note)}</div>` : ''}
           <div class="exp"><b>Açıklama:</b> ${q.solution}</div>
           ${q.type === 'diagram' && q.user_answer ? `<div data-diagram="${q.id}"></div>` : ''}
           ${q.has_trace ? `<div class="row trace-row"><button type="button" class="btn sm${q.correct ? ' subtle' : ''}" data-trace="${q.id}">Kodu adım adım izle</button></div>
@@ -313,10 +320,13 @@
         </div>
       </div>`).join('');
     applyFilter(d.wrong > 0 ? 'wrong' : 'all');
+    d.details.filter(q => q.diagram && q.type !== 'diagram').forEach(q => {
+      const host = $('solutions').querySelector('[data-prompt-diagram="' + q.id + '"]');
+      window.PGADiagram.renderReadOnly(host, '', q.diagram);
+    });
     d.details.filter(q => q.type === 'diagram' && q.user_answer).forEach(q => {
       const host = $('solutions').querySelector('[data-diagram="' + q.id + '"]');
-      window.PGADiagram.render(host, q.user_answer, () => {}, null);
-      host.querySelectorAll('button, textarea').forEach(el => { el.disabled = true; });
+      window.PGADiagram.renderReadOnly(host, q.user_answer, null);
     });
     const examId = d.exam_id;
     $('solutions').querySelectorAll('[data-trace]').forEach((btn) => {
@@ -333,6 +343,7 @@
   }
 
   function backToLogin(message) {
+    ++reviewGeneration;
     clearTimeout(reviewTimer);
     exam = null; answers = {}; submitting = false; submitArmed = false;
     $('login-err').textContent = message || '';

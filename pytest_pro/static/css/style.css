@@ -567,3 +567,10 @@ td { padding: 4px var(--s2); border-bottom: 1px solid var(--line); }
 
 .sol.pending { border-color: #af7f31; }
 .sol.pending .mark { color: #8a5b12; }
+
+.diagram-stage { position: relative; min-width: 600px; min-height: 620px; }
+.diagram-edge-list { display: grid; gap: 6px; padding: 8px; }
+.diagram-edge-list > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.diagram-edge-list span { flex: 1; min-width: 200px; overflow-wrap: anywhere; }
+
+textarea[data-review-note] { display: block; width: 100%; min-height: 70px; margin: 6px 0; padding: 8px; font: inherit; border: 1px solid var(--sage-line); border-radius: var(--r-sm); }
