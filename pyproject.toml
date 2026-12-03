@@ -1,7 +1,7 @@
 [project]
 name = "pgatest-pro"
 dynamic = ["version"]
-description = "Python öğretimi için yerel ağda çalışan dinamik ölçme ve değerlendirme sistemi"
+description = "Programlamaya Giriş ve Algoritma dersi için yerel ağda çalışan dinamik ölçme ve değerlendirme sistemi"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["flask>=3.0", "qrcode>=7.4", "waitress>=3.0"]

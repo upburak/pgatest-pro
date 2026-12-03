@@ -1,4 +1,4 @@
-"""PGA Test Pro - Python öğretimi için dinamik ölçme ve değerlendirme sistemi."""
+"""PGA Test Pro - Programlamaya Giriş ve Algoritma dersi için dinamik ölçme ve değerlendirme sistemi."""
 __version__ = "1.1.0"
 
 
