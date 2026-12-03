@@ -16,6 +16,7 @@
   let sessionList = [];   // /api/sessions
   let current = null;     // seçili sınavın numarası; null = sınav listesi
   let countSave = Promise.resolve();
+  let countSaveError = null;
 
   const mmss = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
   const titleLabel = (t) => (t ? t : 'Başlıksız sınav');
@@ -141,6 +142,7 @@
     if (!values.units.length) { msg.textContent = '✘ En az bir ünite seç.'; return; }
     try {
       await putSettings(values);
+      countSaveError = null;
       msg.textContent = '✓ Kaydedildi';
     } catch (e) {
       msg.textContent = '✘ ' + e.message;
@@ -158,9 +160,11 @@
           body: JSON.stringify({ question_count: count }),
         });
         settings = await r.json();
+        countSaveError = null;
         applyOpenState(settings);
         if (Number($('set-count').value) === count) msg.textContent = '✓ Soru sayısı kaydedildi';
       } catch (e) {
+        countSaveError = e.message;
         if (Number($('set-count').value) === count) $('set-count').value = String(settings.question_count);
         msg.textContent = '✘ Soru sayısı kaydedilemedi: ' + e.message;
       }
@@ -171,6 +175,7 @@
     await countSave;
     try {
       if (!settings.exam_open) {
+        if (countSaveError) throw new Error('Soru sayısı kaydedilemedi. Önce ayarları yeniden kaydedin.');
         const values = formSettings();
         if (!values.units.length) throw new Error('En az bir ünite seç.');
         await putSettings({ ...values, exam_open: true });
