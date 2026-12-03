@@ -31,7 +31,7 @@ Bankada **354 soru örneği** vardır. Bunların 215'i 43 algoritma ve problem t
 
 Öğretmen sınav ayarlarından basit, orta, zor veya karma düzeyini seçebilir. Düzeyler ilk sürümde soru tipi ve ifadelerdeki ipuçlarına göre belirlenmiş yaklaşık sınıflandırmalardır. Seçili ünitelerde yeterli soru yoksa ayarlar kaydedilmez. Karma sınavda mevcut düzeyler sırayla tercih edilir.
 
-İkinci ünite seçiliyken ve zor veya karma düzeyinde, “Algoritma yazma ve diyagram çizme soruları ekle” seçeneği bir algoritma yazma ve bir diyagram sorusu ekler. Öğrenci şekil araçlarıyla diyagramı oluşturur. Bağlantı için kaynak ve hedef şekillerin başlıklarına sırayla tıklanır. Algoritma ve diyagram yanıtları öğretmen incelemesi bekler. Öğretmen iki yanıtı da doğru veya yanlış olarak işaretlediğinde başarı yüzdesi gösterilir. Bu sorular pratik modundaki otomatik değerlendirmeye dahil edilmez.
+İkinci ünite seçiliyken ve zor veya karma düzeyinde, “Algoritma yazma ve diyagram çizme soruları ekle” seçeneği bir algoritma yazma ve bir diyagram sorusu ekler. Öğrenci şekil araçlarıyla diyagramı oluşturur. Bağlantı için kaynak ve hedef şekillerin başlıklarına sırayla tıklanır. Algoritma ve diyagram yanıtları öğretmen incelemesi bekler. Öğretmen iki yanıtı da doğru veya yanlış olarak işaretlediğinde başarı yüzdesi gösterilir. Öğrenci sonuç ekranını açık tuttuğunda öğretmen değerlendirmesi tamamlanınca başarı oranı kendiliğinden güncellenir. Bu sorular pratik modundaki otomatik değerlendirmeye dahil edilmez.
 
 Soru metinleri `pytest_pro/questions/units/*.psv` dosyalarındadır. Konu ve soru türü dökümü için `python -m pytest_pro.questions.mufredat` komutunu kullanın.
 

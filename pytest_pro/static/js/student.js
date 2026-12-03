@@ -244,7 +244,17 @@
     if (auto) setTimeout(() => submitExam(true), 5000);
   }
 
+  let reviewTimer = null;
   function showResult(d) {
+    clearTimeout(reviewTimer);
+    if (d.pending && d.exam_id) {
+      const poll = async () => {
+        const r = await P.request('/api/result/' + encodeURIComponent(d.exam_id));
+        if (r.ok && !r.data.pending) showResult(Object.assign({exam_id: d.exam_id}, r.data));
+        else reviewTimer = setTimeout(poll, 10000);
+      };
+      reviewTimer = setTimeout(poll, 10000);
+    }
     show('result-card');
     const total = d.correct + d.wrong + (d.pending || 0);
     $('res-score').textContent = d.score === null ? '—' : d.score;
@@ -323,6 +333,7 @@
   }
 
   function backToLogin(message) {
+    clearTimeout(reviewTimer);
     exam = null; answers = {}; submitting = false; submitArmed = false;
     $('login-err').textContent = message || '';
     show('login-card');

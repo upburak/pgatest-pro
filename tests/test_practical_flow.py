@@ -17,12 +17,14 @@ def test_practical_selection_save_resume_and_review(client):
     assert resumed['answers'] == answers
     result = client.post('/api/submit', json={'exam_id':exam, 'answers':answers}).get_json()
     assert result['pending'] == 2 and result['score'] is None
+    assert client.get(f'/api/result/{exam}').get_json()['pending'] == 2
     r = client.put(f'/api/results/{exam}/review/{alg["id"]}', json={'correct':True}, headers=TEACHER)
     assert r.get_json()['rate'] is None
     r = client.put(f'/api/results/{exam}/review/{diagram["id"]}', json={'correct':True}, headers=TEACHER)
     assert r.get_json()['rate'] == 40
     d = client.get(f'/api/results/{exam}', headers=TEACHER).get_json()
     assert d['correct'] == 2 and d['score'] == 40
+    assert client.get(f'/api/result/{exam}').get_json()['score'] == 40
 
 def test_difficulty_selection(client):
     for level in ('basit', 'orta', 'zor'):

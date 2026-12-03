@@ -118,9 +118,16 @@ def submit():
         return error("Bu sınav zaten gönderildi.", 409)
 
     row = exams.get(db, row["id"])
+    return _result(row, db)
+
+
+def _result(row, db):
+    questions = json.loads(row["questions"])
+    answers = json.loads(row["answers"] or "{}")
     show = get_settings(db)["show_solutions"]
     details = []
-    for q, res in zip(questions, json.loads(row["results"])):
+    results = exams.results_of(row, questions, answers)
+    for q, res in zip(questions, results):
         item = {"id": q["id"], "topic": q["topic"], "correct": res["correct"]}
         if show:
             item.update({"type": q["type"], "text": q["text"], "code": q.get("code"),
@@ -129,9 +136,20 @@ def submit():
                          "why": exams.why_of(q, answers.get(str(q["id"]), ""), res["correct"]),
                          "has_trace": bool(qs.trace_source(q))})
         details.append(item)
-    pending = sum(item["correct"] is None for item in json.loads(row["results"]))
+    pending = sum(item["correct"] is None for item in results)
     return jsonify({"correct": row["correct"], "wrong": row["wrong"], "score": row["score"], "pending": pending,
-                    "late": late, "show_solutions": show, "details": details})
+                    "late": bool(row["auto_submitted"]), "show_solutions": show, "details": details})
+
+
+@bp.get("/result/<exam_id>")
+def student_result(exam_id):
+    db = get_db()
+    row = exams.get(db, exam_id)
+    if row is None:
+        return error("Sınav bulunamadı.", 404)
+    if row["submitted_at"] is None:
+        return error("Sınav henüz bitmedi.", 409)
+    return _result(row, db)
 
 
 @bp.post("/exam/trace")
