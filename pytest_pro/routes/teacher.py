@@ -54,7 +54,13 @@ def update_settings():
     db = get_db()
     before = settings.get_settings(db)
     proposed = {**before, **updates}
-    capacity = sum(len(qs.UNITS[u].generators) for u in proposed["units"])
+    capacity = sum(sum(not g.func.__module__.endswith("acik_uclu") and (proposed["difficulty"] == "karma" or g.func.difficulty == proposed["difficulty"]) for g in qs.UNITS[u].generators) for u in proposed["units"])
+    if proposed["include_practical"] and "algoritma" in proposed["units"] and proposed["difficulty"] in ("karma", "zor"):
+        capacity += 2
+    if proposed["include_practical"] and proposed["difficulty"] not in ("karma", "zor"):
+        return error("Uygulamalı sorular için zor veya karma düzeyi seçin.", 400)
+    if proposed["include_practical"] and not any(u == "algoritma" for u in proposed["units"]):
+        return error("Uygulamalı sorular için 2. üniteyi seçin.", 400)
     if proposed["question_count"] > capacity:
         return error(f"Seçilen ünitelerde toplam {capacity} farklı soru var.", 400)
     settings.save(db, updates)
@@ -120,10 +126,10 @@ def results():
         })
     rows.reverse()
 
-    done = [r for r in rows if r["status"] == "bitti"]
+    done = [r for r in rows if r["status"] == "bitti" and r["score"] is not None]
     summary = {
-        "done": len(done),
-        "live": len(rows) - len(done),
+        "done": sum(r["status"] == "bitti" for r in rows),
+        "live": sum(r["status"] == "sinavda" for r in rows),
         "average": round(sum(r["score"] for r in done) / len(done), 1) if done else None,
         "pass_rate": round(sum(r["score"] >= 50 for r in done) * 100 / len(done)) if done else None,
     }
@@ -179,13 +185,14 @@ def review_answer(exam_id, question_id):
     answers = json.loads(row["answers"] or "{}")
     results = exams.results_of(row, questions, answers)
     results[index] = {"correct": data["correct"], "note": "Öğretmen tarafından değerlendirildi."}
-    count = sum(bool(item["correct"]) for item in results)
+    count = sum(item["correct"] is True for item in results)
+    pending = sum(item["correct"] is None for item in results)
     total = len(questions)
     db.execute("UPDATE exams SET results=?, correct=?, wrong=?, score=? WHERE id=?",
-               (json.dumps(results, ensure_ascii=False), count, total-count,
-                round(count * 100 / total) if total else 0, exam_id))
+               (json.dumps(results, ensure_ascii=False), count, total-count-pending,
+                None if pending else round(count * 100 / total) if total else 0, exam_id))
     db.commit()
-    return jsonify({"correct": count, "total": total, "rate": round(count * 100 / total) if total else 0})
+    return jsonify({"correct": count, "total": total, "rate": None if pending else round(count * 100 / total) if total else 0})
 
 
 @bp.get("/results/<exam_id>/trace/<question_id>")
@@ -247,7 +254,7 @@ def export_csv():
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";")  # Türkçe Excel ; ayırıcı kullanır
     w.writerow(["Sınav", "Okul No", "Ad Soyad", "Deneme", "Başlama", "Bitiş", "Süre (dk)",
-                "Doğru", "Yanlış", "Puan", "Gönderim"])
+                "Doğru", "Yanlış", "Başarı (%)", "Gönderim"])
     for r, attempt in rows:
         minutes = f"{(r['submitted_at'] - r['started_at']) / 60:.1f}".replace(".", ",")
         w.writerow([
@@ -256,6 +263,6 @@ def export_csv():
             r["correct"], r["wrong"], r["score"], "Otomatik" if r["auto_submitted"] else "Öğrenci",
         ])
     data = "﻿" + buf.getvalue()  # BOM: Excel'de Türkçe karakterler bozulmaz
-    fname = f"python_sinav_{datetime.now():%Y%m%d_%H%M}.csv"
+    fname = f"pga_sinav_{datetime.now():%Y%m%d_%H%M}.csv"
     return Response(data.encode("utf-8"), mimetype="text/csv",
                     headers={"Content-Disposition": f"attachment; filename={fname}"})

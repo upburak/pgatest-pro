@@ -5,6 +5,8 @@ Yeni ünite eklemek için `units/` klasörüne bir dosya ekleyip `units/__init__
 içindeki listeye yazmak yeterlidir. Konu listesi için README.md dosyasına bakın.
 """
 import random
+import json
+import re
 
 from .units import MODULES as UNIT_MODULES  # ünite dosyalarını yükler (kayıt yan etkisi)
 from .codecheck import MAX_CODE_LEN, check_code
@@ -12,7 +14,7 @@ from .fill import blank_why, fill_in, grade_fill, marks as _fill_marks
 from .registry import UNITS, all_generators, ordered_units
 from .short import legacy_norm, short_correct, short_key
 
-PUBLIC_KEYS = ("id", "type", "topic", "text", "code", "options")
+PUBLIC_KEYS = ("id", "type", "topic", "text", "code", "options", "diagram")
 DEFAULT_UNITS = ["bilisim", "algoritma"]
 # İpucu ve yanlış şık açıklamaları tamamlanmış üniteler (testle zorunlu tutulur)
 CONTENT_UNITS = tuple(UNITS)  # ikinci teslimat: tüm üniteler
@@ -27,7 +29,7 @@ def valid_unit_ids(ids):
     return [u for u in dict.fromkeys(ids) if u in UNITS and UNITS[u].generators]
 
 
-def generate_questions(count, unit_ids=None):
+def generate_questions(count, unit_ids=None, practical=False, difficulty="karma"):
     """
     Seçilen ünitelerden dengeli soru üretir: üniteler sırayla birer soru verir,
     her ünite kendi şablonlarını tekrar etmeden karışık sırayla kullanır.
@@ -37,14 +39,42 @@ def generate_questions(count, unit_ids=None):
     order = chosen[:]
     random.shuffle(order)
     queues = {u.id: [] for u in chosen}
+    practical_gens = [g for u in chosen for g in u.generators if g.func.__module__.endswith("acik_uclu")]
     pool = []
+    if practical:
+        for kind in ("algorithm", "diagram"):
+            options = [g for g in practical_gens if g()["type"] == kind]
+            if options and (difficulty in ("karma", "zor")):
+                pool.append(random.choice(options))
+    capacity = len(pool) + sum(
+        1 for unit in chosen for gen in unit.generators
+        if not gen.func.__module__.endswith("acik_uclu")
+        and (difficulty == "karma" or gen.func.difficulty == difficulty)
+    )
+    if count > capacity:
+        raise ValueError("Seçilen düzeyde yeterli soru bulunmuyor.")
+    seen_patterns = {re.sub(r"\d+", "#", gen()["text"]) for gen in pool}
     while len(pool) < count:
         for unit in order:
             if len(pool) == count:
                 break
             if not queues[unit.id]:
-                queues[unit.id] = random.sample(unit.generators, len(unit.generators))
-            pool.append(queues[unit.id].pop())
+                candidates = [g for g in unit.generators if g not in pool and not g.func.__module__.endswith("acik_uclu")
+                              and (difficulty == "karma" or g.func.difficulty == difficulty)]
+                if not candidates:
+                    continue
+                queues[unit.id] = random.sample(candidates, len(candidates))
+            queue = queues[unit.id]
+            wanted = ("basit", "orta", "zor")[len(pool) % 3] if difficulty == "karma" else difficulty
+            index = next((i for i, gen in enumerate(queue)
+                          if gen.func.difficulty == wanted
+                          and re.sub(r"\d+", "#", gen()["text"]) not in seen_patterns), None)
+            if index is None:
+                index = next((i for i, gen in enumerate(queue)
+                              if re.sub(r"\d+", "#", gen()["text"]) not in seen_patterns), -1)
+            selected = queue.pop(index)
+            seen_patterns.add(re.sub(r"\d+", "#", selected()["text"]))
+            pool.append(selected)
     random.shuffle(pool)
     pool.sort(key=lambda g: UNITS[g.unit].order)
     return [{"id": i + 1, **gen()} for i, gen in enumerate(pool)]
@@ -56,7 +86,7 @@ REVISIT_CHANCE = 0.2  # tamamlanmış konudan tekrar sorusu gelme olasılığı
 def generate_one(unit_id, gen=None, avoid=()):
     """Üniteden tek soru. gen verilirse o şablondan (aynı konudan yeni soru); verilmezse
     avoid dışındaki şablonlardan, REVISIT_CHANCE olasılıkla avoid yok sayılarak."""
-    generators = UNITS[unit_id].generators
+    generators = [g for g in UNITS[unit_id].generators if not g.func.__module__.endswith("acik_uclu")]
     if gen is not None:
         match = [g for g in generators if g.name == gen]
         if not match:
@@ -126,6 +156,16 @@ def grade(question, user_ans):
     """(doğru_mu, not) döndürür. Not yalnızca kod ve boşluk doldurma sorularında doludur."""
     raw = "" if user_ans is None else str(user_ans)
     qtype = question["type"]
+    if qtype == "diagram" and raw.strip():
+        try:
+            diagram = json.loads(raw)
+            nodes = diagram.get("nodes", [])
+            if not isinstance(nodes, list) or not nodes:
+                return False, "Diyagram boş bırakıldı."
+        except (ValueError, AttributeError, TypeError):
+            return False, "Diyagram okunamadı."
+    if qtype in ("algorithm", "diagram") and raw.strip():
+        return None, "Öğretmen değerlendirmesi bekleniyor."
     if not raw.strip():
         return False, ("Boş bırakıldı." if qtype in ("code", "fill") else None)
     if qtype == "code":

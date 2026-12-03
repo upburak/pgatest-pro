@@ -50,7 +50,11 @@ def start():
         db.commit()
         return error("Bu okul numarasıyla sınav zaten tamamlandı. Tekrar giriş kapalı.", 409)
 
-    row = exams.create(db, name, no, settings, t, uuid.uuid4().hex, session_id)
+    try:
+        row = exams.create(db, name, no, settings, t, uuid.uuid4().hex, session_id)
+    except ValueError as exc:
+        db.rollback()
+        return error(str(exc), 400)
     return jsonify(exams.state(row, t))
 
 
@@ -125,7 +129,8 @@ def submit():
                          "why": exams.why_of(q, answers.get(str(q["id"]), ""), res["correct"]),
                          "has_trace": bool(qs.trace_source(q))})
         details.append(item)
-    return jsonify({"correct": row["correct"], "wrong": row["wrong"], "score": row["score"],
+    pending = sum(item["correct"] is None for item in json.loads(row["results"]))
+    return jsonify({"correct": row["correct"], "wrong": row["wrong"], "score": row["score"], "pending": pending,
                     "late": late, "show_solutions": show, "details": details})
 
 

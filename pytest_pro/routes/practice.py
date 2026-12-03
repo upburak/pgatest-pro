@@ -22,7 +22,15 @@ def _closed():
 def units():
     if _closed():
         return error("Pratik modu şu an kapalı.", 403)
-    return jsonify(qs.catalog())
+    units = qs.catalog()
+    for info in units:
+        generators = [g for g in qs.UNITS[info["id"]].generators
+                      if not g.func.__module__.endswith("acik_uclu")]
+        counts = {}
+        for generator in generators:
+            counts[generator.topic] = counts.get(generator.topic, 0) + 1
+        info.update(templates=len(generators), topics=list(counts), topic_templates=counts)
+    return jsonify(units)
 
 
 @bp.post("/next")

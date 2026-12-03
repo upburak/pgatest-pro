@@ -229,6 +229,24 @@ window.PyTest = (function () {
       bindBlanks(host, saved, onChange, focus);
       return;
     }
+    if (q.type === 'algorithm') {
+      const target = codeBox || box;
+      target.innerHTML = '';
+      const editor = codeEditor(saved, onChange, focus);
+      const input = editor.querySelector('textarea');
+      input.placeholder = 'Her adımı ayrı satıra yaz';
+      input.setAttribute('aria-label', 'Algoritma adımları');
+      target.appendChild(editor);
+      box.textContent = 'Adımları satır numaralarına göre yaz. Gerekli adımlara yönlendirme yapabilirsin.';
+      return;
+    }
+    if (q.type === 'diagram') {
+      const target = codeBox || box;
+      target.innerHTML = '';
+      window.PGADiagram.render(target, saved, onChange, q.diagram);
+      box.textContent = 'Şekilleri ekle, yazıları doldur ve oklarla bağla.';
+      return;
+    }
     if (q.type === 'code') {
       const note = document.createElement('p');
       note.className = 'pane-note';
@@ -249,8 +267,8 @@ window.PyTest = (function () {
    * Metin sunucunun şablonlardan ürettiği güvenli HTML'dir.
    */
   function renderQuestion(els, q, n) {
-    const isCode = q.type === 'code';
-    const ext = q.code || isCode ? '.py' : '.txt';
+    const isCode = q.type === 'code' || q.type === 'algorithm' || q.type === 'diagram';
+    const ext = q.type === 'code' ? '.py' : '.txt';
     els.tab.textContent = (isCode ? 'cevap_' : 'soru_') + String(n).padStart(2, '0') + ext;
     els.code.classList.toggle('hidden', !q.code);
     els.prose.classList.toggle('hidden', !!q.code);
@@ -270,7 +288,7 @@ window.PyTest = (function () {
     } else if (isCode) {
       // görev editörün üstünde okunur, kod hemen altına yazılır
       els.prose.innerHTML = q.text;
-      els.text.textContent = 'Kodunu yukarıdaki editöre yaz.';
+      els.text.textContent = q.type === 'diagram' ? 'Diyagramını yukarıdaki alanda oluştur.' : 'Algoritmanı yukarıdaki alana yaz.';
     } else {
       els.prose.innerHTML = q.text;
       els.text.textContent = q.type === 'tf' ? 'Bu ifade doğru mu, yanlış mı?' : q.type === 'short' ? 'Cevabını yaz.' : 'Doğru cevabı seç.';

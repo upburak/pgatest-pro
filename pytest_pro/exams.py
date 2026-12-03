@@ -43,7 +43,7 @@ def sanitize_answers(raw, questions):
     for k, v in raw.items():
         k = str(k)
         if k in ids and isinstance(v, (str, int, float)) and not isinstance(v, bool):
-            v = str(v)[:qs.MAX_CODE_LEN]
+            v = str(v)[:20000 if next(q for q in questions if str(q["id"]) == k)["type"] == "diagram" else qs.MAX_CODE_LEN]
             if v.strip():
                 out[k] = v
     return out
@@ -62,15 +62,16 @@ def finalize(db, row, answers, submitted_at, auto):
     results = []
     for q in questions:
         ok, note = qs.grade(q, answers.get(str(q["id"]), ""))
-        results.append({"correct": bool(ok), "note": note})
+        results.append({"correct": ok, "note": note})
     total = len(questions)
-    correct = sum(r["correct"] for r in results)
-    score = round(correct * 100 / total) if total else 0
+    correct = sum(r["correct"] is True for r in results)
+    pending = sum(r["correct"] is None for r in results)
+    score = None if pending else round(correct * 100 / total) if total else 0
     cur = db.execute(
         "UPDATE exams SET answers=?, results=?, submitted_at=?, correct=?, wrong=?, score=?, auto_submitted=? "
         "WHERE id=? AND submitted_at IS NULL",
         (json.dumps(answers, ensure_ascii=False), json.dumps(results, ensure_ascii=False),
-         submitted_at, correct, total - correct, score, int(auto), row["id"]),
+         submitted_at, correct, total - correct - pending, score, int(auto), row["id"]),
     )
     db.commit()
     return cur.rowcount == 1
@@ -102,7 +103,7 @@ def state(row, t):
 
 
 def create(db, name, no, settings, t, exam_id, session_id):
-    questions = qs.generate_questions(settings["question_count"], settings["units"])
+    questions = qs.generate_questions(settings["question_count"], settings["units"], settings.get("include_practical", False), settings.get("difficulty", "karma"))
     db.execute(
         "INSERT INTO exams (id, no, name, title, questions, answers, started_at, duration, session_id) "
         "VALUES (?,?,?,?,?,?,?,?,?)",
@@ -158,6 +159,8 @@ def topic_stats(db, session_id=None):
         questions = json.loads(r["questions"])
         answers = json.loads(r["answers"] or "{}")
         for q, res in zip(questions, results_of(r, questions, answers)):
+            if res["correct"] is None:
+                continue
             key = (qs.unit_title(q.get("unit")), q["topic"])
             s = stats.setdefault(key, [0, 0])
             s[0] += bool(res["correct"])

@@ -6,7 +6,7 @@ from flask import current_app
 from . import questions as qs
 
 COUNT_CHOICES = (5, 10, 15, 20, 25, 30)
-BOOL_KEYS = ("exam_open", "show_solutions", "allow_retake", "practice_open")
+BOOL_KEYS = ("exam_open", "show_solutions", "allow_retake", "practice_open", "include_practical")
 MAX_TITLE = 80
 
 
@@ -20,6 +20,8 @@ def default_settings(exam_seconds):
         "show_solutions": True,
         "allow_retake": True,
         "practice_open": False,
+        "include_practical": False,
+        "difficulty": "karma",
     }
 
 
@@ -52,6 +54,10 @@ def validate(data):
         if isinstance(d, bool) or not isinstance(d, int) or not 1 <= d <= 180:
             raise ValueError("Süre 1-180 dakika arasında bir tam sayı olmalı.")
         out["duration_min"] = d
+    if "difficulty" in data:
+        if data["difficulty"] not in ("basit", "orta", "zor", "karma"):
+            raise ValueError("Geçersiz zorluk düzeyi.")
+        out["difficulty"] = data["difficulty"]
     if "title" in data:
         if not isinstance(data["title"], str):
             raise ValueError("Sınav başlığı metin olmalı.")

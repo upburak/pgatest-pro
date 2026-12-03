@@ -95,10 +95,12 @@
     settings = s;
     $('set-title').value = s.title;
     $('set-count').value = String(s.question_count);
+    $('set-difficulty').value = s.difficulty;
     $('set-duration').value = s.duration_min;
     $('set-solutions').checked = s.show_solutions;
     $('set-retake').checked = s.allow_retake;
     $('set-practice').checked = s.practice_open;
+    $('set-practical').checked = s.include_practical;
     $('set-units').querySelectorAll('input').forEach((i) => { i.checked = s.units.includes(i.value); });
     $('open-state').className = 'badge ' + (s.exam_open ? 'b-ok' : 'b-no');
     $('open-state').textContent = s.exam_open ? 'Sınav açık' : 'Sınav kapalı';
@@ -121,11 +123,13 @@
       await putSettings({
         title: $('set-title').value,
         question_count: parseInt($('set-count').value, 10),
+        difficulty: $('set-difficulty').value,
         duration_min: parseInt($('set-duration').value, 10),
         units,
         show_solutions: $('set-solutions').checked,
         allow_retake: $('set-retake').checked,
         practice_open: $('set-practice').checked,
+        include_practical: $('set-practical').checked,
       });
       msg.textContent = '✓ Kaydedildi';
     } catch (e) {
@@ -254,7 +258,7 @@
       html += `<p class="group-label">Bitirdi (${done.length})</p>` + done.map((r) => `
         <button type="button" class="student${r.id === detailId ? ' current' : ''}" data-id="${esc(r.id)}">
           <span class="student-name">${esc(r.name)}</span>
-          <span class="student-score${r.score < 50 ? ' low' : ''}">${r.score}</span>
+          <span class="student-score${r.score !== null && r.score < 50 ? ' low' : ''}">${r.score === null ? 'İnceleme bekliyor' : '%' + r.score}</span>
           <span class="student-sub">${r.correct} D · ${r.wrong} Y${r.auto ? ' · otomatik' : ''} · ${sub(r)}</span>
         </button>`).join('');
     }
@@ -301,16 +305,18 @@
     try {
       const d = await (await api('/api/results/' + encodeURIComponent(id))).json();
       detailId = d.id;
-      $('m-title').textContent = `${d.name} (${d.no}), ${d.correct}/${d.details.length} · %${d.score} başarı${d.auto ? ', otomatik gönderildi' : ''}`;
+      $('m-title').textContent = `${d.name} (${d.no}), ${d.score === null ? 'İnceleme bekleniyor' : d.correct + '/' + d.details.length + ' · %' + d.score + ' başarı'}${d.auto ? ', otomatik gönderildi' : ''}`;
       $('tab-detail-name').textContent = `ogrenci_${d.no}.txt`;
       $('m-body').innerHTML = `<p class="muted">${d.title ? esc(d.title) + '. ' : ''}Başlama ${esc(d.started)}, bitiş ${esc(d.submitted)}. ${d.correct} doğru, ${d.wrong} yanlış ya da boş.</p>` +
         d.details.map((q, i) => `
-        <div class="sol ${q.correct ? 'ok' : 'no'}">
-          <div class="sol-head"><span>Soru ${i + 1}: ${esc(q.topic)} <span class="muted small">${esc(q.unit)}</span></span><span class="mark">${q.correct ? 'Doğru' : 'Yanlış'}</span></div>
+        <div class="sol ${q.correct === null ? 'pending' : q.correct ? 'ok' : 'no'}">
+          <div class="sol-head"><span>Soru ${i + 1}: ${esc(q.topic)} <span class="muted small">${esc(q.unit)}</span></span><span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span></div>
           <div class="sol-text">${q.text}</div>
-          <button type="button" class="btn sm" data-review="${q.id}" data-value="${!q.correct}">${q.correct ? "Yanlış olarak işaretle" : "Doğru olarak işaretle"}</button>
+          <button type="button" class="btn sm" data-review="${q.id}" data-value="${!q.correct}"> ${q.correct ? "Yanlış olarak işaretle" : "Doğru olarak işaretle"}</button>
+          ${q.correct === null ? `<button type="button" class="btn sm" data-review="${q.id}" data-value="false">Yanlış olarak işaretle</button>` : ''}
           ${q.code ? `<pre class="snippet"><code class="codeview">${P.highlight(q.code)}</code></pre>` : ''}
-          <div class="sol-meta"><b>Öğrenci:</b> <span class="ans">${esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş')}</span></div>
+          <div class="sol-meta"><b>Öğrenci:</b> <span class="ans">${q.type === "diagram" && q.user_answer ? 'Diyagram aşağıda gösterilir' : esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş')}</span></div>
+          ${q.type === "diagram" && q.user_answer ? `<div data-diagram="${q.id}"></div>` : ''}
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
           ${!q.correct ? `<div class="sol-meta"><b>Doğru:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
           ${q.note ? `<div class="muted">${q.note}</div>` : ''}
@@ -318,6 +324,11 @@
           <div class="trace-box hidden" data-trace-box="${q.id}"></div>` : ''}
         </div>`).join('');
       const examId = d.id;
+      d.details.filter(q => q.type === 'diagram' && q.user_answer).forEach(q => {
+        const host = $('m-body').querySelector('[data-diagram="' + q.id + '"]');
+        window.PGADiagram.render(host, q.user_answer, () => {}, null);
+        host.querySelectorAll('button, textarea').forEach(el => { el.disabled = true; });
+      });
       $('m-body').querySelectorAll('[data-review]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           try {

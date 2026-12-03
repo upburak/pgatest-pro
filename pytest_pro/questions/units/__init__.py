@@ -18,6 +18,9 @@ def register_item(unit, topic, number, text, key, solution):
         return dict(type="short", text=text, answer=answer, accept=alternatives, solution=solution,
                     norm="sayi_degeri" if answer.isdigit() else "metin_esnek")
 
+    item.difficulty = ("basit" if key in ("D", "Y") else
+                       "zor" if any(x in text.lower() for x in ("adıma git", "geçiş", "döngü", "ikili arama", "sınır"))
+                       else "orta")
     item.__name__ = f"soru_{number:02d}"
     unit.question(topic)(item)
 
@@ -32,4 +35,5 @@ for order, (slug, title, level, pages) in enumerate(CHAPTERS, 1):
             number += 1
             register_item(unit, topic, number, *line.split("|"))
 
-MODULES = ()
+from . import acik_uclu
+MODULES = (acik_uclu,)

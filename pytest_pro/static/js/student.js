@@ -118,7 +118,7 @@
       b.type = 'button';
       const done = hasAnswer(q.id);
       b.className = 'file' + (done ? ' answered' : '') + (i === idx ? ' current' : '') + (submitArmed && !done ? ' missing' : '');
-      const ext = q.code || q.type === 'code' ? '.py' : '.txt';
+      const ext = q.type === 'code' ? '.py' : '.txt';
       b.innerHTML = `<i aria-hidden="true">${i === idx ? '●' : done ? '✓' : '○'}</i>soru_${String(i + 1).padStart(2, '0')}${ext}`;
       b.setAttribute('aria-label', `Soru ${i + 1}${done ? ', cevaplandı' : ', boş'}`);
       if (i === idx) b.setAttribute('aria-current', 'true');
@@ -246,24 +246,24 @@
 
   function showResult(d) {
     show('result-card');
-    const total = d.correct + d.wrong;
-    $('res-score').textContent = d.score;
+    const total = d.correct + d.wrong + (d.pending || 0);
+    $('res-score').textContent = d.score === null ? '—' : d.score;
     $('res-correct').textContent = d.correct;
     $('res-wrong').textContent = d.wrong;
-    $('res-percent').textContent = '%' + (total ? Math.round(d.correct * 100 / total) : 0);
+    $('res-percent').textContent = d.pending ? 'İnceleme bekleniyor' : '%' + (total ? Math.round(d.correct * 100 / total) : 0);
     $('res-msg').textContent = d.late
       ? 'Süre aşıldığı için süre içinde kaydedilen son cevapların değerlendirildi.'
-      : 'Sonucun öğretmenine iletildi.';
+      : d.pending ? 'Yanıtların öğretmen incelemesini bekliyor.' : 'Sonucun öğretmenine iletildi.';
 
-    $('res-score').classList.toggle('low', d.score < 50);
+    $('res-score').classList.toggle('low', d.score !== null && d.score < 50);
     const files = $('res-files');
     files.innerHTML = '';
     d.details.forEach((q, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'file ' + (q.correct ? 'answered' : 'wrong');
-      b.innerHTML = `<i aria-hidden="true">${q.correct ? '✓' : '✗'}</i>soru_${String(i + 1).padStart(2, '0')}`;
-      b.setAttribute('aria-label', `Soru ${i + 1}, ${q.correct ? 'doğru' : 'yanlış'}`);
+      b.className = 'file ' + (q.correct === null ? '' : q.correct ? 'answered' : 'wrong');
+      b.innerHTML = `<i aria-hidden="true">${q.correct === null ? '…' : q.correct ? '✓' : '✗'}</i>soru_${String(i + 1).padStart(2, '0')}`;
+      b.setAttribute('aria-label', `Soru ${i + 1}, ${q.correct === null ? 'inceleme bekliyor' : q.correct ? 'doğru' : 'yanlış'}`);
       b.addEventListener('click', () => {
         if (q.correct && solFilter === 'wrong') applyFilter('all');
         const el = $('sol-' + i);
@@ -276,32 +276,38 @@
       $('solutions-title').textContent = 'Soru soru sonuç';
       $('sol-filter').classList.add('hidden');
       $('solutions').innerHTML = '<p class="muted">Öğretmenin bu sınavda çözümleri göstermiyor.</p>' +
-        d.details.map((q, i) => `<div id="sol-${i}" class="sol ${q.correct ? 'ok' : 'no'}"><div class="sol-head">
-          <span>Soru ${i + 1}: ${esc(q.topic)}</span><span class="mark">${q.correct ? 'Doğru' : 'Yanlış'}</span>
+        d.details.map((q, i) => `<div id="sol-${i}" class="sol ${q.correct === null ? 'pending' : q.correct ? 'ok' : 'no'}"><div class="sol-head">
+          <span>Soru ${i + 1}: ${esc(q.topic)}</span><span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span>
         </div></div>`).join('');
       return;
     }
     $('sol-filter').classList.toggle('hidden', d.wrong === 0);
     $('solutions-title').textContent = 'Sorular ve çözümleri';
     $('solutions').innerHTML = d.details.map((q, i) => `
-      <div id="sol-${i}" class="sol ${q.correct ? 'ok' : 'no'}">
+      <div id="sol-${i}" class="sol ${q.correct === null ? 'pending' : q.correct ? 'ok' : 'no'}">
         <div class="sol-head">
           <span>Soru ${i + 1}: ${esc(q.topic)}</span>
-          <span class="mark">${q.correct ? 'Doğru' : 'Yanlış'}</span>
+          <span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span>
         </div>
         <div class="sol-text">${q.text}</div>
         ${q.code ? `<pre class="snippet">${'<code class="codeview">' + P.highlight(q.code) + '</code>'}</pre>` : ''}
         <div class="sol-meta">
-          <div><b>Senin cevabın:</b> <span class="ans ${q.correct ? 'green-t' : 'red-t'}">${esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş bırakıldı')}</span></div>
+          <div><b>Senin cevabın:</b> <span class="ans ${q.correct ? 'green-t' : 'red-t'}">${q.type === 'diagram' && q.user_answer ? 'Diyagram aşağıda gösterilir' : esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş bırakıldı')}</span></div>
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
-          ${!q.correct ? `<div><b>Doğru cevap:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
+          ${q.correct === false ? `<div><b>Doğru cevap:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
           ${q.note ? `<div class="muted">${q.note}</div>` : ''}
           <div class="exp"><b>Açıklama:</b> ${q.solution}</div>
+          ${q.type === 'diagram' && q.user_answer ? `<div data-diagram="${q.id}"></div>` : ''}
           ${q.has_trace ? `<div class="row trace-row"><button type="button" class="btn sm${q.correct ? ' subtle' : ''}" data-trace="${q.id}">Kodu adım adım izle</button></div>
           <div class="trace-box hidden" data-trace-box="${q.id}"></div>` : ''}
         </div>
       </div>`).join('');
     applyFilter(d.wrong > 0 ? 'wrong' : 'all');
+    d.details.filter(q => q.type === 'diagram' && q.user_answer).forEach(q => {
+      const host = $('solutions').querySelector('[data-diagram="' + q.id + '"]');
+      window.PGADiagram.render(host, q.user_answer, () => {}, null);
+      host.querySelectorAll('button, textarea').forEach(el => { el.disabled = true; });
+    });
     const examId = d.exam_id;
     $('solutions').querySelectorAll('[data-trace]').forEach((btn) => {
       const box = $('solutions').querySelector(`[data-trace-box="${btn.dataset.trace}"]`);
