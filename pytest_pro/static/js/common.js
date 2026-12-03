@@ -4,6 +4,13 @@ window.PyTest = (function () {
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
+  function formatQuestion(text) {
+    const value = String(text ?? '');
+    if (!/^\s*1\.\s*Başla\b/i.test(value)) return value;
+    return value.replace(/ {2,}(?=\d+\.\s)/g, '<br>')
+      .replace(/(Bitir\.)\s+(?=Çıktı)/i, '$1<br>');
+  }
+
   const tfLabel = (v) => (v === 'True' ? 'Doğru' : v === 'False' ? 'Yanlış' : v);
   /**
    * Boşluk doldurma cevabı -> boşluk değerleri listesi. Cevap anahtarı [["range"], ["1"]] (her boşluğun ilk
@@ -281,16 +288,16 @@ window.PyTest = (function () {
     fillHost = q.type === 'fill' ? els.code : null;
     if (q.type === 'fill') {
       renderFillCode(els.code, q.code || '');
-      els.text.innerHTML = q.text;
+      els.text.innerHTML = formatQuestion(q.text);
     } else if (q.code) {
       renderCode(els.code, q.code);
-      els.text.innerHTML = q.text;
+      els.text.innerHTML = formatQuestion(q.text);
     } else if (isCode) {
       // görev editörün üstünde okunur, kod hemen altına yazılır
-      els.prose.innerHTML = q.text;
+      els.prose.innerHTML = formatQuestion(q.text);
       els.text.textContent = q.type === 'diagram' ? 'Diyagramını yukarıdaki alanda oluştur.' : 'Algoritmanı yukarıdaki alana yaz.';
     } else {
-      els.prose.innerHTML = q.text;
+      els.prose.innerHTML = formatQuestion(q.text);
       els.text.textContent = q.type === 'tf' ? 'Bu ifade doğru mu, yanlış mı?' : q.type === 'short' ? 'Cevabını yaz.' : 'Doğru cevabı seç.';
     }
   }
@@ -313,5 +320,5 @@ window.PyTest = (function () {
     return true;
   }
 
-  return { esc, tfLabel, fmtAnswer, levelBadge, request, post, highlight, renderCode, renderAnswer, renderQuestion, pickByKey };
+  return { esc, tfLabel, fmtAnswer, formatQuestion, levelBadge, request, post, highlight, renderCode, renderAnswer, renderQuestion, pickByKey };
 })();

@@ -299,7 +299,7 @@
           <span>Soru ${i + 1}: ${esc(q.topic)}</span>
           <span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span>
         </div>
-        <div class="sol-text">${q.text}</div>
+        <div class="sol-text">${P.formatQuestion(q.text)}</div>
         ${q.code ? `<pre class="snippet">${'<code class="codeview">' + P.highlight(q.code) + '</code>'}</pre>` : ''}
         <div class="sol-meta">
           <div><b>Senin cevabın:</b> <span class="ans ${q.correct ? 'green-t' : 'red-t'}">${q.type === 'diagram' && q.user_answer ? 'Diyagram aşağıda gösterilir' : esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş bırakıldı')}</span></div>

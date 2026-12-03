@@ -15,6 +15,7 @@
   let detailId = null;
   let sessionList = [];   // /api/sessions
   let current = null;     // seçili sınavın numarası; null = sınav listesi
+  let countSave = Promise.resolve();
 
   const mmss = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
   const titleLabel = (t) => (t ? t : 'Başlıksız sınav');
@@ -102,6 +103,10 @@
     $('set-practice').checked = s.practice_open;
     $('set-practical').checked = s.include_practical;
     $('set-units').querySelectorAll('input').forEach((i) => { i.checked = s.units.includes(i.value); });
+    applyOpenState(s);
+  }
+
+  function applyOpenState(s) {
     $('open-state').className = 'badge ' + (s.exam_open ? 'b-ok' : 'b-no');
     $('open-state').textContent = s.exam_open ? 'Sınav açık' : 'Sınav kapalı';
     $('btn-toggle-open').textContent = s.exam_open ? 'Yeni girişleri kapat' : 'Sınavı aç';
@@ -114,32 +119,71 @@
     applySettings(await r.json());
   }
 
+  function formSettings() {
+    return {
+      title: $('set-title').value,
+      question_count: parseInt($('set-count').value, 10),
+      difficulty: $('set-difficulty').value,
+      duration_min: parseInt($('set-duration').value, 10),
+      units: [...$('set-units').querySelectorAll('input:checked')].map((i) => i.value),
+      show_solutions: $('set-solutions').checked,
+      allow_retake: $('set-retake').checked,
+      practice_open: $('set-practice').checked,
+      include_practical: $('set-practical').checked,
+    };
+  }
+
   async function saveSettings(ev) {
     ev.preventDefault();
     const msg = $('settings-msg');
-    const units = [...$('set-units').querySelectorAll('input:checked')].map((i) => i.value);
-    if (!units.length) { msg.textContent = '✘ En az bir ünite seç.'; return; }
+    await countSave;
+    const values = formSettings();
+    if (!values.units.length) { msg.textContent = '✘ En az bir ünite seç.'; return; }
     try {
-      await putSettings({
-        title: $('set-title').value,
-        question_count: parseInt($('set-count').value, 10),
-        difficulty: $('set-difficulty').value,
-        duration_min: parseInt($('set-duration').value, 10),
-        units,
-        show_solutions: $('set-solutions').checked,
-        allow_retake: $('set-retake').checked,
-        practice_open: $('set-practice').checked,
-        include_practical: $('set-practical').checked,
-      });
+      await putSettings(values);
       msg.textContent = '✓ Kaydedildi';
     } catch (e) {
       msg.textContent = '✘ ' + e.message;
     }
-    setTimeout(() => { msg.textContent = ''; }, 3000);
+  }
+
+  function saveQuestionCount() {
+    const count = parseInt($('set-count').value, 10);
+    const msg = $('settings-msg');
+    msg.textContent = 'Soru sayısı kaydediliyor…';
+    countSave = countSave.then(async () => {
+      try {
+        const r = await api('/api/settings', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question_count: count }),
+        });
+        settings = await r.json();
+        applyOpenState(settings);
+        if (Number($('set-count').value) === count) msg.textContent = '✓ Soru sayısı kaydedildi';
+      } catch (e) {
+        if (Number($('set-count').value) === count) $('set-count').value = String(settings.question_count);
+        msg.textContent = '✘ Soru sayısı kaydedilemedi: ' + e.message;
+      }
+    });
   }
 
   async function toggleOpen() {
-    try { await putSettings({ exam_open: !settings.exam_open }); } catch (e) { alert(e.message); }
+    await countSave;
+    try {
+      if (!settings.exam_open) {
+        const values = formSettings();
+        if (!values.units.length) throw new Error('En az bir ünite seç.');
+        await putSettings({ ...values, exam_open: true });
+        $('settings-msg').textContent = '✓ Ayarlar kaydedildi, sınav açıldı';
+      } else {
+        const r = await api('/api/settings', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ exam_open: false }),
+        });
+        settings = await r.json();
+        applyOpenState(settings);
+      }
+    } catch (e) { $('settings-msg').textContent = '✘ ' + e.message; }
   }
 
   // ---------- sınavlar ve sonuçlar ----------
@@ -311,7 +355,7 @@
         d.details.map((q, i) => `
         <div class="sol ${q.correct === null ? 'pending' : q.correct ? 'ok' : 'no'}">
           <div class="sol-head"><span>Soru ${i + 1}: ${esc(q.topic)} <span class="muted small">${esc(q.unit)}</span></span><span class="mark">${q.correct === null ? 'İnceleme bekliyor' : q.correct ? 'Doğru' : 'Yanlış'}</span></div>
-          <div class="sol-text">${q.text}</div>
+          <div class="sol-text">${P.formatQuestion(q.text)}</div>
           <button type="button" class="btn sm" data-review="${q.id}" data-value="${!q.correct}"> ${q.correct ? "Yanlış olarak işaretle" : "Doğru olarak işaretle"}</button>
           ${q.correct === null ? `<button type="button" class="btn sm" data-review="${q.id}" data-value="false">Yanlış olarak işaretle</button>` : ''}
           ${q.code ? `<pre class="snippet"><code class="codeview">${P.highlight(q.code)}</code></pre>` : ''}
@@ -410,6 +454,7 @@
   $('login').addEventListener('submit', login);
   $('btn-logout').addEventListener('click', () => logout(''));
   $('settings-form').addEventListener('submit', saveSettings);
+  $('set-count').addEventListener('change', saveQuestionCount);
   $('btn-toggle-open').addEventListener('click', toggleOpen);
   $('search').addEventListener('input', renderTable);
   $('btn-csv').addEventListener('click', () => downloadCSV(false));
