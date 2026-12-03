@@ -301,13 +301,14 @@
     try {
       const d = await (await api('/api/results/' + encodeURIComponent(id))).json();
       detailId = d.id;
-      $('m-title').textContent = `${d.name} (${d.no}), ${d.score} puan${d.auto ? ', otomatik gönderildi' : ''}`;
+      $('m-title').textContent = `${d.name} (${d.no}), ${d.correct}/${d.details.length} · %${d.score} başarı${d.auto ? ', otomatik gönderildi' : ''}`;
       $('tab-detail-name').textContent = `ogrenci_${d.no}.txt`;
       $('m-body').innerHTML = `<p class="muted">${d.title ? esc(d.title) + '. ' : ''}Başlama ${esc(d.started)}, bitiş ${esc(d.submitted)}. ${d.correct} doğru, ${d.wrong} yanlış ya da boş.</p>` +
         d.details.map((q, i) => `
         <div class="sol ${q.correct ? 'ok' : 'no'}">
           <div class="sol-head"><span>Soru ${i + 1}: ${esc(q.topic)} <span class="muted small">${esc(q.unit)}</span></span><span class="mark">${q.correct ? 'Doğru' : 'Yanlış'}</span></div>
           <div class="sol-text">${q.text}</div>
+          <button type="button" class="btn sm" data-review="${q.id}" data-value="${!q.correct}">${q.correct ? "Yanlış olarak işaretle" : "Doğru olarak işaretle"}</button>
           ${q.code ? `<pre class="snippet"><code class="codeview">${P.highlight(q.code)}</code></pre>` : ''}
           <div class="sol-meta"><b>Öğrenci:</b> <span class="ans">${esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş')}</span></div>
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
@@ -317,6 +318,17 @@
           <div class="trace-box hidden" data-trace-box="${q.id}"></div>` : ''}
         </div>`).join('');
       const examId = d.id;
+      $('m-body').querySelectorAll('[data-review]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await api('/api/results/' + encodeURIComponent(examId) + '/review/' + btn.dataset.review, {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({correct: btn.dataset.value === 'true'}),
+            });
+            await detail(examId);
+          } catch (e) { $('net-err').textContent = 'Değerlendirme kaydedilemedi: ' + e.message; }
+        });
+      });
       $('m-body').querySelectorAll('[data-trace]').forEach((btn) => {
         const box = $('m-body').querySelector(`[data-trace-box="${btn.dataset.trace}"]`);
         P.traceToggle(btn, box, async () => {

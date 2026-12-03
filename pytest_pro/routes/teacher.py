@@ -155,6 +155,39 @@ def result_detail(exam_id):
                     "submitted": exams.fmt(row["submitted_at"], "%H:%M"), "details": details})
 
 
+@bp.put("/results/<exam_id>/review/<int:question_id>")
+@teacher_required
+def review_answer(exam_id, question_id):
+    """Öğretmenin kararını kaydet ve sonuç özetini aynı işlemde güncelle."""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or type(data.get("correct")) is not bool:
+        return error("Doğruluk değeri gerekli.", 400)
+    db = get_db()
+    db.execute("BEGIN IMMEDIATE")
+    row = exams.get(db, exam_id)
+    if row is None:
+        db.rollback()
+        return error("Kayıt bulunamadı.", 404)
+    if row["submitted_at"] is None:
+        db.rollback()
+        return error("Sınav henüz bitmedi.", 409)
+    questions = json.loads(row["questions"])
+    index = next((i for i, q in enumerate(questions) if q["id"] == question_id), None)
+    if index is None:
+        db.rollback()
+        return error("Soru bulunamadı.", 404)
+    answers = json.loads(row["answers"] or "{}")
+    results = exams.results_of(row, questions, answers)
+    results[index] = {"correct": data["correct"], "note": "Öğretmen tarafından değerlendirildi."}
+    count = sum(bool(item["correct"]) for item in results)
+    total = len(questions)
+    db.execute("UPDATE exams SET results=?, correct=?, wrong=?, score=? WHERE id=?",
+               (json.dumps(results, ensure_ascii=False), count, total-count,
+                round(count * 100 / total) if total else 0, exam_id))
+    db.commit()
+    return jsonify({"correct": count, "total": total, "rate": round(count * 100 / total) if total else 0})
+
+
 @bp.get("/results/<exam_id>/trace/<question_id>")
 @teacher_required
 def result_trace(exam_id, question_id):
