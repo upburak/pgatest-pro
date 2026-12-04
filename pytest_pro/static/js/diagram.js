@@ -9,11 +9,13 @@ window.PGADiagram = {
     const types = {start:'Başla / Bitir', input:'Girdi', output:'Çıktı', process:'İşlem', decision:'Karar'};
     const ports = {top:'Üst', right:'Sağ', bottom:'Alt', left:'Sol', topLeft:'Sol üst', topRight:'Sağ üst', bottomRight:'Sağ alt', bottomLeft:'Sol alt'};
     const ns = 'http://www.w3.org/2000/svg', W = 170, H = 100;
+    const widthOf = n => Math.max(120, Math.min(500, Number(n.width) || W));
+    const heightOf = n => Math.max(75, Math.min(350, Number(n.height) || H));
     const arrowId = 'arrow-' + Math.random().toString(36).slice(2);
     const emit = () => onChange(JSON.stringify(state));
     const toolbar = document.createElement('div'); toolbar.className = 'diagram-tools';
     const help = document.createElement('p'); help.className = 'diagram-help';
-    help.textContent = 'Şekil ekle ve başlığından sürükle. Ok oluşturmak için kaynak ve hedefi seç; ardından aşağıdan bağlantı noktalarını belirle.';
+    help.textContent = 'Şekli başlığından taşı, sağ alt köşesinden boyutlandır. Ok oluşturmak için kaynak ve hedefi seç; ardından bağlantı noktalarını belirle.';
     const canvas = document.createElement('div'); canvas.className = 'diagram-canvas';
     const stage = document.createElement('div'); stage.className = 'diagram-stage';
     const svg = document.createElementNS(ns, 'svg'); svg.classList.add('diagram-lines');
@@ -24,7 +26,7 @@ window.PGADiagram = {
     function button(text, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm'; b.textContent = text; b.addEventListener('click',fn); toolbar.append(b); return b; }
     function svgEl(tag, attrs) { const e = document.createElementNS(ns,tag); for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,String(v)); return e; }
     function autoPorts(a, b) {
-      const dx = b.x - a.x, dy = b.y - a.y;
+      const dx = (Number(b.x) + widthOf(b)/2) - (Number(a.x) + widthOf(a)/2), dy = (Number(b.y) + heightOf(b)/2) - (Number(a.y) + heightOf(a)/2);
       return Math.abs(dx) > Math.abs(dy) ? (dx >= 0 ? ['right','left'] : ['left','right']) : (dy >= 0 ? ['bottom','top'] : ['top','bottom']);
     }
     function port(node, side) {
@@ -37,7 +39,7 @@ window.PGADiagram = {
       };
       const normals = {top:[0,-1],right:[1,0],bottom:[0,1],left:[-1,0],topLeft:[-1,-1],topRight:[1,-1],bottomRight:[1,1],bottomLeft:[-1,1]};
       const coords=(maps[node.type] || maps.process)[side] || maps.process.bottom;
-      return {x:Number(node.x)+coords[0], y:Number(node.y)+coords[1], normal:normals[side] || normals.bottom};
+      return {x:Number(node.x)+coords[0]*widthOf(node)/W, y:Number(node.y)+coords[1]*heightOf(node)/H, normal:normals[side] || normals.bottom};
     }
     function drawLines() {
       svg.replaceChildren();
@@ -58,8 +60,8 @@ window.PGADiagram = {
     }
     function redraw() {
       stage.querySelectorAll('.diagram-node').forEach(n=>n.remove()); edgeList.replaceChildren();
-      stage.style.width=Math.max(800,...state.nodes.map(n=>Number(n.x)+W+90))+'px';
-      stage.style.height=Math.max(620,...state.nodes.map(n=>Number(n.y)+H+80))+'px';
+      stage.style.width=Math.max(800,...state.nodes.map(n=>Number(n.x)+widthOf(n)+90))+'px';
+      stage.style.height=Math.max(620,...state.nodes.map(n=>Number(n.y)+heightOf(n)+80))+'px';
       state.edges.forEach((edge,index)=>{
         const a=state.nodes.find(n=>n.id===edge.from), b=state.nodes.find(n=>n.id===edge.to);if(!a||!b)return;
         if(readOnly)return;
@@ -83,9 +85,9 @@ window.PGADiagram = {
         row.append(caption,fromSelect,toSelect,label,del);edgeList.append(row);
       });
       state.nodes.forEach(node=>{
-        const el=document.createElement('div');el.className='diagram-node diagram-'+node.type;el.dataset.nodeId=String(node.id);el.style.left=node.x+'px';el.style.top=node.y+'px';
+        const el=document.createElement('div');el.className='diagram-node diagram-'+node.type;el.dataset.nodeId=String(node.id);el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.width=widthOf(node)+'px';el.style.height=heightOf(node)+'px';
         if(source===node.id)el.classList.add('selected');
-        const shape=svgEl('svg',{viewBox:'0 0 170 100',class:'diagram-shape','aria-hidden':'true'});
+        const shape=svgEl('svg',{viewBox:'0 0 170 100',preserveAspectRatio:'none',class:'diagram-shape','aria-hidden':'true'});
         if(node.type==='start')shape.append(svgEl('rect',{x:2,y:2,width:166,height:96,rx:48}));
         else if(node.type==='decision')shape.append(svgEl('polygon',{points:'85,2 168,50 85,98 2,50'}));
         else if(node.type==='input')shape.append(svgEl('polygon',{points:'24,2 168,2 146,98 2,98'}));
@@ -108,13 +110,38 @@ window.PGADiagram = {
         input.addEventListener('input',()=>{node.text=input.value;emit();});
         const del=document.createElement('button');del.type='button';del.className='diagram-delete';del.textContent='Şekli sil';del.setAttribute('aria-label',(types[node.type]||'Şekil')+' sil');
         del.addEventListener('click',()=>{state.nodes=state.nodes.filter(n=>n.id!==node.id);state.edges=state.edges.filter(e=>e.from!==node.id&&e.to!==node.id);emit();redraw();});
-        el.append(shape,title,input);if(!readOnly)el.append(del);stage.append(el);
+        el.append(shape,title,input);
+        if (!readOnly) {
+          const resize=document.createElement('button'); resize.type='button'; resize.className='diagram-resize';
+          resize.setAttribute('aria-label',(types[node.type]||'Şekil')+' boyutunu değiştir');
+          resize.title='Boyutlandırmak için sürükle; klavye ile ok tuşlarını kullan';
+          resize.textContent='↘';
+          let sizing=null;
+          function applySize(width,height) {
+            node.width=Math.max(120,Math.min(500,Math.round(width)));
+            node.height=Math.max(75,Math.min(350,Math.round(height)));
+            el.style.width=node.width+'px'; el.style.height=node.height+'px';
+            stage.style.width=Math.max(800,...state.nodes.map(n=>Number(n.x)+widthOf(n)+90))+'px';
+            stage.style.height=Math.max(620,...state.nodes.map(n=>Number(n.y)+heightOf(n)+80))+'px';
+            drawLines();
+          }
+          resize.addEventListener('pointerdown',e=>{e.preventDefault();sizing={x:e.clientX,y:e.clientY,width:widthOf(node),height:heightOf(node)};resize.setPointerCapture(e.pointerId);});
+          resize.addEventListener('pointermove',e=>{if(sizing)applySize(sizing.width+e.clientX-sizing.x,sizing.height+e.clientY-sizing.y);});
+          resize.addEventListener('pointerup',()=>{if(sizing){sizing=null;emit();redraw();}});
+          resize.addEventListener('pointercancel',()=>{if(sizing){sizing=null;emit();redraw();}});
+          resize.addEventListener('keydown',e=>{
+            const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
+            if(delta){e.preventDefault();applySize(widthOf(node)+delta[0],heightOf(node)+delta[1]);emit();}
+          });
+          el.append(del,resize);
+        }
+        stage.append(el);
       });
       drawLines();
     }
     if(!readOnly)for(const [type,label] of Object.entries(types))button('+ '+label,()=>{
       if(state.nodes.length>=40){status.textContent='En fazla 40 şekil eklenebilir.';return;}
-      const bottom=state.nodes.length?Math.max(...state.nodes.map(n=>Number(n.y)+H+55)):20;
+      const bottom=state.nodes.length?Math.max(...state.nodes.map(n=>Number(n.y)+heightOf(n)+55)):20;
       state.nodes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),type,text:'',x:200,y:bottom});emit();redraw();canvas.scrollTop=canvas.scrollHeight;
     });
     const connectBtn=button('Ok oluştur',()=>{connecting=!connecting;source=null;connectBtn.setAttribute('aria-pressed',String(connecting));status.textContent=connecting?'Okun başlayacağı şekli seç.':'Ok oluşturma iptal edildi.';redraw();});connectBtn.setAttribute('aria-pressed','false');
