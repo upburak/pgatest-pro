@@ -581,8 +581,8 @@ textarea[data-review-note] { display: block; width: 100%; min-height: 70px; marg
 .diagram-decision { padding:0; }
 .diagram-decision::before { display:none; }
 .diagram-shape { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
-.diagram-shape rect, .diagram-shape polygon { fill:#fff; stroke:#425571; stroke-width:3; }
-.diagram-node.selected .diagram-shape rect, .diagram-node.selected .diagram-shape polygon { stroke:#b56516; stroke-width:5; }
+.diagram-shape rect, .diagram-shape polygon, .diagram-shape path { fill:#fff; stroke:#425571; stroke-width:3; }
+.diagram-node.selected .diagram-shape rect, .diagram-node.selected .diagram-shape polygon, .diagram-node.selected .diagram-shape path { stroke:#b56516; stroke-width:5; }
 .diagram-node-title { position:absolute; left:15%; top:-22px; width:70%; height:21px; background:#e5eaf1; border-radius:4px; cursor:grab; }
 .diagram-node textarea { position:absolute; left:19%; top:27%; width:62%; height:46%; border:0; background:transparent; text-align:center; resize:none; font-family:inherit; font-size:13px; line-height:1.2; color:#172439; padding:3px; }
 .diagram-decision textarea { left:25%; width:50%; top:32%; height:36%; }
@@ -600,4 +600,8 @@ textarea[data-review-note] { display: block; width: 100%; min-height: 70px; marg
 .algorithm-step textarea { width:100%; min-height:50px; resize:vertical; padding:8px; border:1px solid #aebbc9; border-radius:5px; font:inherit; line-height:1.4; }
 .sol-meta .ans { white-space:pre-wrap; overflow-wrap:anywhere; }
 
-.diagram-blank .diagram-shape rect, .diagram-blank .diagram-shape polygon { stroke:#b56516; stroke-width:4; stroke-dasharray:7 4; }
+.diagram-blank .diagram-shape rect, .diagram-blank .diagram-shape polygon, .diagram-blank .diagram-shape path { stroke:#b56516; stroke-width:4; stroke-dasharray:7 4; }
+
+.diagram-port-select { display:inline-flex; gap:4px; align-items:center; }
+.diagram-port-select select { padding:5px; border:1px solid #aebbc9; border-radius:4px; }
+.diagram-port-select span { flex:none; min-width:0; }

@@ -28,7 +28,7 @@ Bir diyagramın çizilmiş olması her girdide doğru çalıştığını kanıtl
 # Diyagram elemanları · 65–71
 Koşula göre iki yoldan birini seçmek için hangi geometrik şekil kullanılır?|eşkenar dörtgen/baklava dilimi|Karar kutusundan koşula göre dallar çıkar.|basit
 Toplamı ikiyle çarpma işlemini gösteren standart kutunun şekli nedir?|dikdörtgen|Hesaplama işlem kutusunda gösterilir.|basit
-Genel giriş-çıkış kutusunun geometrik şekli nedir?|paralelkenar|Paralelkenar veri girişini veya çıkışını belirtir.|basit
+Veri girişi için kullanılan akış diyagramı sembolünün geometrik şekli nedir?|paralelkenar|Bu gösterimde paralelkenar veri girişini belirtir.|basit
 Ok uçları diyagramda yalnız süsleme görevi görür.|Y|Yürütmenin yönünü gösterirler.|basit
 # Akış diyagramı okuma · 72–74
 Karar kutusunda “kalan koltuk sıfır mı?” soruluyor. Üç koltuk varsa hangi çıkış izlenir?|hayır|Üç sıfıra eşit değildir.|orta

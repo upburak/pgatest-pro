@@ -1,5 +1,5 @@
 """PGA Test Pro - Programlamaya Giriş ve Algoritma dersi için dinamik ölçme ve değerlendirme sistemi."""
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 
 
 def create_app(*args, **kwargs):

@@ -6,13 +6,14 @@ window.PGADiagram = {
     try { state = saved ? JSON.parse(saved) : structuredClone(initial || {nodes: [], edges: []}); }
     catch (_) { state = structuredClone(initial || {nodes: [], edges: []}); }
     if (!state || !Array.isArray(state.nodes) || !Array.isArray(state.edges)) state = {nodes: [], edges: []};
-    const types = {start:'Başla / Bitir', input:'Girdi / Çıktı', process:'İşlem', decision:'Karar'};
+    const types = {start:'Başla / Bitir', input:'Girdi', output:'Çıktı', process:'İşlem', decision:'Karar'};
+    const ports = {top:'Üst', right:'Sağ', bottom:'Alt', left:'Sol', topLeft:'Sol üst', topRight:'Sağ üst', bottomRight:'Sağ alt', bottomLeft:'Sol alt'};
     const ns = 'http://www.w3.org/2000/svg', W = 170, H = 100;
     const arrowId = 'arrow-' + Math.random().toString(36).slice(2);
     const emit = () => onChange(JSON.stringify(state));
     const toolbar = document.createElement('div'); toolbar.className = 'diagram-tools';
     const help = document.createElement('p'); help.className = 'diagram-help';
-    help.textContent = 'Şekil ekle, içini yaz ve başlığından sürükle. Ok oluştur için önce kaynak, sonra hedef şekli seç.';
+    help.textContent = 'Şekil ekle ve başlığından sürükle. Ok oluşturmak için kaynak ve hedefi seç; ardından aşağıdan bağlantı noktalarını belirle.';
     const canvas = document.createElement('div'); canvas.className = 'diagram-canvas';
     const stage = document.createElement('div'); stage.className = 'diagram-stage';
     const svg = document.createElementNS(ns, 'svg'); svg.classList.add('diagram-lines');
@@ -22,22 +23,37 @@ window.PGADiagram = {
     let source = null, connecting = false;
     function button(text, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm'; b.textContent = text; b.addEventListener('click',fn); toolbar.append(b); return b; }
     function svgEl(tag, attrs) { const e = document.createElementNS(ns,tag); for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,String(v)); return e; }
+    function autoPorts(a, b) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      return Math.abs(dx) > Math.abs(dy) ? (dx >= 0 ? ['right','left'] : ['left','right']) : (dy >= 0 ? ['bottom','top'] : ['top','bottom']);
+    }
+    function port(node, side) {
+      const maps = {
+        process: {top:[85,2],right:[168,50],bottom:[85,98],left:[2,50],topLeft:[2,2],topRight:[168,2],bottomRight:[168,98],bottomLeft:[2,98]},
+        input: {top:[96,2],right:[157,50],bottom:[74,98],left:[13,50],topLeft:[24,2],topRight:[168,2],bottomRight:[146,98],bottomLeft:[2,98]},
+        output: {top:[85,2],right:[168,46],bottom:[85,91],left:[2,46],topLeft:[2,2],topRight:[168,2],bottomRight:[168,88],bottomLeft:[2,88]},
+        decision: {top:[85,2],right:[168,50],bottom:[85,98],left:[2,50],topLeft:[43.5,26],topRight:[126.5,26],bottomRight:[126.5,74],bottomLeft:[43.5,74]},
+        start: {top:[85,2],right:[168,50],bottom:[85,98],left:[2,50],topLeft:[26,16],topRight:[144,16],bottomRight:[144,84],bottomLeft:[26,84]}
+      };
+      const normals = {top:[0,-1],right:[1,0],bottom:[0,1],left:[-1,0],topLeft:[-1,-1],topRight:[1,-1],bottomRight:[1,1],bottomLeft:[-1,1]};
+      const coords=(maps[node.type] || maps.process)[side] || maps.process.bottom;
+      return {x:Number(node.x)+coords[0], y:Number(node.y)+coords[1], normal:normals[side] || normals.bottom};
+    }
     function drawLines() {
       svg.replaceChildren();
       const defs=svgEl('defs',{}), marker=svgEl('marker',{id:arrowId,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'});
       marker.append(svgEl('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#40546b'})); defs.append(marker); svg.append(defs);
       state.edges.forEach(edge => {
         const a=state.nodes.find(n=>n.id===edge.from), b=state.nodes.find(n=>n.id===edge.to); if(!a||!b)return;
-        let x1,y1,x2,y2,d,lx,ly;
-        if (b.y >= a.y + H) {
-          x1=a.x+W/2; y1=a.y+H; x2=b.x+W/2; y2=b.y;
-          const mid=(y1+y2)/2; d=`M ${x1} ${y1} V ${mid} H ${x2} V ${y2}`; lx=x1+5; ly=mid-5;
-        } else {
-          const right=Math.max(a.x,b.x)+W+35; x1=a.x+W; y1=a.y+H/2; x2=b.x+W; y2=b.y+H/2;
-          d=`M ${x1} ${y1} H ${right} V ${y2} H ${x2}`; lx=right+5; ly=(y1+y2)/2;
-        }
+        const automatic=autoPorts(a,b), from=port(a,edge.fromPort || automatic[0]), to=port(b,edge.toPort || automatic[1]);
+        const sx=from.x+from.normal[0]*24, sy=from.y+from.normal[1]*24;
+        const tx=to.x+to.normal[0]*24, ty=to.y+to.normal[1]*24;
+        const mx=(sx+tx)/2, my=(sy+ty)/2;
+        const vertical = Math.abs(from.normal[1]) > Math.abs(from.normal[0]);
+        const middle=vertical ? `V ${my} H ${tx} V ${ty}` : `H ${mx} V ${ty} H ${tx}`;
+        const d=`M ${from.x} ${from.y} L ${sx} ${sy} ${middle} L ${to.x} ${to.y}`;
         svg.append(svgEl('path',{d,fill:'none',stroke:'#40546b','stroke-width':2,'marker-end':`url(#${arrowId})`}));
-        if(edge.label){ const t=svgEl('text',{x:lx,y:ly,class:'diagram-line-label'});t.textContent=edge.label;svg.append(t); }
+        if(edge.label){ const t=svgEl('text',{x:mx+5,y:my-5,class:'diagram-line-label'});t.textContent=edge.label;svg.append(t); }
       });
     }
     function redraw() {
@@ -47,12 +63,24 @@ window.PGADiagram = {
       state.edges.forEach((edge,index)=>{
         const a=state.nodes.find(n=>n.id===edge.from), b=state.nodes.find(n=>n.id===edge.to);if(!a||!b)return;
         if(readOnly)return;
-        const row=document.createElement('label'), caption=document.createElement('span');
+        const row=document.createElement('div'), caption=document.createElement('span');
         caption.textContent=(a.text || types[a.type])+' → '+(b.text || types[b.type]);
+        const automatic=autoPorts(a,b);
+        function portSelect(key, text, current) {
+          const wrap=document.createElement('label'); wrap.className='diagram-port-select';
+          const name=document.createElement('span'); name.textContent=text;
+          const select=document.createElement('select');select.setAttribute('aria-label',text);
+          Object.entries(ports).forEach(([value,title])=>{const option=document.createElement('option');option.value=value;option.textContent=title;select.append(option);});
+          select.value=edge[key] || current;
+          select.addEventListener('change',()=>{edge[key]=select.value;emit();drawLines();});
+          wrap.append(name,select);return wrap;
+        }
+        const fromSelect=portSelect('fromPort','Başlangıç noktası',automatic[0]);
+        const toSelect=portSelect('toPort','Varış noktası',automatic[1]);
         const label=document.createElement('input');label.value=edge.label||'';label.maxLength=40;label.placeholder='Ok etiketi (Evet / Hayır)';label.setAttribute('aria-label','Ok etiketi');
         label.addEventListener('input',()=>{edge.label=label.value;emit();drawLines();});
         const del=document.createElement('button');del.type='button';del.className='btn sm';del.textContent='Oku sil';del.addEventListener('click',()=>{state.edges.splice(index,1);emit();redraw();});
-        row.append(caption,label,del);edgeList.append(row);
+        row.append(caption,fromSelect,toSelect,label,del);edgeList.append(row);
       });
       state.nodes.forEach(node=>{
         const el=document.createElement('div');el.className='diagram-node diagram-'+node.type;el.dataset.nodeId=String(node.id);el.style.left=node.x+'px';el.style.top=node.y+'px';
@@ -61,6 +89,7 @@ window.PGADiagram = {
         if(node.type==='start')shape.append(svgEl('rect',{x:2,y:2,width:166,height:96,rx:48}));
         else if(node.type==='decision')shape.append(svgEl('polygon',{points:'85,2 168,50 85,98 2,50'}));
         else if(node.type==='input')shape.append(svgEl('polygon',{points:'24,2 168,2 146,98 2,98'}));
+        else if(node.type==='output')shape.append(svgEl('path',{d:'M 2 2 H 168 V 88 C 110 76 60 105 2 88 Z'}));
         else shape.append(svgEl('rect',{x:2,y:2,width:166,height:96,rx:2}));
         const title=document.createElement('button');title.type='button';title.className='diagram-node-title';title.textContent=types[node.type]||'Şekil';title.title='Taşımak için sürükle; ok oluştururken seç';
         title.addEventListener('click',()=>{

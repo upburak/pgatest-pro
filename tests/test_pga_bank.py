@@ -55,3 +55,13 @@ def test_diagram_blank_accepts_equivalent_spacing_and_order():
         assert grade(question, answer)[0] is True
     assert grade(question, 'A - B')[0] is False
     assert public_question(question)['diagram_blank_node'] == '3'
+
+
+def test_diagram_reading_uses_separate_input_and_output_symbols():
+    questions = [g() for g in UNITS['algoritma'].generators if g.func.__module__.endswith('diyagram_okuma')]
+    for question in questions:
+        for node in question['diagram']['nodes']:
+            if node['text'].endswith(' yaz'):
+                assert node['type'] == 'output'
+            if node['text'].endswith(' oku'):
+                assert node['type'] == 'input'
