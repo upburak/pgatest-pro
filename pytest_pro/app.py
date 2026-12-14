@@ -33,6 +33,10 @@ def security_headers(resp):
     resp.headers.setdefault("Referrer-Policy", "no-referrer")
     if request.path.startswith("/api/"):
         resp.headers.setdefault("Cache-Control", "no-store")
+    if request.path.startswith("/static/atolye/"):
+        # Atölye araçları yalnızca aynı kökenli sayfada iframe içinde açılır.
+        resp.headers["X-Frame-Options"] = "SAMEORIGIN"
+        resp.headers["Content-Security-Policy"] = CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'")
     return resp
 
 

@@ -255,32 +255,11 @@ window.PyTest = (function () {
       return;
     }
     if (q.type === 'algorithm') {
+      // Öğrenci, Atölye'deki Algoritma Editörü ile cevap verir; cevap düz metin olarak kaydedilir.
       const target = codeBox || box;
       target.innerHTML = '';
-      const list = document.createElement('div'); list.className = 'algorithm-steps';
-      const hint = document.createElement('p'); hint.className = 'algorithm-hint';
-      hint.textContent = 'Her kutuya bir adım yaz. Araya adım ekler veya silersen “adıma git” ifadelerindeki numaraları kontrol et.';
-      const steps = saved ? saved.split('\n') : [''];
-      const persist = () => onChange(steps.join('\n'));
-      function draw(focusIndex) {
-        list.replaceChildren();
-        steps.forEach((value, index) => {
-          const row = document.createElement('div'); row.className = 'algorithm-step';
-          const number = document.createElement('span'); number.className = 'algorithm-number'; number.textContent = (index + 1) + '. Adım';
-          const input = document.createElement('textarea'); input.rows = 2; input.value = value; input.placeholder = 'Bu adımda yapılacak işlemi yaz'; input.setAttribute('aria-label', (index + 1) + '. adım');
-          input.addEventListener('input', () => { input.value = input.value.replace(/\r?\n/g, ' '); steps[index] = input.value; persist(); });
-          input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); steps.splice(index+1, 0, ''); persist(); draw(index+1); } });
-          const add = document.createElement('button'); add.type = 'button'; add.className = 'btn sm'; add.textContent = '+'; add.title = 'Bu adımın altına ekle'; add.setAttribute('aria-label', (index + 1) + '. adımın altına yeni adım ekle');
-          add.addEventListener('click', () => { steps.splice(index+1, 0, ''); persist(); draw(index+1); });
-          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn sm'; remove.textContent = 'Sil'; remove.setAttribute('aria-label', (index + 1) + '. adımı sil');
-          remove.addEventListener('click', () => { if (steps.length === 1) steps[0] = ''; else steps.splice(index,1); persist(); draw(Math.min(index,steps.length-1)); });
-          row.append(number,input,add,remove); list.append(row);
-        });
-        if (focusIndex != null) list.querySelectorAll('textarea')[focusIndex].focus();
-      }
-      draw(null); target.append(hint,list);
-      box.textContent = 'Algoritmanı numaralı adımlar hâlinde yaz. Koşul ve döngülerde hangi adıma gidileceğini belirt.';
-      if (focus) setTimeout(() => { const first = list.querySelector('textarea'); if (first) first.focus(); }, 0);
+      target.append(atolyeFrame('/static/atolye/algoritma.html', 'Algoritma editörü', saved, onChange));
+      box.textContent = 'Algoritmanı Türkçe komutlarla yaz, çalıştırıp sonucunu kontrol et.';
       return;
     }
     if (q.type === 'diagram') {
@@ -309,6 +288,24 @@ window.PyTest = (function () {
    * - boşluk doldurma: ortada renklendirilmiş kod, her ____ yerinde satıra gömülü bir metin kutusu
    * Metin sunucunun şablonlardan ürettiği güvenli HTML'dir.
    */
+  /* Atölye aracını iframe olarak gömer; cevabı postMessage ile alır ve kaydeder. */
+  let atolyeListener = null, atolyeReady = false;
+  function atolyeFrame(src, title, saved, onChange) {
+    if (!atolyeReady) {
+      atolyeReady = true;
+      window.addEventListener('message', e => { if (atolyeListener) atolyeListener(e); });
+    }
+    const frame = document.createElement('iframe');
+    frame.className = 'atolye-frame';
+    frame.src = src;
+    frame.title = title;
+    frame.addEventListener('load', () => frame.contentWindow.postMessage({ kind: 'pga-yukle', value: saved || '' }, location.origin));
+    atolyeListener = e => {
+      if (e.source === frame.contentWindow && e.data && e.data.kind === 'pga-cevap') onChange(String(e.data.value));
+    };
+    return frame;
+  }
+
   function renderQuestion(els, q, n) {
     const isCode = q.type === 'code' || q.type === 'algorithm' || q.type === 'diagram';
     const promptDiagram = !!q.diagram && q.type !== 'diagram';

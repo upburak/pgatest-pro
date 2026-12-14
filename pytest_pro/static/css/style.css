@@ -608,3 +608,6 @@ textarea[data-review-note] { display: block; width: 100%; min-height: 70px; marg
 .diagram-resize { position:absolute; right:-12px; bottom:-12px; z-index:3; width:24px; height:24px; padding:0; border:1px solid #425571; border-radius:4px; background:#fff; color:#263b55; cursor:nwse-resize; touch-action:none; font-size:17px; line-height:20px; }
 .diagram-resize:focus-visible { outline:3px solid #b56516; outline-offset:2px; }
 .diagram-delete { right:20px; }
+
+/* Atölye araçları (algoritma ve akış) öğrenci cevabı olarak gömülür. */
+.atolye-frame { display: block; width: 100%; height: min(70vh, 640px); min-height: 420px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #12161b; }

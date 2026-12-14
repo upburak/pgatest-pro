@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritma Editörü</title>
+<link rel="stylesheet" href="algoritma.css">
+
+</head>
+<body>
+<header>
+  <h1>Algoritma Editörü</h1>
+  <div class="bar">
+    <select id="lesson" aria-label="Ders örneği"><option value="">Ders örneği</option><option value="grade">Geçti / Kaldı</option><option value="sum">1’den N’e toplam</option><option value="max">Büyük sayıyı bul</option></select>
+    <button id="yeni">🆕 Yeni</button><button id="ac">📂 Aç</button><button id="kaydet">💾 Kaydet</button>
+    <button id="run">▶ Çalıştır</button><button id="stop" disabled>■ Durdur</button>
+    <button id="yardim">📘 Komutlar</button>
+    <button id="izlebtn" aria-pressed="false">👁 Değişkenler</button>
+    <label class="hiz">Hız <input type="range" id="hiz" min="0" max="2000" step="10" value="0" aria-label="Çalışma hızı"><span id="hizval">en hızlı</span></label>
+  </div>
+</header>
+<main>
+  <section><h2>1. Türkçe Algoritma (Satır Numaralı)</h2>
+    <div class="ed"><div id="gut" aria-hidden="true"><div id="gutin"></div></div><div class="ed-stack"><pre id="hl" aria-hidden="true"><span id="hlin"></span></pre><textarea id="ed" spellcheck="false" wrap="off" aria-label="Algoritma"></textarea></div></div>
+  </section>
+  <section><h2>2. Terminal (Çıktı Ekranı)</h2><div id="term" aria-live="polite"></div>
+    <div id="screen" class="hid" aria-label="Ekran" aria-live="polite"></div>
+    <div id="izle" class="hid"><h3>Değişkenler</h3><div id="izletbl"><table><tbody></tbody></table></div></div>
+  </section>
+</main>
+<input type="file" id="dosya" accept=".txt,.alg" hidden>
+<dialog id="dlg"><h3>Komut Rehberi</h3><div class="c">
+<table>
+<tr><td>BAŞLA / BİTİR</td><td>İlk komut BAŞLA, son komut BİTİR olmalıdır. BİTİR çalışınca program durur.</td></tr>
+<tr><td>TAMSAYI a, b = 5</td><td>Tamsayı değişken tanımlar (ilk değer isteğe bağlı, varsayılan 0).</td></tr>
+<tr><td>ONDALIK x = 2.5</td><td>Ondalıklı sayı değişkeni tanımlar.</td></tr>
+<tr><td>METİN ad = "Ali"</td><td>Metin değişkeni tanımlar (tırnak: " veya ').</td></tr>
+<tr><td>MANTIK d = DOĞRU</td><td>DOĞRU / YANLIŞ değeri tutar.</td></tr>
+<tr><td>a = a + 1</td><td>Atama. Ayrıca: a += 1, a -= 1, a *= 2, a /= 2, a++, a--</td></tr>
+<tr><td>a, b = b, a</td><td>Çoklu/eşzamanlı atama. Sağ taraftaki tüm değerler ÖNCE, eski değerlerle hesaplanır; bu yüzden tampon değişken kullanmadan takas yapılabilir. a, b, c = 1, 2, 3 gibi ikiden fazla değişkenle de kullanılabilir.</td></tr>
+<tr><td>OKU "Soru : ", a</td><td>Klavyeden değer alıp değişkene yazar (mesaj isteğe bağlı).</td></tr>
+<tr><td>YAZ "Toplam : ", t</td><td>Metin ve değerleri virgülle ayırarak ekrana yazar.</td></tr>
+<tr><td>EĞER şart İSE komut DEĞİLSE komut</td><td>DEĞİLSE isteğe bağlıdır. DEĞİLSE'den sonra yeni bir EĞER yazılabilir (iç içe EĞER).</td></tr>
+<tr><td>GİT 30</td><td>30. satıra atlar.</td></tr>
+<tr><td>PAS</td><td>Hiçbir şey yapmaz, sonraki satıra geçer.</td></tr>
+<tr><td>UZUNLUK ad</td><td>Metnin karakter sayısını verir.</td></tr>
+<tr><td>ad[0]</td><td>Metnin verilen indeksteki karakteri (ilk karakter 0).</td></tr>
+<tr><td>'Ali' İÇİNDEMİ ad</td><td>ad içinde 'Ali' varsa DOĞRU, yoksa YANLIŞ.</td></tr>
+<tr><td>'Ankara' ARA adres</td><td>Başladığı indeksi verir, yoksa -1.</td></tr>
+<tr><td>+ - * / // % **</td><td>Python'daki öncelikle çalışır; ( ) ile değiştirilir. Metinler + ile birleşir.</td></tr>
+<tr><td>== != &lt; &gt; &lt;= &gt;=</td><td>Karşılaştırma (sayı ve metinler için).</td></tr>
+<tr><td>VE VEYA DEĞİL</td><td>Mantıksal işlemler (and, or, not de kullanılabilir).</td></tr>
+<tr><td>TAMSAYIDİZİSİ a[5]</td><td>5 elemanlı dizi (0-4). Ayrıca ONDALIKDİZİSİ, METİNDİZİSİ, MANTIKDİZİSİ. Kullanım: a[0] = 7, YAZ a[0], OKU "?", a[2]</td></tr>
+<tr><td>DİZİSIRALA a, DOĞRU</td><td>DOĞRU: küçükten büyüğe / A-Z, YANLIŞ: büyükten küçüğe / Z-A. DİZİDOLDUR a, 0 tüm elemanlara değer yazar.</td></tr>
+<tr><td>DİZİBOYUTU a</td><td>Dizinin eleman sayısı (n = DİZİBOYUTU a). DİZİSİL a diziyi bellekten siler.</td></tr>
+<tr><td>TAMSAYIYAÇEVİR x</td><td>Metni tamsayıya çevirir (s = TAMSAYIYAÇEVİR yazi). ONDALIĞAÇEVİR x metni/tamsayıyı ondalığa, METNEÇEVİR x sayıyı metne çevirir.</td></tr>
+<tr><td>ad[2:5]</td><td>Metin dilimleme: 2. indeksten 5'e kadar (5 dahil değil). ad[:3] ve ad[3:] da yazılabilir.</td></tr>
+<tr><td>İNDEKSARA yazi, 5, aranan</td><td>Metinde 5. indeksten itibaren arar; bulursa indeksi, bulamazsa -1 verir.</td></tr>
+<tr><td>TEKRARLA d1, 5, 10, 7</td><td>5-10. satırları (dahil) 7 kez tekrarlar. d1 döngü adıdır. Bitince gövdeden sonraki satırdan devam eder. Sayılar değişken olabilir.</td></tr>
+<tr><td>İKEN d2, 5, 10, sayi &lt; 7</td><td>Şart DOĞRU olduğu sürece 5-10. satırları tekrarlar. DÖNGÜYÜKIR d2 adı verilen döngüyü kırar. Döngü komutu kendi satır aralığının dışında olmalıdır.</td></tr>
+<tr><td>komut1; komut2; komut3</td><td>Aynı satıra noktalı virgülle ayırarak birden fazla komut yazılabilir. EĞER komutunun İSE/DEĞİLSE kısımlarında da kullanılabilir.</td></tr>
+<tr><td>tus=TUŞOKU</td><td>Enter beklemeden, basılan tuşu okur (GW-BASIC'teki INKEY$ gibi). Harf/rakam tuşları kendi karakterini, ok tuşları "YUKARI"/"AŞAĞI"/"SOL"/"SAĞ", ayrıca "ENTER", "ESC", "BOŞLUK", "SİL", "TAB" değerlerini döndürür.</td></tr>
+<tr><td>GİTXY sütun, satır</td><td>İmleci ekranda belirtilen sütun ve satıra taşır (1. sütun/satırdan başlar, en fazla 60 sütun × 25 satır). İlk kullanıldığında Terminal, ızgara tabanlı bir ekrana geçer.</td></tr>
+<tr><td>RENKLER yazı, fon</td><td>Sonraki yazılar için yazı ve fon rengini 0-15 arası bir numarayla belirler (0:siyah 1:gümüş 2:gri 3:kırmızı 4:bordo 5:yeşil 6:koyu yeşil 7:mavi 8:lacivert 9:sarı 10:zeytin 11:camgöbeği 12:koyu camgöbeği 13:macenta 14:mor 15:beyaz).</td></tr>
+<tr><td># açıklama</td><td>Satırın sonuna yorum eklenir.</td></tr>
+<tr><td>@dongu: YAZ 1 &nbsp; / &nbsp; GİT @dongu</td><td>Satır başına @isim: yazarak etiket konur. GİT, TEKRARLA ve İKEN'de satır numarası yerine @isim kullanılabilir; satır eklenip silinse de hedef değişmez.</td></tr>
+<tr><td>YUVARLA x, 2</td><td>x sayısını 2 ondalık basamağa yuvarlar (0 verilirse ondalıksız yuvarlar).</td></tr>
+<tr><td>RASTGELE 3, 40</td><td>3 ile 40 arasında (dahil) rastgele bir tamsayı üretir.</td></tr>
+<tr><td>BÜYÜKHARF x / KÜÇÜKHARF x</td><td>Metni büyük/küçük harfe çevirir (Türkçe İ/ı/ğ/ş/ç/ö/ü karakterleri doğru çevrilir).</td></tr>
+<tr><td>BEKLE 0.5</td><td>Belirtilen saniye kadar (ondalık olabilir) bekler.</td></tr>
+<tr><td>DİZİYAZDIR notlar</td><td>Dizinin tüm elemanlarını [ ] içinde ekrana yazar.</td></tr>
+<tr><td>KARAKTEREÇEVİR 65</td><td>Sayının karşılığı olan karakteri döndürür (Python chr gibi).</td></tr>
+<tr><td>SAYIYAÇEVİR 'B'</td><td>Karakterin sayı karşılığını döndürür (Python ord gibi). Birden çok harfli metinde ilk harf alınır.</td></tr>
+<tr><td>MUTLAK sayi</td><td>Sayının mutlak değerini döndürür (MUTLAK -5 = 5).</td></tr>
+<tr><td>KÖK sayi</td><td>Sayının karekökünü döndürür. Negatif sayıda hata verir.</td></tr>
+<tr><td>KIRP yazi</td><td>Metnin başındaki ve sonundaki boşlukları siler. SOLKIRP yalnızca baştaki, SAĞKIRP yalnızca sondaki boşlukları siler.</td></tr>
+<tr><td>ELEMANSİL dizi, 2</td><td>Dizinin 2. elemanını siler; sonraki elemanlar bir sola kayar ve dizi boyutu 1 azalır.</td></tr>
+<tr><td>PARÇALA d, yazi, ","</td><td>yazi'yi belirtilen ayraca göre parçalar, sonucu (metin dizisi) d'ye yazar. d önceden METİNDİZİSİ olarak tanımlanmış olmalı.</td></tr>
+<tr><td>sonuc=BİRLEŞTİR d, ", "</td><td>d dizisinin tüm elemanlarını aralarına ayracı koyarak tek bir metinde birleştirir.</td></tr>
+<tr><td>sonuc=ENBÜYÜK a,b</td><td>İki sayıdan büyük olanını döndürür. ENKÜÇÜK ise küçük olanını döndürür.</td></tr>
+<tr><td>DİZİKOPYALA kaynak, hedef</td><td>kaynak dizisinin içeriğini hedef dizisine kopyalar (aynı türde olmalılar).</td></tr>
+<tr><td>EKRANITEMİZLE</td><td>Terminal ekranındaki tüm çıktıyı temizler. GİTXY/RENKLER kullanılan ızgara ekranında da çalışır, imleci 1,1 konumuna götürür.</td></tr>
+<tr><td>sonuc=BUYIL</td><td>Şu anki yılı (örn. 2026) tamsayı olarak döndürür. Parametre almaz.</td></tr>
+<tr><td>\n ve \t</td><td>YAZ ile yazdırılan metinlerde alt satıra geçiş ve TAB boşluğu için kullanılır.</td></tr>
+</table>
+<p>Komutlar büyük/küçük harfe duyarlı değildir (BASLA, başla, BAŞLA aynıdır). Değişken adları duyarlıdır. İSE ve DEĞİLSE kollarında birden çok komutu noktalı virgülle ayırabilirsiniz.</p>
+</div><form method="dialog" class="dlg-foot"><button>Kapat</button></form></dialog>
+
+<script src="algoritma.js"></script>
+</body>
+</html>
