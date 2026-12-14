@@ -144,6 +144,36 @@
           etkilenmez. Sınavı kapatmak yeni girişleri durdurur, sınavdaki öğrenciler devam edebilir.
           Pratik modu çözümleri gösterdiği için sınav sırasında kapalı tutmanız önerilir.</p>
       </section>
+      <section class="pane-section">
+        <h3>Kendi algoritma ve akış sorularım</h3>
+        <p class="pane-note">Eklediğiniz sorular, uygulamalı soru seçiminde bank sorularıyla birlikte çıkar.
+          Her test satırı <span class="mono">girdi | beklenen</span> biçimindedir; birden çok girdi değeri
+          <span class="mono">;</span> ile ayrılır (örn. <span class="mono">3;4 | 7</span>).</p>
+        <form id="custom-form" class="stack">
+          <div class="form-grid">
+            <label class="field">Soru türü
+              <select id="cq-kind"><option value="algorithm">Algoritma yazma</option><option value="diagram">Akış diyagramı</option></select>
+            </label>
+            <label class="field">Konu
+              <input type="text" id="cq-topic" maxlength="80" placeholder="Örn: Toplama">
+            </label>
+          </div>
+          <label class="field">Soru metni
+            <textarea id="cq-text" rows="3" maxlength="1000" required></textarea>
+          </label>
+          <label class="field">Örnek çözüm <span class="muted small">(isteğe bağlı, yalnızca öğretmen görür)</span>
+            <textarea id="cq-answer" rows="3" maxlength="2000"></textarea>
+          </label>
+          <label class="field">Test durumları
+            <textarea id="cq-tests" rows="4" placeholder="3;4 | 7&#10;10;-2 | 8" required></textarea>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn primary">Soruyu ekle</button>
+            <span id="custom-msg" class="muted" role="status"></span>
+          </div>
+        </form>
+        <ul id="custom-list" class="custom-list"></ul>
+      </section>
     </aside>
   </div>
 {% endblock %}

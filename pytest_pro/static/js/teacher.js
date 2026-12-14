@@ -60,6 +60,7 @@
       $('qr').src = '/api/qr.svg';
       buildSettingsForm(info);
       applySettings(info.settings);
+      loadCustom();
       try { const saved = sessionStorage.getItem(SESSION_KEY); current = saved ? Number(saved) : null; } catch (e) { current = null; }
       showLevel();
       startPolling();
@@ -477,7 +478,56 @@
     catch (e) { alert('Silinemedi: ' + e.message); }
   }
 
+  // ---------- kendi soruların ----------
+  const KIND_LABEL = { algorithm: 'Algoritma yazma', diagram: 'Akış diyagramı' };
+
+  async function loadCustom() {
+    try {
+      const list = await (await api('/api/custom-questions')).json();
+      $('custom-list').innerHTML = list.length
+        ? list.map((q) => `<li class="custom-item">
+            <div><b>${esc(KIND_LABEL[q.kind])}</b> · ${esc(q.topic)} · ${q.tests.length} test
+            <p class="muted small">${esc(q.text)}</p></div>
+            <button type="button" class="btn sm danger" data-custom-del="${q.id}">Sil</button></li>`).join('')
+        : '<li class="muted small">Henüz soru eklemediniz.</li>';
+    } catch (e) {
+      $('custom-msg').textContent = 'Sorular yüklenemedi: ' + e.message;
+    }
+  }
+
+  async function addCustom(ev) {
+    ev.preventDefault();
+    $('custom-msg').textContent = '';
+    const body = {
+      kind: $('cq-kind').value, topic: $('cq-topic').value, text: $('cq-text').value,
+      answer: $('cq-answer').value, tests_text: $('cq-tests').value,
+    };
+    try {
+      await api('/api/custom-questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      $('custom-form').reset();
+      $('custom-msg').textContent = 'Soru eklendi.';
+      loadCustom();
+    } catch (e) {
+      if (e.message !== 'Şifre hatalı') $('custom-msg').textContent = e.message;
+    }
+  }
+
+  async function deleteCustom(id) {
+    if (!confirm('Bu soru silinsin mi?')) return;
+    try {
+      await api('/api/custom-questions/' + id, { method: 'DELETE' });
+      loadCustom();
+    } catch (e) {
+      if (e.message !== 'Şifre hatalı') $('custom-msg').textContent = e.message;
+    }
+  }
+
   // ---------- olaylar ----------
+  $('custom-form').addEventListener('submit', addCustom);
+  $('custom-list').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-custom-del]');
+    if (btn) deleteCustom(btn.dataset.customDel);
+  });
   $('login').addEventListener('submit', login);
   $('btn-logout').addEventListener('click', () => logout(''));
   $('settings-form').addEventListener('submit', saveSettings);

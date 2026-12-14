@@ -29,7 +29,7 @@ def valid_unit_ids(ids):
     return [u for u in dict.fromkeys(ids) if u in UNITS and UNITS[u].generators]
 
 
-def generate_questions(count, unit_ids=None, practical=False, difficulty="karma", practical_counts=None):
+def generate_questions(count, unit_ids=None, practical=False, difficulty="karma", practical_counts=None, custom=()):
     """
     Seçilen ünitelerden dengeli soru üretir: üniteler sırayla birer soru verir,
     her ünite kendi şablonlarını tekrar etmeden karışık sırayla kullanır.
@@ -47,6 +47,7 @@ def generate_questions(count, unit_ids=None, practical=False, difficulty="karma"
             wanted_count = practical_counts.get(kind, 0)
             options = [g for g in practical_gens if g()["type"] == kind
                        and (difficulty == "karma" or g.func.difficulty == difficulty)]
+            options += [g for g in custom if g()["type"] == kind]  # öğretmenin soruları
             if wanted_count > len(options):
                 raise ValueError("Seçilen türde yeterli uygulamalı soru yok.")
             pool.extend(random.sample(options, wanted_count))

@@ -96,7 +96,22 @@ def _m4_exam_sessions(db):
         db.executemany("UPDATE exams SET session_id = ? WHERE id = ?", [(cur.lastrowid, r["id"]) for r in rows])
 
 
-MIGRATIONS = [_m1_initial, _m2_autosave_and_settings, _m3_exam_title, _m4_exam_sessions]
+def _m5_custom_questions(db):
+    """Öğretmenin eklediği algoritma ve akış soruları (test durumlarıyla birlikte)."""
+    db.execute(
+        """CREATE TABLE IF NOT EXISTS custom_questions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind TEXT NOT NULL,
+            topic TEXT NOT NULL,
+            text TEXT NOT NULL,
+            answer TEXT NOT NULL DEFAULT '',
+            tests TEXT NOT NULL,
+            created_at REAL NOT NULL
+        )"""
+    )
+
+
+MIGRATIONS = [_m1_initial, _m2_autosave_and_settings, _m3_exam_title, _m4_exam_sessions, _m5_custom_questions]
 
 
 def schema_version(db):

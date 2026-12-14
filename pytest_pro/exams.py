@@ -6,6 +6,7 @@ from flask import current_app
 
 from . import clock
 from . import questions as qs
+from .questions import custom as custom_mod
 
 GRACE_SECONDS = 30  # ağ gecikmesi toleransı
 
@@ -105,7 +106,8 @@ def state(row, t):
 def create(db, name, no, settings, t, exam_id, session_id):
     questions = qs.generate_questions(settings["question_count"], settings["units"], settings.get("include_practical", False), settings.get("difficulty", "karma"),
                                       {"algorithm": settings.get("algorithm_count", 1),
-                                       "diagram": settings.get("diagram_count", 1)})
+                                       "diagram": settings.get("diagram_count", 1)},
+                                      custom=custom_mod.load_generators(db))
     db.execute(
         "INSERT INTO exams (id, no, name, title, questions, answers, started_at, duration, session_id) "
         "VALUES (?,?,?,?,?,?,?,?,?)",

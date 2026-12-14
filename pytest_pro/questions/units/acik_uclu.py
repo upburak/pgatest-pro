@@ -16,7 +16,8 @@ def adimlar_toplam():
 def adimlar_karsilastirma():
     return {'type': 'algorithm', 'text': 'Girilen iki sayıdan büyük olanı bulan, eşitlik durumunu da ele alan algoritmayı yaz.',
             'answer': '1. Adım: Başla.\n2. Adım: A ve B sayılarını oku.\n3. Adım: A > B ise A sayısını yaz ve 6. adıma git.\n4. Adım: B > A ise B sayısını yaz ve 6. adıma git.\n5. Adım: Sayılar eşittir yaz.\n6. Adım: Bitir.',
-            'solution': 'Her üç karşılaştırma sonucunun uygun biçimde ele alınması gerekir.'}
+            'solution': 'Her üç karşılaştırma sonucunun uygun biçimde ele alınması gerekir.',
+            'tests': [{'i': '3\n7', 'o': '7'}, {'i': '9\n2', 'o': '9'}]}
 
 
 @unit.question('Akış diyagramı tasarlama · 75–77')

@@ -11,8 +11,9 @@ from .. import clock, exams, sessions, settings
 from .. import questions as qs
 from ..auth import teacher_required
 from ..db import get_db
+from ..questions import custom as custom_q
 from ..questions.tracer import trace
-from .common import error, student_url
+from .common import error, json_body, student_url
 
 bp = Blueprint("teacher", __name__, url_prefix="/api")
 
@@ -280,3 +281,43 @@ def export_csv():
     fname = f"pga_sinav_{datetime.now():%Y%m%d_%H%M}.csv"
     return Response(data.encode("utf-8"), mimetype="text/csv",
                     headers={"Content-Disposition": f"attachment; filename={fname}"})
+
+
+@bp.get("/custom-questions")
+@teacher_required
+def list_custom_questions():
+    rows = get_db().execute("SELECT * FROM custom_questions ORDER BY id").fetchall()
+    return jsonify([_custom_public(r) for r in rows])
+
+
+@bp.post("/custom-questions")
+@teacher_required
+def add_custom_question():
+    try:
+        data = custom_q.validate(json_body())
+    except ValueError as exc:
+        return error(str(exc), 400)
+    db = get_db()
+    cur = db.execute(
+        "INSERT INTO custom_questions (kind, topic, text, answer, tests, created_at) VALUES (?,?,?,?,?,?)",
+        (data["kind"], data["topic"], data["text"], data["answer"], json.dumps(data["tests"], ensure_ascii=False),
+         clock.now()))
+    db.commit()
+    row = db.execute("SELECT * FROM custom_questions WHERE id = ?", (cur.lastrowid,)).fetchone()
+    return jsonify(_custom_public(row)), 201
+
+
+@bp.delete("/custom-questions/<int:question_id>")
+@teacher_required
+def delete_custom_question(question_id):
+    db = get_db()
+    cur = db.execute("DELETE FROM custom_questions WHERE id = ?", (question_id,))
+    db.commit()
+    if cur.rowcount == 0:
+        return error("Soru bulunamadı.", 404)
+    return jsonify({"ok": True})
+
+
+def _custom_public(row):
+    return {"id": row["id"], "kind": row["kind"], "topic": row["topic"], "text": row["text"],
+            "answer": row["answer"], "tests": json.loads(row["tests"]), "created_at": row["created_at"]}
