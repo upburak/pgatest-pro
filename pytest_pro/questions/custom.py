@@ -2,8 +2,7 @@
 Öğretmenin eklediği algoritma ve akış soruları. Veritabanında (custom_questions) saklanır,
 uygulamalı seçimde yerleşik soru bankasıyla aynı havuza girer.
 
-Test biçimi: her satır "girdi | beklenen". Birden çok girdi değeri ";" ile ayrılır
-(ör. "3;4 | 7" → önce 3, sonra 4 okunur, çıktı 7 beklenir).
+Her test: girdiler (sırayla okunacak değerler, boş olabilir) ve beklenen çıktı.
 """
 import json
 import types
@@ -17,19 +16,20 @@ UNIT = "algoritma"  # uygulamalı sorular bu ünitede toplanır
 
 
 def parse_tests(raw):
+    if not isinstance(raw, list) or not raw:
+        raise ValueError("En az bir test durumu eklenmeli.")
+    if len(raw) > MAX_TESTS:
+        raise ValueError(f"En fazla {MAX_TESTS} test durumu eklenebilir.")
     tests = []
-    for line in str(raw or "").splitlines():
-        if not line.strip():
-            continue
-        if "|" not in line:
-            raise ValueError("Her test satırı 'girdi | beklenen' biçiminde olmalı.")
-        given, expected = line.rsplit("|", 1)
-        values = [v.strip() for v in given.split(";")] if given.strip() else []
-        tests.append({"i": "\n".join(values), "o": expected.strip()})
-    if not tests:
-        raise ValueError("En az bir test durumu girilmeli.")
-    if len(tests) > MAX_TESTS:
-        raise ValueError(f"En fazla {MAX_TESTS} test durumu girilebilir.")
+    for item in raw:
+        if not isinstance(item, dict):
+            raise ValueError("Test durumu geçersiz.")
+        values = [str(v).strip() for v in (item.get("girdiler") or [])]
+        values = [v for v in values if v]  # boş girdi kutuları yok sayılır
+        expected = str(item.get("beklenen") or "").strip()
+        if not expected:
+            raise ValueError("Her test için beklenen çıktı yazılmalı.")
+        tests.append({"i": "\n".join(values), "o": expected})
     return tests
 
 
@@ -46,7 +46,7 @@ def validate(data):
     answer = str(data.get("answer") or "").strip()
     if len(answer) > MAX_ANSWER:
         raise ValueError(f"Örnek çözüm en fazla {MAX_ANSWER} karakter olabilir.")
-    tests = parse_tests(data.get("tests_text"))
+    tests = parse_tests(data.get("tests"))
     return {"kind": kind, "topic": topic, "text": text, "answer": answer, "tests": tests}
 
 

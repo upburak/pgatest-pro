@@ -147,8 +147,7 @@
       <section class="pane-section">
         <h3>Kendi algoritma ve akış sorularım</h3>
         <p class="pane-note">Eklediğiniz sorular, uygulamalı soru seçiminde bank sorularıyla birlikte çıkar.
-          Her test satırı <span class="mono">girdi | beklenen</span> biçimindedir; birden çok girdi değeri
-          <span class="mono">;</span> ile ayrılır (örn. <span class="mono">3;4 | 7</span>).</p>
+          Her test için programa verilecek girdileri ve beklenen çıktıyı yazın.</p>
         <form id="custom-form" class="stack">
           <div class="form-grid">
             <label class="field">Soru türü
@@ -164,9 +163,11 @@
           <label class="field">Örnek çözüm <span class="muted small">(isteğe bağlı, yalnızca öğretmen görür)</span>
             <textarea id="cq-answer" rows="3" maxlength="2000"></textarea>
           </label>
-          <label class="field">Test durumları
-            <textarea id="cq-tests" rows="4" placeholder="3;4 | 7&#10;10;-2 | 8" required></textarea>
-          </label>
+          <fieldset class="units-box">
+            <legend>Test durumları <span class="muted small">(öğrenci cevabı bunlarla kontrol edilir)</span></legend>
+            <div id="cq-tests-list" class="stack"></div>
+            <button type="button" id="cq-add-test" class="btn sm">+ Test ekle</button>
+          </fieldset>
           <div class="row">
             <button type="submit" class="btn primary">Soruyu ekle</button>
             <span id="custom-msg" class="muted" role="status"></span>

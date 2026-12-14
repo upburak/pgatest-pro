@@ -482,6 +482,7 @@
   const KIND_LABEL = { algorithm: 'Algoritma yazma', diagram: 'Akış diyagramı' };
 
   async function loadCustom() {
+    if (!$('cq-tests-list').children.length) addTestRow();
     try {
       const list = await (await api('/api/custom-questions')).json();
       $('custom-list').innerHTML = list.length
@@ -495,16 +496,42 @@
     }
   }
 
+  function testRow() {
+    const row = document.createElement('div');
+    row.className = 'test-row';
+    row.innerHTML = `
+      <label class="field">Girdi 1 <input type="text" data-girdi maxlength="40"></label>
+      <label class="field">Girdi 2 <input type="text" data-girdi maxlength="40"></label>
+      <label class="field">Girdi 3 <input type="text" data-girdi maxlength="40"></label>
+      <label class="field">Beklenen çıktı <input type="text" data-beklenen maxlength="80"></label>
+      <button type="button" class="btn sm subtle" data-test-del aria-label="Testi sil">Sil</button>`;
+    return row;
+  }
+
+  function addTestRow() {
+    if ($('cq-tests-list').children.length >= 20) { $('custom-msg').textContent = 'En fazla 20 test eklenebilir.'; return; }
+    $('cq-tests-list').append(testRow());
+  }
+
+  function readTests() {
+    return [...$('cq-tests-list').children].map((row) => ({
+      girdiler: [...row.querySelectorAll('[data-girdi]')].map((i) => i.value.trim()).filter(Boolean),
+      beklenen: row.querySelector('[data-beklenen]').value.trim(),
+    }));
+  }
+
   async function addCustom(ev) {
     ev.preventDefault();
     $('custom-msg').textContent = '';
     const body = {
       kind: $('cq-kind').value, topic: $('cq-topic').value, text: $('cq-text').value,
-      answer: $('cq-answer').value, tests_text: $('cq-tests').value,
+      answer: $('cq-answer').value, tests: readTests(),
     };
     try {
       await api('/api/custom-questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       $('custom-form').reset();
+      $('cq-tests-list').innerHTML = '';
+      addTestRow();
       $('custom-msg').textContent = 'Soru eklendi.';
       loadCustom();
     } catch (e) {
@@ -524,6 +551,11 @@
 
   // ---------- olaylar ----------
   $('custom-form').addEventListener('submit', addCustom);
+  $('cq-add-test').addEventListener('click', addTestRow);
+  $('cq-tests-list').addEventListener('click', (ev) => {
+    const del = ev.target.closest('[data-test-del]');
+    if (del) del.closest('.test-row').remove();
+  });
   $('custom-list').addEventListener('click', (ev) => {
     const btn = ev.target.closest('[data-custom-del]');
     if (btn) deleteCustom(btn.dataset.customDel);

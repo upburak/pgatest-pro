@@ -11,19 +11,20 @@ from pytest_pro.questions.registry import UNITS
 
 from conftest import TEACHER
 
-VALID = {"kind": "algorithm", "topic": "Toplama", "text": "İki sayının toplamını yaz.",
-         "answer": "", "tests_text": "3;4 | 7\n10;-2 | 8"}
+TESTS = [{"girdiler": ["3", "4"], "beklenen": "7"}, {"girdiler": ["10", "-2"], "beklenen": "8"}]
+VALID = {"kind": "algorithm", "topic": "Toplama", "text": "İki sayının toplamını yaz.", "answer": "", "tests": TESTS}
 
 
-def test_parse_tests_splits_inputs_and_expected():
-    assert cq.parse_tests("3;4 | 7\n\n10;-2 | 8") == [{"i": "3\n4", "o": "7"}, {"i": "10\n-2", "o": "8"}]
+def test_parse_tests_builds_inputs_and_expected_and_drops_empty_inputs():
+    raw = [{"girdiler": ["3", "4", ""], "beklenen": "7"}, {"girdiler": [], "beklenen": "hello"}]
+    assert cq.parse_tests(raw) == [{"i": "3\n4", "o": "7"}, {"i": "", "o": "hello"}]
 
 
 @pytest.mark.parametrize("bad", [
     {"kind": "metin"},
     {"text": "   "},
-    {"tests_text": ""},
-    {"tests_text": "3;4 7"},
+    {"tests": []},
+    {"tests": [{"girdiler": ["1"], "beklenen": " "}]},
 ])
 def test_validate_rejects_bad_input(bad):
     with pytest.raises(ValueError):
