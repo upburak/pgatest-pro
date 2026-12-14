@@ -163,7 +163,7 @@ def result_detail(exam_id):
                         "text": q["text"], "code": q.get("code"), "diagram": q.get("diagram"), "user_answer": answers.get(str(q["id"]), ""),
                         "answer": q["answer"], "correct": res["correct"], "note": res["note"], "teacher_note": res.get("teacher_note", ""),
                         "why": exams.why_of(q, answers.get(str(q["id"]), ""), res["correct"]),
-                        "has_trace": bool(qs.trace_source(q))})
+                        "has_trace": bool(qs.trace_source(q)), "tests": q.get("tests") or []})
     return jsonify({"id": row["id"], "name": row["name"], "no": row["no"], "title": row["title"],
                     "score": row["score"], "correct": row["correct"], "wrong": row["wrong"],
                     "auto": bool(row["auto_submitted"]), "started": exams.fmt(row["started_at"], "%d.%m.%Y %H:%M"),

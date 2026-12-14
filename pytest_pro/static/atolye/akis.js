@@ -453,3 +453,19 @@ $('lesson').onchange=()=>{
     upd();
   });
 })();
+
+/* PGA test köprüsü: öğretmenin test durumlarını akış programında çalıştırır (Testler paneliyle aynı mantık). */
+window.addEventListener('message', async function (e) {
+  if (e.source !== parent || !e.data || e.data.kind !== 'pga-test') return;
+  var testler = Array.isArray(e.data.tests) ? e.data.tests : [];
+  tests = testler.map(function (t) { return { i: String(t.i || ''), o: String(t.o || '') }; });
+  drawT();
+  await runTests();
+  var sonuc = tests.map(function (t, i) {
+    var el = document.getElementById('tt' + i);
+    var gecti = !!el && el.classList.contains('okk');
+    var got = el && el.querySelector('.got');
+    return { gecti: gecti, ayrinti: gecti ? '' : (got ? got.textContent : (el ? el.textContent : '')) };
+  });
+  parent.postMessage({ kind: 'pga-sonuc', sonuc: sonuc }, location.origin);
+});

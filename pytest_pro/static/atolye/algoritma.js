@@ -316,3 +316,38 @@ ed.value=lessons.grade;gutter();
     ed.dispatchEvent(new Event('input'));
   });
 })();
+
+/* PGA test köprüsü: öğretmenin girdi-çıktı durumlarını öğrenci algoritmasında çalıştırır. */
+(function () {
+  function satirlar(s) { s = String(s || '').replace(/\n+$/, ''); return s.trim() === '' ? [] : s.split('\n'); }
+  function norm(s) { return String(s).replace(/[ \t]+$/gm, '').replace(/\n+$/, ''); }
+  function kos(metin, girdi) {
+    var sira = satirlar(girdi), cikti = [], hata = null;
+    var io = {
+      out: function (t) { cikti.push(String(t)); },
+      read: function () { return Promise.resolve(sira.length ? sira.shift() : ''); },
+      hata: function (l, m) { hata = 'Satır ' + l + ': ' + m; },
+      stopped: function () { return false; },
+      beforeStep: function () { return Promise.resolve(); },
+      clear: function () {}, gotoxy: function () {}, setColors: function () {},
+      wait: function () { return Promise.resolve(); }, readKey: function () { return Promise.resolve(''); }
+    };
+    return calistir(metin, io).then(function (ok) {
+      return { ok: !!ok && !hata, hata: hata, cikti: cikti.join('\n') };
+    }, function (err) { return { ok: false, hata: String((err && err.message) || err), cikti: cikti.join('\n') }; });
+  }
+  window.addEventListener('message', function (e) {
+    if (e.source !== parent || !e.data || e.data.kind !== 'pga-test') return;
+    var metin = ed.value, testler = Array.isArray(e.data.tests) ? e.data.tests : [], sonuc = [];
+    var zincir = Promise.resolve();
+    testler.forEach(function (t) {
+      zincir = zincir.then(function () {
+        return kos(metin, t.i).then(function (r) {
+          var gecti = r.ok && norm(r.cikti) === norm(t.o);
+          sonuc.push({ gecti: gecti, ayrinti: r.hata ? r.hata : (gecti ? '' : 'Çıkan: ' + r.cikti.replace(/\n/g, ' ⏎ ')) });
+        });
+      });
+    });
+    zincir.then(function () { parent.postMessage({ kind: 'pga-sonuc', sonuc: sonuc }, location.origin); });
+  });
+})();

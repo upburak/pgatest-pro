@@ -380,6 +380,7 @@
           ${q.code ? `<pre class="snippet"><code class="codeview">${P.highlight(q.code)}</code></pre>` : ''}
           <div class="sol-meta"><b>Öğrenci:</b> <span class="ans">${q.type === "diagram" && q.user_answer ? 'Diyagram aşağıda gösterilir' : esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş')}</span></div>
           ${q.type === "diagram" && q.user_answer ? `<div data-diagram="${q.id}"></div>` : ''}
+          ${hasAutoTest(q) ? `<div class="autotest" data-autotest="${q.id}"></div>` : ''}
           ${!q.correct && q.why ? P.whyNote(q.why) : ''}
           ${!q.correct ? `<div class="sol-meta"><b>${q.type === 'algorithm' || q.type === 'diagram' ? 'Örnek yanıt / değerlendirme ölçütü:' : 'Doğru:'}</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
           ${q.note ? `<div class="muted">${esc(q.note)}</div>` : ''}
@@ -394,6 +395,10 @@
       d.details.filter(q => q.type === 'diagram' && q.user_answer).forEach(q => {
         const host = $('m-body').querySelector('[data-diagram="' + q.id + '"]');
         window.PGADiagram.renderAnswer(host, q.user_answer);
+      });
+      d.details.filter(hasAutoTest).forEach(q => {
+        const host = $('m-body').querySelector('[data-autotest="' + q.id + '"]');
+        if (host) runAutoTest(host, q);
       });
       $('m-body').querySelectorAll('[data-review]').forEach((btn) => {
         btn.addEventListener('click', async () => {
@@ -501,4 +506,35 @@
     const saved = sessionStorage.getItem(KEY);
     if (saved) { pw = saved; login(); }
   } catch (e) { /* yok say */ }
+/* Otomatik test: öğrenci cevabı gizli bir Atölye aracında çalışır. Sonuç öğretmene bilgi amaçlıdır; not öğretmen onayıyla verilir. */
+function hasAutoTest(q) {
+  return (q.type === 'algorithm' || q.type === 'diagram') && !!q.user_answer && Array.isArray(q.tests) && q.tests.length > 0;
+}
+const autoTests = new Map();
+window.addEventListener('message', e => {
+  if (!e.data || e.data.kind !== 'pga-sonuc') return;
+  for (const [frame, done] of autoTests) {
+    if (e.source === frame.contentWindow) { autoTests.delete(frame); done(e.data.sonuc || []); return; }
+  }
+});
+function runAutoTest(host, q) {
+  host.innerHTML = '<p class="muted small">Otomatik test çalışıyor…</p>';
+  const frame = document.createElement('iframe');
+  frame.className = 'hidden';
+  frame.title = 'Otomatik test';
+  frame.src = q.type === 'algorithm' ? '/static/atolye/algoritma.html' : '/static/atolye/akis.html';
+  frame.addEventListener('load', () => {
+    frame.contentWindow.postMessage({ kind: 'pga-yukle', value: q.user_answer }, location.origin);
+    frame.contentWindow.postMessage({ kind: 'pga-test', tests: q.tests }, location.origin);
+  });
+  document.body.append(frame);
+  autoTests.set(frame, sonuc => {
+    frame.remove();
+    const gecen = sonuc.filter(s => s.gecti).length;
+    const satirlar = sonuc.map((s, i) => `<li class="${s.gecti ? 'okk' : 'bad'}">Test ${i + 1}: ${s.gecti ? 'geçti' : 'kaldı'}${s.ayrinti ? ' — ' + esc(s.ayrinti) : ''}</li>`).join('');
+    host.innerHTML = `<div class="sol-meta"><b>Otomatik test:</b> ${gecen} / ${sonuc.length} geçti <span class="muted small">(bilgi amaçlı, not değildir)</span></div><ul class="autotest-list">${satirlar}</ul>`;
+  });
+}
+
 })();
+

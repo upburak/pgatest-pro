@@ -8,7 +8,8 @@ unit = UNITS['algoritma']
 def adimlar_toplam():
     return {'type': 'algorithm', 'text': 'Girilen iki sayının toplamını bulan algoritmayı adım adım yaz.',
             'answer': '1. Adım: Başla.\n2. Adım: A ve B sayılarını oku.\n3. Adım: Toplam = A + B hesapla.\n4. Adım: Toplamı yaz.\n5. Adım: Bitir.',
-            'solution': 'İki girdiyi alıp toplamlarını gösteren sonlu adımlar beklenir.'}
+            'solution': 'İki girdiyi alıp toplamlarını gösteren sonlu adımlar beklenir.',
+            'tests': [{'i': '3\n4', 'o': '7'}, {'i': '10\n-2', 'o': '8'}]}
 
 
 @unit.question('Algoritma tasarlama · 53–58')
@@ -22,7 +23,8 @@ def adimlar_karsilastirma():
 def akis_toplam():
     return {'type': 'diagram', 'text': 'Girilen iki sayının toplamını hesaplayıp gösteren akış diyagramını çiz.',
             'answer': 'Başla → iki sayıyı oku → toplamı hesapla → sonucu yaz → Bitir',
-            'solution': 'Girdi, işlem ve çıktı adımları uygun şekillerle birbirine bağlanır.'}
+            'solution': 'Girdi, işlem ve çıktı adımları uygun şekillerle birbirine bağlanır.',
+            'tests': [{'i': '3\n4', 'o': '7'}, {'i': '10\n-2', 'o': '8'}]}
 
 
 @unit.question('Akış diyagramı tamamlama · 75–77')
