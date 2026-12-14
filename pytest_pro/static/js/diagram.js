@@ -148,5 +148,18 @@ window.PGADiagram = {
     if(readOnly){toolbar.classList.add('hidden');help.classList.add('hidden');status.classList.add('hidden');}
     host.append(toolbar,help,status,canvas,edgeList);redraw();
   },
-  renderReadOnly(host, saved, initial) { this.render(host,saved,()=>{},initial,true); }
+  renderReadOnly(host, saved, initial) { this.render(host,saved,()=>{},initial,true); },
+  /* Öğrenci cevabı: Atölye akış cevabında Python kodu, eski cevapta salt okunur diyagram. */
+  renderAnswer(host, saved) {
+    let o = null;
+    try { o = JSON.parse(saved); } catch (_) {}
+    if (o && typeof o.py === 'string') {
+      const pre = document.createElement('pre');
+      pre.className = 'answer-code';
+      pre.textContent = o.py || '# Kod boş';
+      host.append(pre);
+      return;
+    }
+    this.renderReadOnly(host, saved, null);
+  }
 };

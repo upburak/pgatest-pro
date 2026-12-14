@@ -326,7 +326,7 @@
     });
     d.details.filter(q => q.type === 'diagram' && q.user_answer).forEach(q => {
       const host = $('solutions').querySelector('[data-diagram="' + q.id + '"]');
-      window.PGADiagram.renderReadOnly(host, q.user_answer, null);
+      window.PGADiagram.renderAnswer(host, q.user_answer);
     });
     const examId = d.exam_id;
     $('solutions').querySelectorAll('[data-trace]').forEach((btn) => {

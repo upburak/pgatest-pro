@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akış Diyagramı Tasarımcısı</title>
+<link rel="stylesheet" href="akis.css">
+</head>
+<body>
+<header>
+<h1>Akış Diyagramı Tasarımcısı</h1><select id="lesson" aria-label="Ders örneği"><option value="">Ders örneği</option><option value="grade">Geçti / Kaldı</option><option value="sum">1’den N’e toplam</option><option value="max">Büyük sayıyı bul</option></select>
+<button class="btn" id="clr">Temizle</button>
+<button class="btn" id="un" title="Geri al (Ctrl+Z)">↶</button><button class="btn" id="re" title="Yinele (Ctrl+Y)">↷</button>
+<button class="btn" id="sv">💾 Kaydet</button><button class="btn" id="op">📂 Aç</button><button class="btn" id="pg">🖼 PNG</button><button class="btn" id="dp">🐍 Python (.py)</button>
+<button class="btn" id="zm" title="Yazıyı küçült">A−</button><button class="btn" id="zp" title="Yazıyı büyüt">A+</button><input type="file" id="fi" accept=".json,application/json" hidden>
+</header>
+<div class="wrap">
+<section class="pan"><h2>Akış diyagramı <span id="wc" class="warn-count"></span></h2><div id="dia"></div></section>
+<div class="side">
+<section class="pan"><div class="row"><h2 class="h2-left">Python kodu</h2><button class="btn" id="cp">Kopyala</button></div><pre id="code"></pre></section>
+<section class="pan"><h2>Değişkenler</h2><div id="vars"><span class="muted-t">Program çalışınca değişkenler ve değerleri burada görünür.</span></div></section>
+<section class="pan"><div class="row"><h2 class="h2-left">Çalıştır</h2>
+<select id="spd" aria-label="Hız"><option value="0">Hızlı</option><option value="350" selected>Adım adım</option><option value="900">Yavaş</option><option value="-1">Elle: Sonraki adım düğmesi</option></select>
+<button class="btn" id="nx" disabled>Sonraki adım ⏭</button><button class="btn go" id="run">▶ Çalıştır</button></div><div id="con"></div></section>
+<section class="pan"><div class="row"><h2 class="h2-left">Testler</h2><button class="btn" id="ta">+ Test</button><button class="btn" id="tr">▶ Testleri çalıştır</button></div><div id="tl"></div><div id="tsum" aria-live="polite" class="tsum"></div></section>
+</div></div>
+<script src="akis.js"></script></body></html>

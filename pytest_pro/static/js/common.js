@@ -263,10 +263,11 @@ window.PyTest = (function () {
       return;
     }
     if (q.type === 'diagram') {
+      // Akış cevabı Atölye Akış Tasarımcısı ile verilir; cevap proje ve Python kodu olarak kaydedilir.
       const target = codeBox || box;
       target.innerHTML = '';
-      window.PGADiagram.render(target, saved, onChange, q.diagram);
-      box.textContent = 'Şekilleri ekle, yazıları doldur ve oklarla bağla.';
+      target.append(atolyeFrame('/static/atolye/akis.html', 'Akış diyagramı tasarımcısı', saved, onChange));
+      box.textContent = 'Akış diyagramını blokları kullanarak çiz. Çalıştırıp sonucu kontrol edebilirsin.';
       return;
     }
     if (q.type === 'code') {

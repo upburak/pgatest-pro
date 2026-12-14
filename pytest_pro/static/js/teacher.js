@@ -393,8 +393,7 @@
       });
       d.details.filter(q => q.type === 'diagram' && q.user_answer).forEach(q => {
         const host = $('m-body').querySelector('[data-diagram="' + q.id + '"]');
-        window.PGADiagram.render(host, q.user_answer, () => {}, null);
-        host.querySelectorAll('button, textarea').forEach(el => { el.disabled = true; });
+        window.PGADiagram.renderAnswer(host, q.user_answer);
       });
       $('m-body').querySelectorAll('[data-review]').forEach((btn) => {
         btn.addEventListener('click', async () => {

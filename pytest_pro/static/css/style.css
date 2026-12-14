@@ -611,3 +611,5 @@ textarea[data-review-note] { display: block; width: 100%; min-height: 70px; marg
 
 /* Atölye araçları (algoritma ve akış) öğrenci cevabı olarak gömülür. */
 .atolye-frame { display: block; width: 100%; height: min(70vh, 640px); min-height: 420px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #12161b; }
+
+.answer-code { background: var(--code, #1e1e1e); color: var(--code-text, #e5e5e5); padding: var(--s3); border-radius: var(--r-sm); overflow-x: auto; font: 400 var(--fs-code)/1.6 var(--font-code); white-space: pre; }

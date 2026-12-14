@@ -166,7 +166,8 @@ def grade(question, user_ans):
         try:
             diagram = json.loads(raw)
             nodes = diagram.get("nodes", [])
-            if not isinstance(nodes, list) or not nodes:
+            prog = diagram.get("prog", [])
+            if not isinstance(nodes, list) or not isinstance(prog, list) or not (nodes or prog):
                 return False, "Diyagram boş bırakıldı."
         except (ValueError, AttributeError, TypeError):
             return False, "Diyagram okunamadı."
