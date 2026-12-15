@@ -1,0 +1,116 @@
+name: Sürüm (Windows ve Mac uygulaması)
+
+# Actions sekmesinden "Run workflow" ile elle başlatılır.
+# Testler geçerse Windows .exe ve Mac .dmg derlenir, her biri açılıp denenir,
+# "yayinla" seçiliyse pytest_pro/__init__.py içindeki sürüm numarasıyla Release oluşturulur.
+on:
+  workflow_dispatch:
+    inputs:
+      yayinla:
+        description: "Release oluşturulsun mu? (işaretsiz: yalnızca derle ve dene)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  derle:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, ad: Windows }
+          - { os: macos-latest, ad: Mac-Apple-Silicon }
+          - { os: macos-15-intel, ad: Mac-Intel }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt pyinstaller
+
+      - name: Windows .exe derle
+        if: runner.os == 'Windows'
+        # PYTHONPATH: --collect-all paketi (şablonlar, sorular, Atölye dosyaları) bulabilsin.
+        run: |
+          PYTHONPATH=. pyinstaller --noconfirm --onefile --windowed --name "PGA Test Pro" --collect-all pytest_pro uygulama.py
+          echo "UYGULAMA=dist/PGA Test Pro.exe" >> "$GITHUB_ENV"
+          echo "DOSYA=dist/PGA-Test-Pro-${{ matrix.ad }}.exe" >> "$GITHUB_ENV"
+
+      - name: Mac uygulaması derle
+        if: runner.os == 'macOS'
+        run: |
+          PYTHONPATH=. pyinstaller --noconfirm --onedir --windowed --name "PGA Test Pro" --osx-bundle-identifier com.pgatestpro.app --collect-all pytest_pro uygulama.py
+          echo "UYGULAMA=dist/PGA Test Pro.app/Contents/MacOS/PGA Test Pro" >> "$GITHUB_ENV"
+          echo "DOSYA=dist/PGA-Test-Pro-${{ matrix.ad }}.dmg" >> "$GITHUB_ENV"
+
+      - name: Duman testi (uygulama açılıyor, sayfalar geliyor, panelden kapanıyor)
+        run: bash .github/duman-testi.sh "$UYGULAMA"
+
+      - name: Dağıtım dosyasını hazırla
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp "dist/PGA Test Pro.exe" "$DOSYA"
+          else
+            mkdir dmg && cp -R "dist/PGA Test Pro.app" dmg/ && ln -s /Applications dmg/Applications
+            hdiutil create -volname "PGA Test Pro" -srcfolder dmg -ov -format UDZO "$DOSYA"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ad }}
+          path: ${{ env.DOSYA }}
+          if-no-files-found: error
+
+  yayinla:
+    needs: derle
+    if: inputs.yayinla
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sürüm numarasını oku
+        run: echo "SURUM=$(python3 -c 'import re;print(re.search(r"__version__ = \"(.+?)\"", open("pytest_pro/__init__.py").read())[1])')" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          path: dosyalar
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.SURUM }}
+          name: PGA Test Pro ${{ env.SURUM }}
+          target_commitish: ${{ github.sha }}
+          files: dosyalar/*
+          body: |
+            ## İndirme
+            - **Windows:** `PGA-Test-Pro-Windows.exe` dosyasını indirip çift tıklayın.
+            - **Mac (M1/M2/M3/M4):** `PGA-Test-Pro-Mac-Apple-Silicon.dmg`
+            - **Mac (Intel):** `PGA-Test-Pro-Mac-Intel.dmg`
+              DMG'yi açın, uygulamayı Uygulamalar (Applications) klasörüne sürükleyin.
+
+            Python kurmanız gerekmez. Uygulama açılınca öğretmen paneli kendiliğinden gelir; terminal penceresi açılmaz.
+
+            ## İlk açılışta güvenlik uyarısı
+            Uygulama imzasız olduğu için sistem bir kez uyarır:
+            - **Windows:** "Windows bilgisayarınızı korudu" → **Ek bilgi** → **Yine de çalıştır**.
+            - **Mac:** Uygulama açılmazsa **Sistem Ayarları → Gizlilik ve Güvenlik** → en altta **Yine de Aç**.
+              Mac ağ bağlantılarına izin isterse **İzin Ver** deyin (öğrenciler bu sayede bağlanır).

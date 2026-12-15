@@ -13,3 +13,5 @@ build/
 .claude/
 .ogretmen-sifresi
 pgatest-pro.log*
+dist/
+*.spec

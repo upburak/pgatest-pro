@@ -546,68 +546,22 @@ td { padding: 4px var(--s2); border-bottom: 1px solid var(--line); }
   .topbar, .status, .files, .pane-nav { display: none; }
 }
 
-.diagram-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; }
-.diagram-canvas { position: relative; width: 100%; height: 620px; overflow: auto; background: #f7f8fb; border: 1px solid #cbd3de; }
-.diagram-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.diagram-node { position: absolute; width: 150px; min-height: 70px; background: #fff; border: 2px solid #425571; border-radius: 5px; padding: 4px; }
-.diagram-start { border-radius: 30px; }
-.diagram-input { border-left: 6px solid #6d91a9; border-right: 6px solid #6d91a9; }
-.diagram-decision { border-color: #a6732c; transform: rotate(0deg); }
-.diagram-node-title { width: 100%; border: 0; background: #e5eaf1; cursor: move; font-size: 11px; }
-.diagram-node textarea { width: 100%; height: 40px; resize: none; font-size: 12px; }
-.diagram-delete { font-size: 10px; }
-
-.diagram-input { transform: skewX(-12deg); }
-.diagram-input > * { transform: skewX(12deg); }
-.diagram-decision { border: 0; background: transparent; padding: 12px 24px; }
-.diagram-decision::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #e8c27d; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.diagram-decision textarea { height: 30px; }
-.diagram-node { z-index: 1; }
-.diagram-canvas { isolation: isolate; }
+/* Soru metnindeki salt okunur diyagram. */
+.diagram-canvas { position:relative; width:100%; height:620px; overflow:auto; background:#f7f8fb; border:1px solid #cbd3de; isolation:isolate; }
+.diagram-stage { position:relative; min-width:600px; min-height:620px; }
+.diagram-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.diagram-node { position:absolute; z-index:1; width:170px; height:100px; }
+.diagram-shape { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.diagram-shape rect, .diagram-shape polygon, .diagram-shape path { fill:#fff; stroke:#425571; stroke-width:3; }
+.diagram-node textarea { position:absolute; left:19%; top:27%; width:62%; height:46%; border:0; background:transparent; text-align:center; resize:none; font-family:inherit; font-size:13px; line-height:1.2; color:#172439; padding:3px; }
+.diagram-decision textarea { left:25%; width:50%; top:32%; height:36%; }
+.diagram-line-label { fill:#1b283b; font: 13px sans-serif; paint-order:stroke; stroke:#f7f8fb; stroke-width:4px; stroke-linejoin:round; }
+.diagram-blank .diagram-shape rect, .diagram-blank .diagram-shape polygon, .diagram-blank .diagram-shape path { stroke:#b56516; stroke-width:4; stroke-dasharray:7 4; }
 
 .sol.pending { border-color: #af7f31; }
 .sol.pending .mark { color: #8a5b12; }
-
-.diagram-stage { position: relative; min-width: 600px; min-height: 620px; }
-.diagram-edge-list { display: grid; gap: 6px; padding: 8px; }
-.diagram-edge-list > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.diagram-edge-list span { flex: 1; min-width: 200px; overflow-wrap: anywhere; }
-
 textarea[data-review-note] { display: block; width: 100%; min-height: 70px; margin: 6px 0; padding: 8px; font: inherit; border: 1px solid var(--sage-line); border-radius: var(--r-sm); }
-
-/* Diyagram şekilleri ve içerikleri aynı geometriyi paylaşır. */
-.diagram-node { width:170px; height:100px; min-height:0; padding:0; border:0; background:transparent; border-radius:0; transform:none; }
-.diagram-input, .diagram-input > * { transform:none; }
-.diagram-decision { padding:0; }
-.diagram-decision::before { display:none; }
-.diagram-shape { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
-.diagram-shape rect, .diagram-shape polygon, .diagram-shape path { fill:#fff; stroke:#425571; stroke-width:3; }
-.diagram-node.selected .diagram-shape rect, .diagram-node.selected .diagram-shape polygon, .diagram-node.selected .diagram-shape path { stroke:#b56516; stroke-width:5; }
-.diagram-node-title { position:absolute; left:15%; top:-22px; width:70%; height:21px; background:#e5eaf1; border-radius:4px; cursor:grab; }
-.diagram-node textarea { position:absolute; left:19%; top:27%; width:62%; height:46%; border:0; background:transparent; text-align:center; resize:none; font-family:inherit; font-size:13px; line-height:1.2; color:#172439; padding:3px; }
-.diagram-decision textarea { left:25%; width:50%; top:32%; height:36%; }
-.diagram-delete { position:absolute; top:100%; right:0; border:0; background:#fff; color:#953d3d; cursor:pointer; }
-.diagram-line-label { fill:#1b283b; font: 13px sans-serif; paint-order:stroke; stroke:#f7f8fb; stroke-width:4px; stroke-linejoin:round; }
-.diagram-help,.diagram-status { padding:0 8px; margin:5px 0; font-size:13px; }
-.diagram-status { min-height:1.3em; color:#71440c; }
-.diagram-edge-list label { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-.diagram-edge-list input { padding:5px; max-width:200px; }
-.diagram-tools button[aria-pressed="true"] { background:#425571; color:white; }
-.algorithm-steps { display:grid; gap:8px; padding:8px 16px 24px; }
-.algorithm-hint { padding:8px 16px; font-size:13px; color:#46586d; }
-.algorithm-step { display:grid; grid-template-columns:70px minmax(0,1fr) auto auto; gap:6px; align-items:start; }
-.algorithm-number { padding-top:9px; font-weight:700; font-size:13px; }
-.algorithm-step textarea { width:100%; min-height:50px; resize:vertical; padding:8px; border:1px solid #aebbc9; border-radius:5px; font:inherit; line-height:1.4; }
 .sol-meta .ans { white-space:pre-wrap; overflow-wrap:anywhere; }
-
-.diagram-blank .diagram-shape rect, .diagram-blank .diagram-shape polygon, .diagram-blank .diagram-shape path { stroke:#b56516; stroke-width:4; stroke-dasharray:7 4; }
-
-.diagram-port-select { display:inline-flex; gap:4px; align-items:center; }
-.diagram-port-select select { padding:5px; border:1px solid #aebbc9; border-radius:4px; }
-.diagram-port-select span { flex:none; min-width:0; }
-.diagram-resize { position:absolute; right:-12px; bottom:-12px; z-index:3; width:24px; height:24px; padding:0; border:1px solid #425571; border-radius:4px; background:#fff; color:#263b55; cursor:nwse-resize; touch-action:none; font-size:17px; line-height:20px; }
-.diagram-resize:focus-visible { outline:3px solid #b56516; outline-offset:2px; }
-.diagram-delete { right:20px; }
 
 /* Atölye araçları (algoritma ve akış) öğrenci cevabı olarak gömülür. */
 .atolye-frame { display: block; width: 100%; height: min(70vh, 640px); min-height: 420px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #12161b; }

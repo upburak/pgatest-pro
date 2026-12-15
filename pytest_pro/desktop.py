@@ -4,7 +4,7 @@ Terminal penceresi açmadan çalışan masaüstü modu.
 Sunucu arka planda çalışır; her şey öğretmen panelinden yönetilir (adres, QR, şifre,
 sınavı açma/kapatma, sunucuyu kapatma). Panel, Edge veya Chrome varsa sekmesiz bir
 uygulama penceresinde, yoksa varsayılan tarayıcıda açılır.
-Başlatıcı: proje klasöründeki "PGA Test Pro.pyw".
+Paketlenmiş uygulamanın (Windows .exe, Mac .app) giriş noktası: uygulama.py.
 """
 import json
 import os
@@ -18,14 +18,12 @@ import time
 import urllib.request
 import webbrowser
 
-from .app import BASE_DIR, _env_int, create_app
+from .app import _env_int, create_app, data_dir
 from .routes.common import get_local_ip
 
-KEY_FILE = os.path.join(BASE_DIR, ".ogretmen-sifresi")
-
-
-def teacher_key(path=KEY_FILE):
+def teacher_key(path=None):
     """Bu kurulumun öğretmen şifresi: ilk açılışta üretilir, sonraki açılışlarda aynısı kullanılır."""
+    path = path or os.path.join(data_dir(), ".ogretmen-sifresi")
     try:
         with open(path, encoding="utf-8") as f:
             key = f.read().strip()
@@ -84,11 +82,16 @@ def open_panel(port, key):
 
 
 def message(text, error=False):
-    """Konsol olmadığı için uyarılar pencere olarak gösterilir (Windows); diğerlerinde kayda yazılır."""
+    """Konsol olmadığı için uyarılar pencere olarak gösterilir (Windows, Mac); ayrıca kayda yazılır."""
     print(text, file=sys.stderr)
     if os.name == "nt":
         import ctypes
         ctypes.windll.user32.MessageBoxW(None, text, "PGA Test Pro", 0x10 if error else 0x40)
+    elif sys.platform == "darwin":
+        # Metin argüman olarak geçer; tırnak kaçışı gerekmez.
+        subprocess.run(["osascript", "-e", "on run argv", "-e",
+                        'display dialog (item 1 of argv) buttons {"Tamam"} with title "PGA Test Pro"',
+                        "-e", "end run", text], check=False)
 
 
 def _open_when_ready(port, key):

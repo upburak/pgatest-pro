@@ -165,10 +165,8 @@ def grade(question, user_ans):
     qtype = question["type"]
     if qtype == "diagram" and raw.strip():
         try:
-            diagram = json.loads(raw)
-            nodes = diagram.get("nodes", [])
-            prog = diagram.get("prog", [])
-            if not isinstance(nodes, list) or not isinstance(prog, list) or not (nodes or prog):
+            prog = json.loads(raw).get("prog")
+            if not isinstance(prog, list) or not prog:
                 return False, "Diyagram boş bırakıldı."
         except (ValueError, AttributeError, TypeError):
             return False, "Diyagram okunamadı."

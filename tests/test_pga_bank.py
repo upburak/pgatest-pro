@@ -13,7 +13,7 @@ def test_book_order_counts_and_grading():
             answer = json.dumps([a[0] for a in q["answer"]]) if q["type"] == "fill" else q["answer"]
             assert q["type"] in {"short", "tf", "algorithm", "diagram"}
             if q["type"] in {"algorithm", "diagram"}:
-                assert grade(q, '{"nodes":[{"id":"1"}],"edges":[]}' if q["type"] == "diagram" else "örnek yanıt")[0] is None
+                assert grade(q, '{"v":1,"prog":[{"t":"out","v":"1"}],"funcs":[]}' if q["type"] == "diagram" else "örnek yanıt")[0] is None
                 continue
             assert q["solution"] and grade(q, answer)[0], generator.name
             assert not grade(q, "")[0]

@@ -1,4 +1,5 @@
 """Terminalsiz masaüstü modu: kalıcı şifre, çalışan sunucuyu tanıma ve panelden kapatma."""
+import os
 import socket
 
 from pytest_pro import desktop
@@ -40,3 +41,17 @@ def test_shutdown_only_in_desktop_mode_and_needs_teacher(app, client):
     assert client.get("/api/info", headers=TEACHER).get_json()["desktop"] is True
     assert client.post("/api/kapat", headers=TEACHER).status_code == 200
     assert calls == [1]
+
+
+def test_data_dir_is_project_folder_from_source_and_user_folder_when_packaged(tmp_path, monkeypatch):
+    from pytest_pro import app as app_mod
+    monkeypatch.delenv("PGA_VERI_KLASORU", raising=False)
+    assert app_mod.data_dir() == app_mod.BASE_DIR
+    monkeypatch.setattr(app_mod.sys, "frozen", True, raising=False)
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
+    d = app_mod.data_dir()
+    assert d.startswith(str(tmp_path)) and os.path.isdir(d)  # paket klasörü (geçici) kullanılmaz
+    monkeypatch.setenv("PGA_VERI_KLASORU", str(tmp_path / "ozel"))
+    assert app_mod.data_dir() == str(tmp_path / "ozel")

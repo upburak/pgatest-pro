@@ -1,6 +1,7 @@
 """Uygulama fabrikası ve sunucu başlatıcı."""
 import os
 import secrets
+import sys
 
 from flask import Flask, request
 
@@ -13,6 +14,26 @@ from .routes.common import get_local_ip
 from .settings import default_settings
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def data_dir():
+    """Veritabanı, öğretmen şifresi ve kayıt dosyasının klasörü.
+
+    Kaynaktan çalışırken proje klasörü; paketlenmiş uygulamada (exe / Mac) kullanıcının
+    uygulama verisi klasörü, çünkü paketin kendi klasörü her açılışta silinen geçici bir yerdir.
+    """
+    d = os.environ.get("PGA_VERI_KLASORU")
+    if not d and getattr(sys, "frozen", False):
+        if os.name == "nt":
+            d = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "PGA Test Pro")
+        elif sys.platform == "darwin":
+            d = os.path.expanduser("~/Library/Application Support/PGA Test Pro")
+        else:
+            d = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "pga-test-pro")
+    if not d:
+        return BASE_DIR
+    os.makedirs(d, exist_ok=True)
+    return d
 
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
        "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
@@ -48,7 +69,7 @@ def create_app(db_path=None, teacher_key=None, exam_seconds=None, port=None):
     app = Flask(__name__)
     exam_seconds = exam_seconds or _env_int("PYTEST_SURE", 900, 60, 10800)
     app.config.update(
-        DB_PATH=db_path or os.environ.get("PYTEST_DB") or os.path.join(BASE_DIR, "results.db"),
+        DB_PATH=db_path or os.environ.get("PYTEST_DB") or os.path.join(data_dir(), "results.db"),
         TEACHER_KEY=teacher_key or os.environ.get("PYTEST_SIFRE") or f"{secrets.randbelow(900000) + 100000}",
         EXAM_SECONDS=exam_seconds,
         PORT=port or _env_int("PYTEST_PORT", 5000, 1, 65535),

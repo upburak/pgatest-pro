@@ -9,7 +9,7 @@ def test_practical_selection_save_resume_and_review(client):
     assert {q['type'] for q in start['questions']} >= {'algorithm', 'diagram'}
     alg = next(q for q in start['questions'] if q['type'] == 'algorithm')
     diagram = next(q for q in start['questions'] if q['type'] == 'diagram')
-    answer = json.dumps({'nodes':[{'id':'a','type':'start','text':'Başla','x':20,'y':30}], 'edges':[]})
+    answer = json.dumps({'v':1,'prog':[{'t':'out','v':'1'}],'funcs':[],'py':'print(1)'})
     answers = {str(alg['id']): 'Başla\nSayıları oku\nTopla\nSonucu yaz\nBitir', str(diagram['id']): answer}
     exam = start['exam_id']
     assert client.post('/api/save', json={'exam_id':exam, 'answers':answers}).status_code == 200
