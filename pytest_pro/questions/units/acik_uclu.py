@@ -1,4 +1,6 @@
 """Öğretmen incelemesi gerektiren algoritma ve diyagram soruları."""
+import json
+
 from ..registry import UNITS
 
 unit = UNITS['algoritma']
@@ -30,12 +32,14 @@ def akis_toplam():
 
 @unit.question('Akış diyagramı tamamlama · 75–77')
 def akis_tamamla():
-    return {'type': 'diagram', 'text': 'Eksik diyagramı iki sayının toplamını göstererek tamamla. Gerekli şekilleri ve okları ekle.',
-            'diagram': {'nodes': [{'id': 'basla', 'type': 'start', 'text': 'Başla', 'x': 180, 'y': 20},
-                                  {'id': 'oku', 'type': 'input', 'text': 'İki sayıyı oku', 'x': 180, 'y': 135}],
-                        'edges': [{'from': 'basla', 'to': 'oku', 'label': ''}]},
-            'answer': 'İşlem ve çıktı şekillerini, bitişi ve bağlantıları ekle.',
-            'solution': 'İki sayı okunur, toplanır ve sonuç gösterilir.'}
+    # starter: öğrencinin tasarımcıda hazır bulacağı eksik program (Atölye proje biçimi)
+    return {'type': 'diagram',
+            'text': 'Diyagramda a ve b sayılarını okuyan adımlar hazır. Toplamlarını ekrana yazacak şekilde diyagramı tamamla.',
+            'starter': json.dumps({'v': 1, 'funcs': [], 'prog': [
+                {'t': 'in', 'v': 'a', 'ty': 'int', 'p': ''}, {'t': 'in', 'v': 'b', 'ty': 'int', 'p': ''}]}),
+            'answer': 'Okunan iki sayının toplamını yazan çıktı adımını ekle.',
+            'solution': 'İki sayı okunur, toplanır ve sonuç gösterilir.',
+            'tests': [{'i': '3\n4', 'o': '7'}, {'i': '10\n-2', 'o': '8'}]}
 
 for generator in unit.generators:
     if generator.func.__module__ == __name__:

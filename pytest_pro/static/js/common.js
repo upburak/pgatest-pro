@@ -32,7 +32,6 @@ window.PyTest = (function () {
   const fmtAnswer = (type, v) => {
     if (type === 'tf') return tfLabel(v);
     if (type === 'fill') return fmtFill(v);
-    if (type === 'algorithm') return String(v ?? '').split('\n').map((step, i) => /^\s*\d+\.\s*(?:Adım)?/i.test(step) ? step : `${i + 1}. Adım: ${step}`).join('\n');
     return v;
   };
   const LEVEL_CLASS = { 'Başlangıç': 'b-ok', 'Orta': 'b-time', 'İleri': 'b-live' };
@@ -266,7 +265,7 @@ window.PyTest = (function () {
       // Akış cevabı Atölye Akış Tasarımcısı ile verilir; cevap proje ve Python kodu olarak kaydedilir.
       const target = codeBox || box;
       target.innerHTML = '';
-      target.append(atolyeFrame('/static/atolye/akis.html', 'Akış diyagramı tasarımcısı', saved, onChange));
+      target.append(atolyeFrame('/static/atolye/akis.html', 'Akış diyagramı tasarımcısı', saved || q.starter, onChange));
       box.textContent = 'Akış diyagramını blokları kullanarak çiz. Çalıştırıp sonucu kontrol edebilirsin.';
       return;
     }

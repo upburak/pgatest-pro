@@ -157,7 +157,21 @@ window.PGADiagram = {
       const pre = document.createElement('pre');
       pre.className = 'answer-code';
       pre.textContent = o.py || '# Kod boş';
-      host.append(pre);
+      // Diyagramın kendisi istenirse tasarımcıda açılır (yalnızca görüntüleme; değişiklik kaydedilmez).
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn sm';
+      btn.textContent = 'Diyagram olarak göster';
+      btn.addEventListener('click', () => {
+        btn.remove();
+        const frame = document.createElement('iframe');
+        frame.className = 'atolye-frame';
+        frame.title = 'Akış diyagramı (görüntüleme)';
+        frame.src = '/static/atolye/akis.html';
+        frame.addEventListener('load', () => frame.contentWindow.postMessage({ kind: 'pga-yukle', value: saved }, location.origin));
+        host.append(frame);
+      });
+      host.append(pre, btn);
       return;
     }
     this.renderReadOnly(host, saved, null);

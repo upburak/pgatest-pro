@@ -23,7 +23,7 @@ version = { attr = "pytest_pro.__version__" }
 include = ["pytest_pro*"]
 
 [tool.setuptools.package-data]
-pytest_pro = ["questions/units/*.psv", "templates/*.html", "static/css/*", "static/js/*", "static/fonts/*"]
+pytest_pro = ["questions/units/*.psv", "templates/*.html", "static/css/*", "static/js/*", "static/fonts/*", "static/atolye/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

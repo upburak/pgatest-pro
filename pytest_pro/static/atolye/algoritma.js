@@ -306,14 +306,16 @@ ed.value=lessons.grade;gutter();
 
 /* PGA köprüsü: cevabı üst sayfaya gönderir, kaydedilmiş cevabı geri yükler. */
 (function () {
-  var ed = document.getElementById('ed');
+  var ed = document.getElementById('ed'), yukleniyor = false;
   ed.addEventListener('input', function () {
-    parent.postMessage({ kind: 'pga-cevap', value: ed.value }, location.origin);
+    if (!yukleniyor) parent.postMessage({ kind: 'pga-cevap', value: ed.value }, location.origin);
   });
   window.addEventListener('message', function (e) {
     if (e.source !== parent || !e.data || e.data.kind !== 'pga-yukle') return;
+    yukleniyor = true;  // yüklenen metin geri yollanmaz
     ed.value = String(e.data.value || '');
-    ed.dispatchEvent(new Event('input'));
+    ed.dispatchEvent(new Event('input'));  // satır numaraları ve renklendirme güncellensin
+    yukleniyor = false;
   });
 })();
 

@@ -65,3 +65,12 @@ def test_diagram_reading_uses_separate_input_and_output_symbols():
                 assert node['type'] == 'output'
             if node['text'].endswith(' oku'):
                 assert node['type'] == 'input'
+
+
+def test_completion_diagram_gives_atolye_starter_to_student():
+    """Tamamlama sorusu öğrenciye Atölye biçiminde eksik bir program verir; öğrenci üstüne ekler."""
+    q = next(g() for g in UNITS['algoritma'].generators if g.func.__name__ == 'akis_tamamla')
+    starter = json.loads(q['starter'])
+    assert [b['t'] for b in starter['prog']] == ['in', 'in'] and starter['funcs'] == []
+    assert public_question(q)['starter'] == q['starter']
+    assert q['tests'] and 'tests' not in public_question(q)

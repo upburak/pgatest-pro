@@ -436,9 +436,14 @@ $('lesson').onchange=()=>{
 
 /* PGA köprüsü: diyagram cevabını (proje + Python) üst sayfaya gönderir, kaydedilmiş cevabı geri yükler. */
 (function () {
-  var sonGonderilen = null;
+  var sonGonderilen = null, yukleniyor = false;
+  // Boş diyagram boş cevaptır; aksi halde "cevaplandı" sayılır.
+  function deger() {
+    return prog.length || funcs.length ? JSON.stringify({ v: 1, prog: prog, funcs: funcs, py: PY }) : '';
+  }
   function gonder() {
-    var v = JSON.stringify({ v: 1, prog: prog, funcs: funcs, py: PY });
+    if (yukleniyor) return;
+    var v = deger();
     if (v === sonGonderilen) return;
     sonGonderilen = v;
     parent.postMessage({ kind: 'pga-cevap', value: v }, location.origin);
@@ -447,10 +452,16 @@ $('lesson').onchange=()=>{
   upd = function () { ilkUpd(); gonder(); };
   window.addEventListener('message', function (e) {
     if (e.source !== parent || !e.data || e.data.kind !== 'pga-yukle') return;
-    var o = {};
-    try { o = JSON.parse(e.data.value || '{}'); } catch (_) {}
-    rest(JSON.stringify({ prog: Array.isArray(o.prog) ? o.prog : [], funcs: Array.isArray(o.funcs) ? o.funcs : [], tests: [] }));
-    upd();
+    // "Aç" düğmesiyle aynı yol: doğrula ve blok id'lerini yeniden ver (yoksa yeni bloklar eski id'lerle çakışır).
+    var data = { prog: [], funcs: [] };
+    try { data = validateProject(JSON.parse(e.data.value)); } catch (_) { /* boş ya da bozuk kayıt: boş başla */ }
+    yukleniyor = true;
+    prog = data.prog.map(cl);
+    funcs = data.funcs.map(function (f) { return Object.assign({}, f, { id: ++uid, body: f.body.map(cl) }); });
+    tests = []; undoS = []; redoS = [];
+    drawT(); draw(); upd();
+    yukleniyor = false;
+    sonGonderilen = deger();  // yüklenen içerik geri yollanmaz; öğrenci değiştirince gönderilir
   });
 })();
 
