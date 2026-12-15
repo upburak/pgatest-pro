@@ -7,6 +7,7 @@
     <span id="open-state" class="badge"></span>
     <button id="btn-toggle-open" type="button" class="btn sm"></button>
     <button id="btn-logout" type="button" class="btn sm">Çıkış</button>
+    <button id="btn-shutdown" type="button" class="btn sm danger hidden">Sunucuyu kapat</button>
   </div>
 {% endblock %}
 
@@ -16,7 +17,8 @@
     <div class="window single">
       <form id="login" class="pane">
         <h2>Öğretmen girişi</h2>
-        <p class="pane-note">Şifre, <code>server.py</code> çalıştırıldığında konsolda yazar.</p>
+        <p class="pane-note">"PGA Test Pro" ile açtıysanız şifre otomatik girilir ve panelde görünür.
+          <code>server.py</code> ile açtıysanız şifre konsolda yazar.</p>
         <label class="field">Şifre
           <input type="password" id="pw" autocomplete="current-password">
         </label>
@@ -24,6 +26,15 @@
         <button class="btn primary block" type="submit">Giriş yap</button>
       </form>
     </div>
+  </div>
+
+  <!-- SUNUCU KAPANDI (masaüstü modu) -->
+  <div id="stopped-stage" class="center-stage hidden">
+    <div class="window single"><div class="pane">
+      <h2>Sunucu kapatıldı</h2>
+      <p class="pane-note">Bu pencereyi kapatabilirsiniz. Yeniden açmak için proje klasöründeki
+        <b>PGA Test Pro</b> dosyasına çift tıklayın.</p>
+    </div></div>
   </div>
 
   <!-- PANEL: öğrenciler | sınıf özeti ya da öğrenci ayrıntısı | adres ve ayarlar -->
@@ -105,6 +116,8 @@
           <img id="qr" class="qr" alt="Öğrenci adresinin QR kodu">
         </div>
         <p class="pane-note">Öğrenci ve öğretmen bilgisayarı aynı ağda olmalı.</p>
+        <p class="pane-note">Öğretmen şifresi: <span id="teacher-key" class="mono">••••••</span>
+          <button id="btn-show-key" type="button" class="btn sm subtle">Göster</button></p>
       </section>
       <section class="pane-section">
         <h3>Sınav ayarları</h3>

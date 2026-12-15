@@ -5,7 +5,7 @@ import json
 import math
 from datetime import datetime
 
-from flask import Blueprint, Response, jsonify, request
+from flask import Blueprint, Response, current_app, jsonify, request
 
 from .. import clock, exams, sessions, settings
 from .. import questions as qs
@@ -42,7 +42,19 @@ def _bad_filter(exc):
 @teacher_required
 def info():
     return jsonify({"url": student_url(), "settings": settings.get_settings(get_db()),
-                    "units": qs.catalog(), "count_choices": list(settings.COUNT_CHOICES)})
+                    "units": qs.catalog(), "count_choices": list(settings.COUNT_CHOICES),
+                    "desktop": "pga_kapat" in current_app.extensions})
+
+
+@bp.post("/kapat")
+@teacher_required
+def shutdown():
+    """Masaüstü modunda sunucuyu panelden kapatır (terminal penceresi yok)."""
+    stop = current_app.extensions.get("pga_kapat")
+    if stop is None:
+        return error("Bu sunucu panelden kapatılamaz.", 404)
+    stop()
+    return jsonify({"ok": True})
 
 
 @bp.put("/settings")

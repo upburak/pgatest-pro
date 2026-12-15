@@ -4,7 +4,11 @@
 
 ## Kurulum
 
-Python 3.9 veya üstü gerekir. Projeyi bir klasöre çıkarın. Windows'ta `baslat.bat`, macOS'ta `baslat.command` dosyasını açın. İlk kurulum paketleri internetten indirir. macOS veya Linux terminalinden başlatmak için:
+Python 3.9 veya üstü gerekir. Projeyi bir klasöre çıkarın.
+
+**Windows (önerilen):** `PGA Test Pro.pyw` dosyasına çift tıklayın. Terminal penceresi açılmaz. İlk açılışta gerekli paketler internetten kurulur (1-2 dakika). Ardından öğretmen paneli kendiliğinden, şifre girmeden açılır. Her şey bu tek ekrandan yönetilir: öğrenci adresi ve QR kodu, öğretmen şifresi (**Göster** düğmesi), sınavı açma/kapatma ve **Sunucuyu kapat**. Panel penceresini kapatsanız da sunucu çalışmaya devam eder; dosyaya yeniden çift tıklamak paneli tekrar açar. Öğretmen şifresi ilk açılışta üretilir ve `.ogretmen-sifresi` dosyasında saklanır. Bir sorun olursa ayrıntılar `pgatest-pro.log` dosyasındadır.
+
+Konsol penceresiyle başlatmak isterseniz Windows'ta `baslat.bat`, macOS'ta `baslat.command` dosyasını açın. macOS veya Linux terminalinden başlatmak için:
 
 ```sh
 python3 -m venv .venv
