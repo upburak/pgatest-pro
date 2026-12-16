@@ -131,3 +131,53 @@ Bir döngüde sayaç 1'den başlar ve her tur sonunda 1 artar. Sayaç 4 olduğun
 Başlangıçta toplam 5'tir. Bir işlem üç kez tekrarlanır ve her tekrarda toplama 2 eklenir. Son toplam kaçtır?|11|Başlangıçtaki 5'e üç kez 2 eklenir.|zor
 A = 3 ve B = 8. Önce A'ya B'nin değeri atanır, ardından B'ye A'nın yeni değeri atanır. Son B değeri kaçtır?|8|İlk atamadan sonra A 8 olduğundan ikinci atama da B'ye 8 yazar.|zor
 Sıfırdan başlayan sayaç yalnızca girilen not 50 veya üzerindeyse bir artıyor. 49, 50 ve 70 notları girilirse son sayaç kaçtır?|2|50 sınır değer dahil olmak üzere iki not koşulu sağlar.|zor
+
+# Operatörler ve değişkenler · 84–90
+7 + 5 işleminin sonucu nedir?|12|7 + 5 = 12.|basit
+15 - 8 işleminin sonucu nedir?|7|15 - 8 = 7.|basit
+6 × 4 işleminin sonucu nedir?|24|6 × 4 = 24.|basit
+36 ÷ 6 işleminin sonucu nedir?|6|36 ÷ 6 = 6.|basit
+8 > 3 işleminin sonucu nedir?|Doğru/D/True|8 > 3 olduğu için sonuç Doğru.|basit
+4 < 2 işleminin sonucu nedir?|Yanlış/Y/False|4 > 2 olduğu için sonuç Yanlış.|basit
+6 = 6 işleminin sonucu nedir?|Doğru/D/True|6 = 6 olduğu için sonuç Doğru.|basit
+9 ≠ 9 işleminin sonucu nedir?|Yanlış/Y/False|9 = 9 olduğu için sonuç Yanlış.|basit
+5 ≥ 5 işleminin sonucu nedir?|Doğru/D/True|5 = 5 olduğu için sonuç Doğru.|basit
+7 ≤ 6 işleminin sonucu nedir?|Yanlış/Y/False|7 > 6 olduğu için sonuç Yanlış.|basit
+Doğru VE Doğru işleminin sonucu nedir?|Doğru/D/True|Doğru VE Doğru = Doğru.|basit
+Doğru VE Yanlış işleminin sonucu nedir?|Yanlış/Y/False|Doğru VE Yanlış = Yanlış.|basit
+Yanlış VEYA Yanlış işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VEYA Yanlış = Yanlış.|basit
+Yanlış VEYA Doğru işleminin sonucu nedir?|Doğru/D/True|Yanlış VEYA Doğru = Doğru.|basit
+DEĞİL (Doğru) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL (Doğru) = Yanlış.|basit
+DEĞİL (Yanlış) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Yanlış) = Doğru.|basit
+4 + 3 × 5 işleminin sonucu nedir?|19|4 + 3 × 5 = 4 + 15 = 19.|orta
+(14 - 6) × 3 işleminin sonucu nedir?|24|(14 - 6) × 3 = 24.|orta
+24 ÷ 4 + 7 işleminin sonucu nedir?|13|24 ÷ 4 + 7 = 6 + 7 = 13.|orta
+20 - 12 ÷ 3 işleminin sonucu nedir?|16|20 - 12 ÷ 3 = 20 - 4 = 16.|orta
+(8 > 3) VE (5 = 5) işleminin sonucu nedir?|Doğru/D/True|Doğru VE Doğru = Doğru.|orta
+(4 ≥ 7) VE (2 < 9) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VE Doğru = Yanlış.|orta
+(6 ≠ 6) VE (8 ≤ 5) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VE Yanlış = Yanlış.|orta
+(9 ≤ 9) VE (7 < 4) işleminin sonucu nedir?|Yanlış/Y/False|Doğru VE Yanlış = Yanlış.|orta
+(3 + 4 = 7) VEYA (8 ÷ 2 > 3) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA Doğru = Doğru.|orta
+(2 × 5 < 9) VEYA (12 - 4 = 8) işleminin sonucu nedir?|Doğru/D/True|Yanlış VEYA Doğru = Doğru.|orta
+(15 ÷ 3 ≠ 5) VEYA (3 × 3 ≥ 10) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VEYA Yanlış = Yanlış.|orta
+(7 - 2 ≤ 5) VEYA (4 + 6 < 9) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA Yanlış = Doğru.|orta
+DEĞİL (6 × 2 > 10) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL Doğru = Yanlış.|orta
+DEĞİL (18 ÷ 3 ≥ 7) işleminin sonucu nedir?|Doğru/D/True|DEĞİL Yanlış = Doğru.|orta
+DEĞİL (5 + 4 < 8) işleminin sonucu nedir?|Doğru/D/True|DEĞİL Yanlış = Doğru.|orta
+DEĞİL (10 - 3 = 7) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL Doğru = Yanlış.|orta
+(18 + 6) ÷ (5 - 2) işleminin sonucu nedir?|8|(18 + 6) ÷ (5 - 2) = 8.|zor
+7 × (9 - 4) + 12 ÷ 3 işleminin sonucu nedir?|39|7 × (9 - 4) + 12 ÷ 3 = 35 + 4 = 39.|zor
+48 ÷ (2 × 3) + 5 × 2 işleminin sonucu nedir?|18|48 ÷ (2 × 3) + 5 × 2 = 8 + 10 = 18.|zor
+60 - (8 + 4) × 3 işleminin sonucu nedir?|24|60 - (8 + 4) × 3 = 60 - 36 = 24.|zor
+DEĞİL ((8 > 3) VE (5 = 5)) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL (Doğru VE Doğru) = Yanlış.|zor
+DEĞİL ((4 ≥ 7) VE (2 < 9)) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Yanlış VE Doğru) = Doğru.|zor
+DEĞİL ((6 ≠ 6) VE (8 ≤ 5)) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Yanlış VE Yanlış) = Doğru.|zor
+DEĞİL ((9 ≤ 9) VE (7 < 4)) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Doğru VE Yanlış) = Doğru.|zor
+((3 + 4 = 7) VEYA (8 ÷ 2 > 3)) VE (5 ≥ 6) işleminin sonucu nedir?|Yanlış/Y/False|(Doğru VEYA Doğru) VE Yanlış = Yanlış.|zor
+((2 × 5 < 9) VEYA (12 - 4 = 8)) VE (7 ≤ 7) işleminin sonucu nedir?|Doğru/D/True|(Yanlış VEYA Doğru) VE Doğru = Doğru.|zor
+((15 ÷ 3 ≠ 5) VEYA (3 × 3 ≥ 10)) VE (8 < 2) işleminin sonucu nedir?|Yanlış/Y/False|(Yanlış VEYA Yanlış) VE Yanlış = Yanlış.|zor
+((7 - 2 ≤ 5) VEYA (4 + 6 < 9)) VE (6 ≠ 1) işleminin sonucu nedir?|Doğru/D/True|(Doğru VEYA Yanlış) VE Doğru = Doğru.|zor
+(6 × 2 > 10) VEYA (DEĞİL (9 - 3 ≤ 6) VE (8 = 8)) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA (DEĞİL Doğru VE Doğru) = Doğru.|zor
+(18 ÷ 3 ≥ 7) VEYA (DEĞİL (2 + 3 ≠ 4) VE (9 > 2)) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VEYA (DEĞİL Doğru VE Doğru) = Yanlış.|zor
+(5 + 4 < 8) VEYA (DEĞİL (16 ÷ 4 = 5) VE (7 ≥ 3)) işleminin sonucu nedir?|Doğru/D/True|Yanlış VEYA (DEĞİL Yanlış VE Doğru) = Doğru.|zor
+(10 - 3 = 7) VEYA (DEĞİL (3 × 4 ≤ 11) VE (5 < 1)) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA (DEĞİL Yanlış VE Yanlış) = Doğru.|zor

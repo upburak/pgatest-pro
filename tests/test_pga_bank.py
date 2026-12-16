@@ -4,7 +4,7 @@ from pytest_pro.questions import UNITS, catalog, grade, public_question
 
 
 def test_book_order_counts_and_grading():
-    assert [u["templates"] for u in catalog()] == [35, 140, 91, 75, 75]
+    assert [u["templates"] for u in catalog()] == [35, 140, 139, 75, 75]
     assert list(UNITS) == ["bilisim", "algoritma", "programlama", "test_etme", "ileri"]
     for unit in UNITS.values():
         assert len({g.name for g in unit.generators}) == len(unit.generators)
