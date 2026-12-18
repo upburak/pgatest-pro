@@ -74,3 +74,12 @@ def test_completion_diagram_gives_atolye_starter_to_student():
     assert [b['t'] for b in starter['prog']] == ['in', 'in'] and starter['funcs'] == []
     assert public_question(q)['starter'] == q['starter']
     assert q['tests'] and 'tests' not in public_question(q)
+
+
+def test_operators_are_written_as_in_python():
+    """Sorularda >=, <=, !=, /, * kullanılır; matematik simgeleri (≥ ≤ ≠ ÷ ×) kullanılmaz."""
+    import re
+    from pathlib import Path
+    units = Path(__file__).resolve().parent.parent / "pytest_pro" / "questions" / "units"
+    for f in [*units.glob("*.psv"), *units.glob("*.py")]:
+        assert not re.search("[≥≤≠÷×]", f.read_text(encoding="utf-8")), f.name
