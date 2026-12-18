@@ -29,12 +29,19 @@ def valid_unit_ids(ids):
     return [u for u in dict.fromkeys(ids) if u in UNITS and UNITS[u].generators]
 
 
-def generate_questions(count, unit_ids=None, practical=False, difficulty="karma", practical_counts=None, custom=()):
+def quiz_topics():
+    """Sınavda konuya göre açılıp kapatılabilen konular (uygulamalı sorular hariç)."""
+    return {g.topic for u in UNITS.values() for g in u.generators if not g.func.__module__.endswith("acik_uclu")}
+
+
+def generate_questions(count, unit_ids=None, practical=False, difficulty="karma", practical_counts=None, custom=(),
+                       excluded_topics=()):
     """
     Seçilen ünitelerden dengeli soru üretir: üniteler sırayla birer soru verir,
     her ünite kendi şablonlarını tekrar etmeden karışık sırayla kullanır.
-    Sorular müfredat sırasına (kolaydan zora) dizilir.
+    Sorular müfredat sırasına (kolaydan zora) dizilir. excluded_topics'teki konulardan soru gelmez.
     """
+    excluded = set(excluded_topics)
     chosen = [UNITS[u] for u in valid_unit_ids(unit_ids or DEFAULT_UNITS)] or [UNITS[u] for u in DEFAULT_UNITS]
     order = chosen[:]
     random.shuffle(order)
@@ -55,7 +62,7 @@ def generate_questions(count, unit_ids=None, practical=False, difficulty="karma"
             raise ValueError("Uygulamalı soru sayısı sınavdaki toplam soruyu aşamaz.")
     capacity = len(pool) + sum(
         1 for unit in chosen for gen in unit.generators
-        if not gen.func.__module__.endswith("acik_uclu")
+        if not gen.func.__module__.endswith("acik_uclu") and gen.topic not in excluded
         and (difficulty == "karma" or gen.func.difficulty == difficulty)
     )
     if count > capacity:
@@ -67,7 +74,7 @@ def generate_questions(count, unit_ids=None, practical=False, difficulty="karma"
                 break
             if not queues[unit.id]:
                 candidates = [g for g in unit.generators if g not in pool and not g.func.__module__.endswith("acik_uclu")
-                              and (difficulty == "karma" or g.func.difficulty == difficulty)]
+                              and g.topic not in excluded and (difficulty == "karma" or g.func.difficulty == difficulty)]
                 if not candidates:
                     continue
                 queues[unit.id] = random.sample(candidates, len(candidates))

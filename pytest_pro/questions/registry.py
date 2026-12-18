@@ -99,12 +99,14 @@ class Unit:
         return list(dict.fromkeys(g.topic for g in self.generators))
 
     def to_public(self):
-        topic_templates = {}
+        topic_templates, quiz_topics = {}, {}
         for g in self.generators:
             topic_templates[g.topic] = topic_templates.get(g.topic, 0) + 1
+            if not g.func.__module__.endswith("acik_uclu"):  # sınavda konuya göre seçilebilen sorular
+                quiz_topics[g.topic] = quiz_topics.get(g.topic, 0) + 1
         return {"id": self.id, "title": self.title, "level": self.level, "description": self.description,
                 "order": self.order, "templates": len(self.generators), "topics": self.topics,
-                "topic_templates": topic_templates}
+                "topic_templates": topic_templates, "quiz_topics": quiz_topics}
 
 
 UNITS: Dict[str, Unit] = {}

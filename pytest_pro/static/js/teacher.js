@@ -91,12 +91,32 @@
   // ---------- ayarlar ----------
   function buildSettingsForm(info) {
     $('set-count').innerHTML = info.count_choices.map((c) => `<option value="${c}">${c} soru</option>`).join('');
-    $('set-units').innerHTML = info.units.map((u) => `
-      <label class="unit-check" title="${esc(u.description)}">
-        <input type="checkbox" value="${esc(u.id)}">
-        <span><b>${u.order}. ${esc(u.title)}</b> ${levelBadge(u.level)}
-        <span class="muted small">${u.templates} soru şablonu, ${u.topics.length} konu</span></span>
-      </label>`).join('');
+    $('set-units').innerHTML = info.units.map((u) => {
+      const topics = Object.entries(u.quiz_topics || {});
+      // Konu listesi: işareti kaldırılan konudan sınavda soru gelmez.
+      const box = topics.length > 1 ? `
+        <details class="unit-topics">
+          <summary data-topic-summary></summary>
+          ${topics.map(([t, n]) => `<label class="check"><input type="checkbox" data-topic="${esc(t)}" checked>
+            <span>${esc(t)} <span class="muted small">(${n} soru)</span></span></label>`).join('')}
+        </details>` : '';
+      return `<div class="unit-pick">
+        <label class="unit-check" title="${esc(u.description)}">
+          <input type="checkbox" data-unit value="${esc(u.id)}">
+          <span><b>${u.order}. ${esc(u.title)}</b> ${levelBadge(u.level)}
+          <span class="muted small">${u.templates} soru şablonu, ${u.topics.length} konu</span></span>
+        </label>${box}
+      </div>`;
+    }).join('');
+  }
+
+  function updateTopicSummaries() {
+    $('set-units').querySelectorAll('.unit-topics').forEach((d) => {
+      const all = d.querySelectorAll('input[data-topic]');
+      const on = d.querySelectorAll('input[data-topic]:checked').length;
+      d.querySelector('[data-topic-summary]').textContent =
+        on === all.length ? `Konuları seç (tüm ${all.length} konu)` : `Konuları seç (${on} / ${all.length} konu seçili)`;
+    });
   }
 
   function applySettings(s) {
@@ -112,7 +132,11 @@
     $('set-algorithm-count').value = String(s.algorithm_count);
     $('set-diagram-count').value = String(s.diagram_count);
     togglePracticalCounts();
-    $('set-units').querySelectorAll('input').forEach((i) => { i.checked = s.units.includes(i.value); });
+    $('set-units').querySelectorAll('input[data-unit]').forEach((i) => { i.checked = s.units.includes(i.value); });
+    $('set-units').querySelectorAll('input[data-topic]').forEach((i) => {
+      i.checked = !(s.excluded_topics || []).includes(i.dataset.topic);
+    });
+    updateTopicSummaries();
     applyOpenState(s);
   }
 
@@ -169,7 +193,8 @@
       question_count: parseInt($('set-count').value, 10),
       difficulty: $('set-difficulty').value,
       duration_min: parseInt($('set-duration').value, 10),
-      units: [...$('set-units').querySelectorAll('input:checked')].map((i) => i.value),
+      units: [...$('set-units').querySelectorAll('input[data-unit]:checked')].map((i) => i.value),
+      excluded_topics: [...$('set-units').querySelectorAll('input[data-topic]:not(:checked)')].map((i) => i.dataset.topic),
       show_solutions: $('set-solutions').checked,
       allow_retake: $('set-retake').checked,
       practice_open: $('set-practice').checked,
@@ -604,6 +629,7 @@
   $('btn-start-exam').addEventListener('click', startExam);
   $('settings-form').addEventListener('input', settingsChanged);
   $('settings-form').addEventListener('change', settingsChanged);
+  $('set-units').addEventListener('change', updateTopicSummaries);
   $('search').addEventListener('input', renderTable);
   $('btn-csv').addEventListener('click', () => downloadCSV(false));
   $('btn-csv-all').addEventListener('click', () => downloadCSV(true));

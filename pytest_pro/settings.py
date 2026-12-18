@@ -24,6 +24,7 @@ def default_settings(exam_seconds):
         "algorithm_count": 1,
         "diagram_count": 1,
         "difficulty": "karma",
+        "excluded_topics": [],  # sınava girmeyecek konular; boş: seçili ünitelerin tüm konuları
     }
 
 
@@ -78,6 +79,13 @@ def validate(data):
         if not valid or len(valid) != len(set(units)):
             raise ValueError("En az bir geçerli ünite seçilmeli.")
         out["units"] = valid
+    if "excluded_topics" in data:
+        topics = data["excluded_topics"]
+        if not isinstance(topics, list) or not all(isinstance(t, str) for t in topics):
+            raise ValueError("Konular liste olmalı.")
+        if not set(topics) <= qs.quiz_topics():
+            raise ValueError("Bilinmeyen konu seçildi.")
+        out["excluded_topics"] = sorted(set(topics))
     return out
 
 

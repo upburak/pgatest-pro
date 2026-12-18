@@ -107,7 +107,8 @@ def create(db, name, no, settings, t, exam_id, session_id):
     questions = qs.generate_questions(settings["question_count"], settings["units"], settings.get("include_practical", False), settings.get("difficulty", "karma"),
                                       {"algorithm": settings.get("algorithm_count", 1),
                                        "diagram": settings.get("diagram_count", 1)},
-                                      custom=custom_mod.load_generators(db))
+                                      custom=custom_mod.load_generators(db),
+                                      excluded_topics=settings.get("excluded_topics", ()))
     db.execute(
         "INSERT INTO exams (id, no, name, title, questions, answers, started_at, duration, session_id) "
         "VALUES (?,?,?,?,?,?,?,?,?)",

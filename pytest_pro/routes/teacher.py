@@ -67,7 +67,8 @@ def update_settings():
     db = get_db()
     before = settings.get_settings(db)
     proposed = {**before, **updates}
-    capacity = sum(sum(not g.func.__module__.endswith("acik_uclu") and (proposed["difficulty"] == "karma" or g.func.difficulty == proposed["difficulty"]) for g in qs.UNITS[u].generators) for u in proposed["units"])
+    excluded = set(proposed["excluded_topics"])
+    capacity = sum(sum(not g.func.__module__.endswith("acik_uclu") and g.topic not in excluded and (proposed["difficulty"] == "karma" or g.func.difficulty == proposed["difficulty"]) for g in qs.UNITS[u].generators) for u in proposed["units"])
     if proposed["include_practical"] and "algoritma" in proposed["units"]:
         requested = {"algorithm": proposed["algorithm_count"], "diagram": proposed["diagram_count"]}
         generators = [g for u in proposed["units"] for g in qs.UNITS[u].generators
@@ -84,7 +85,7 @@ def update_settings():
     if proposed["include_practical"] and not any(u == "algoritma" for u in proposed["units"]):
         return error("Uygulamalı sorular için 2. üniteyi seçin.", 400)
     if proposed["question_count"] > capacity:
-        return error(f"Seçilen ünitelerde toplam {capacity} farklı soru var.", 400)
+        return error(f"Seçilen ünite ve konularda toplam {capacity} farklı soru var.", 400)
     settings.save(db, updates)
     after = settings.get_settings(db)
     sessions.apply_settings_change(db, before, after, clock.now())

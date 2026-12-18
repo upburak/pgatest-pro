@@ -465,6 +465,10 @@ button.student:hover { background: rgba(255, 255, 255, .6); }
 .unit-check:has(input:checked) { border-color: var(--green); background: var(--green-wash); }
 .unit-check .muted { display: block; font-size: var(--fs-xs); }
 .unit-check .badge { margin-left: var(--s1); }
+.unit-topics { margin: var(--s1) 0 0 var(--s4); font-size: var(--fs-sm); }
+.unit-topics summary { cursor: pointer; color: var(--forest); padding: var(--s1) 0; }
+.unit-topics .check { padding: 2px 0; }
+.unit-pick:has(input[data-unit]:not(:checked)) .unit-topics { display: none; }
 
 /* ------------------------------------------------------------------ kod izi */
 .trace {
