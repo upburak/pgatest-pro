@@ -513,6 +513,7 @@ def test_simultaneous_start_resumes_single_exam(app):
     from threading import Barrier
 
     barrier = Barrier(8)
+    app.test_client().put('/api/settings', json={'exam_open': True}, headers=TEACHER)
 
     def start_same_student(_):
         with app.test_client() as client:
@@ -524,3 +525,11 @@ def test_simultaneous_start_resumes_single_exam(app):
     with ThreadPoolExecutor(max_workers=8) as pool:
         ids = list(pool.map(start_same_student, range(8)))
     assert len(set(ids)) == 1
+
+
+def test_new_install_starts_with_exam_closed(app):
+    c = app.test_client()
+    assert c.get('/api/status').get_json()['open'] is False
+    assert c.post('/api/start', json={'name': 'Ada', 'no': '1'}).status_code == 403
+    assert c.put('/api/settings', json={'exam_open': True}, headers=TEACHER).status_code == 200
+    assert c.post('/api/start', json={'name': 'Ada', 'no': '1'}).status_code == 200

@@ -16,7 +16,10 @@ def app(tmp_path):
 
 @pytest.fixture
 def client(app):
-    return app.test_client()
+    c = app.test_client()
+    # Yeni kurulumda sınav kapalı başlar; testlerin çoğu açık sınavla çalışır.
+    assert c.put("/api/settings", json={"exam_open": True}, headers=TEACHER).status_code == 200
+    return c
 
 
 @pytest.fixture

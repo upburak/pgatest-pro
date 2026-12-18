@@ -12,7 +12,7 @@ MAX_TITLE = 80
 
 def default_settings(exam_seconds):
     return {
-        "exam_open": True,
+        "exam_open": False,  # öğretmen ayarları kaydedip "Sınavı başlat" der
         "title": "",
         "units": list(qs.DEFAULT_UNITS),
         "question_count": 10,

@@ -110,8 +110,8 @@
         <p class="pane-kicker">Öğrencilerin gireceği adres</p>
         <div class="row">
           <div class="grow">
-            <div id="url" class="url">...</div>
-            <p class="pane-note">Pratik: <span id="practice-url" class="mono"></span></p>
+            <a id="url" class="url" target="_blank" rel="noopener">...</a>
+            <p class="pane-note">Pratik: <a id="practice-url" class="mono" target="_blank" rel="noopener"></a></p>
           </div>
           <img id="qr" class="qr" alt="Öğrenci adresinin QR kodu">
         </div>
@@ -150,6 +150,8 @@
           </div>
           <div class="row">
             <button type="submit" class="btn primary">Ayarları kaydet</button>
+            <button id="btn-start-exam" type="button" class="btn" disabled
+              title="Önce ayarları kaydedin">Sınavı başlat</button>
             <span id="settings-msg" class="muted" role="status"></span>
           </div>
         </form>

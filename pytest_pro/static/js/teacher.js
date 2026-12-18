@@ -12,6 +12,7 @@
   let poll = null;
   let rows = [];
   let settings = null;
+  let settingsSaved = false;
   let detailId = null;
   let sessionList = [];   // /api/sessions
   let current = null;     // seçili sınavın numarası; null = sınav listesi
@@ -55,8 +56,9 @@
       $('login-stage').classList.add('hidden');
       $('panel').classList.remove('hidden');
       $('top-tools').classList.remove('hidden');
-      $('url').textContent = info.url;
-      $('practice-url').textContent = info.url + '/pratik';
+      $('url').textContent = $('url').href = info.url;
+      $('practice-url').textContent = $('practice-url').href = info.url + '/pratik';
+      settingsSaved = false;
       $('qr').src = '/api/qr.svg';
       buildSettingsForm(info);
       applySettings(info.settings);
@@ -124,6 +126,34 @@
     $('open-state').className = 'badge ' + (s.exam_open ? 'b-ok' : 'b-no');
     $('open-state').textContent = s.exam_open ? 'Sınav açık' : 'Sınav kapalı';
     $('btn-toggle-open').textContent = s.exam_open ? 'Yeni girişleri kapat' : 'Sınavı aç';
+    updateStartButton();
+  }
+
+  // "Sınavı başlat" yalnızca ayarlar kaydedildikten sonra ve form değişmediyse açılır.
+  function updateStartButton() {
+    const b = $('btn-start-exam');
+    b.disabled = !settingsSaved || !settings || settings.exam_open;
+    b.textContent = settings && settings.exam_open ? 'Sınav açık' : 'Sınavı başlat';
+    b.title = !settingsSaved ? 'Önce ayarları kaydedin' : '';
+  }
+
+  function settingsChanged() {
+    settingsSaved = false;
+    updateStartButton();
+  }
+
+  async function startExam() {
+    await countSave;
+    if (!settingsSaved) return;
+    try {
+      const r = await api('/api/settings', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exam_open: true }),
+      });
+      settings = await r.json();
+      applyOpenState(settings);
+      $('settings-msg').textContent = '✓ Sınav başladı, öğrenciler girebilir';
+    } catch (e) { $('settings-msg').textContent = '✘ ' + e.message; }
   }
 
   async function putSettings(body) {
@@ -158,6 +188,8 @@
     try {
       await putSettings(values);
       countSaveError = null;
+      settingsSaved = true;
+      updateStartButton();
       msg.textContent = '✓ Kaydedildi';
     } catch (e) {
       msg.textContent = '✘ ' + e.message;
@@ -569,6 +601,9 @@
   $('set-count').addEventListener('change', saveQuestionCount);
   $('set-practical').addEventListener('change', togglePracticalCounts);
   $('btn-toggle-open').addEventListener('click', toggleOpen);
+  $('btn-start-exam').addEventListener('click', startExam);
+  $('settings-form').addEventListener('input', settingsChanged);
+  $('settings-form').addEventListener('change', settingsChanged);
   $('search').addEventListener('input', renderTable);
   $('btn-csv').addEventListener('click', () => downloadCSV(false));
   $('btn-csv-all').addEventListener('click', () => downloadCSV(true));
