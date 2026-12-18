@@ -4,10 +4,10 @@
 
 ## Kurulum
 
-Python gerekmez. GitHub'daki **Releases** bölümünden işletim sisteminize uygun dosyayı indirin:
+Python gerekmez. GitHub'daki **Releases** bölümünden işletim sisteminize uygun dosyayı indirin. Dosya adında sürüm numarası yazar (ör. `PGA-Test-Pro-1.5.0-Windows.exe`):
 
-- **Windows:** `PGA-Test-Pro-Windows.exe` — çift tıklayın.
-- **Mac (M1/M2/M3/M4):** `PGA-Test-Pro-Mac-Apple-Silicon.dmg`, **Mac (Intel):** `PGA-Test-Pro-Mac-Intel.dmg` — DMG'yi açıp uygulamayı Uygulamalar klasörüne sürükleyin.
+- **Windows:** `PGA-Test-Pro-<sürüm>-Windows.exe` — çift tıklayın.
+- **Mac (M1/M2/M3/M4):** `PGA-Test-Pro-<sürüm>-Mac-Apple-Silicon.dmg`, **Mac (Intel):** `PGA-Test-Pro-<sürüm>-Mac-Intel.dmg` — DMG'yi açıp uygulamayı Uygulamalar klasörüne sürükleyin.
 
 Uygulama imzasız olduğu için ilk açılışta sistem bir kez uyarır. Windows'ta **Ek bilgi → Yine de çalıştır**; Mac'te **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç**. Mac ağ bağlantısına izin isterse **İzin Ver** deyin; öğrenciler bu sayede bağlanır.
 

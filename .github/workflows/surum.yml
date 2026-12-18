@@ -46,6 +46,8 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt pyinstaller
+      - name: Sürüm numarasını oku (dosya adına eklenir)
+        run: echo "SURUM=$(python -c 'import re;print(re.search(r"__version__ = \"(.+?)\"", open("pytest_pro/__init__.py").read())[1])')" >> "$GITHUB_ENV"
 
       - name: Windows .exe derle
         if: runner.os == 'Windows'
@@ -53,14 +55,14 @@ jobs:
         run: |
           PYTHONPATH=. pyinstaller --noconfirm --onefile --windowed --name "PGA Test Pro" --collect-all pytest_pro uygulama.py
           echo "UYGULAMA=dist/PGA Test Pro.exe" >> "$GITHUB_ENV"
-          echo "DOSYA=dist/PGA-Test-Pro-${{ matrix.ad }}.exe" >> "$GITHUB_ENV"
+          echo "DOSYA=dist/PGA-Test-Pro-${{ env.SURUM }}-${{ matrix.ad }}.exe" >> "$GITHUB_ENV"
 
       - name: Mac uygulaması derle
         if: runner.os == 'macOS'
         run: |
           PYTHONPATH=. pyinstaller --noconfirm --onedir --windowed --name "PGA Test Pro" --osx-bundle-identifier com.pgatestpro.app --collect-all pytest_pro uygulama.py
           echo "UYGULAMA=dist/PGA Test Pro.app/Contents/MacOS/PGA Test Pro" >> "$GITHUB_ENV"
-          echo "DOSYA=dist/PGA-Test-Pro-${{ matrix.ad }}.dmg" >> "$GITHUB_ENV"
+          echo "DOSYA=dist/PGA-Test-Pro-${{ env.SURUM }}-${{ matrix.ad }}.dmg" >> "$GITHUB_ENV"
 
       - name: Duman testi (uygulama açılıyor, sayfalar geliyor, panelden kapanıyor)
         run: bash .github/duman-testi.sh "$UYGULAMA"

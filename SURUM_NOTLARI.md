@@ -8,9 +8,9 @@
 
 ## İndirme
 
-- **Windows:** `PGA-Test-Pro-Windows.exe` dosyasını indirip çift tıklayın.
-- **Mac (M1/M2/M3/M4):** `PGA-Test-Pro-Mac-Apple-Silicon.dmg`
-- **Mac (Intel):** `PGA-Test-Pro-Mac-Intel.dmg`
+- **Windows:** `PGA-Test-Pro-<sürüm>-Windows.exe` dosyasını indirip çift tıklayın.
+- **Mac (M1/M2/M3/M4):** `PGA-Test-Pro-<sürüm>-Mac-Apple-Silicon.dmg`
+- **Mac (Intel):** `PGA-Test-Pro-<sürüm>-Mac-Intel.dmg`
   DMG'yi açın, uygulamayı Uygulamalar (Applications) klasörüne sürükleyin.
 
 Python kurmanız gerekmez. Uygulama açılınca öğretmen paneli kendiliğinden gelir; terminal penceresi açılmaz. Önceki sürümün sonuçları ve öğretmen şifresi korunur.
