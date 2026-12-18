@@ -139,7 +139,7 @@ Sıfırdan başlayan sayaç yalnızca girilen not 50 veya üzerindeyse bir artı
 36 / 6 işleminin sonucu nedir?|6|36 / 6 = 6.|basit
 8 > 3 işleminin sonucu nedir?|Doğru/D/True|8 > 3 olduğu için sonuç Doğru.|basit
 4 < 2 işleminin sonucu nedir?|Yanlış/Y/False|4 > 2 olduğu için sonuç Yanlış.|basit
-6 = 6 işleminin sonucu nedir?|Doğru/D/True|6 = 6 olduğu için sonuç Doğru.|basit
+6 == 6 işleminin sonucu nedir?|Doğru/D/True|6 = 6 olduğu için sonuç Doğru.|basit
 9 != 9 işleminin sonucu nedir?|Yanlış/Y/False|9 = 9 olduğu için sonuç Yanlış.|basit
 5 >= 5 işleminin sonucu nedir?|Doğru/D/True|5 = 5 olduğu için sonuç Doğru.|basit
 7 <= 6 işleminin sonucu nedir?|Yanlış/Y/False|7 > 6 olduğu için sonuç Yanlış.|basit
@@ -153,31 +153,31 @@ DEĞİL (Yanlış) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Yanlış) = D
 (14 - 6) * 3 işleminin sonucu nedir?|24|(14 - 6) * 3 = 24.|orta
 24 / 4 + 7 işleminin sonucu nedir?|13|24 / 4 + 7 = 6 + 7 = 13.|orta
 20 - 12 / 3 işleminin sonucu nedir?|16|20 - 12 / 3 = 20 - 4 = 16.|orta
-(8 > 3) VE (5 = 5) işleminin sonucu nedir?|Doğru/D/True|Doğru VE Doğru = Doğru.|orta
+(8 > 3) VE (5 == 5) işleminin sonucu nedir?|Doğru/D/True|Doğru VE Doğru = Doğru.|orta
 (4 >= 7) VE (2 < 9) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VE Doğru = Yanlış.|orta
 (6 != 6) VE (8 <= 5) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VE Yanlış = Yanlış.|orta
 (9 <= 9) VE (7 < 4) işleminin sonucu nedir?|Yanlış/Y/False|Doğru VE Yanlış = Yanlış.|orta
-(3 + 4 = 7) VEYA (8 / 2 > 3) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA Doğru = Doğru.|orta
-(2 * 5 < 9) VEYA (12 - 4 = 8) işleminin sonucu nedir?|Doğru/D/True|Yanlış VEYA Doğru = Doğru.|orta
+(3 + 4 == 7) VEYA (8 / 2 > 3) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA Doğru = Doğru.|orta
+(2 * 5 < 9) VEYA (12 - 4 == 8) işleminin sonucu nedir?|Doğru/D/True|Yanlış VEYA Doğru = Doğru.|orta
 (15 / 3 != 5) VEYA (3 * 3 >= 10) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VEYA Yanlış = Yanlış.|orta
 (7 - 2 <= 5) VEYA (4 + 6 < 9) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA Yanlış = Doğru.|orta
 DEĞİL (6 * 2 > 10) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL Doğru = Yanlış.|orta
 DEĞİL (18 / 3 >= 7) işleminin sonucu nedir?|Doğru/D/True|DEĞİL Yanlış = Doğru.|orta
 DEĞİL (5 + 4 < 8) işleminin sonucu nedir?|Doğru/D/True|DEĞİL Yanlış = Doğru.|orta
-DEĞİL (10 - 3 = 7) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL Doğru = Yanlış.|orta
+DEĞİL (10 - 3 == 7) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL Doğru = Yanlış.|orta
 (18 + 6) / (5 - 2) işleminin sonucu nedir?|8|(18 + 6) / (5 - 2) = 8.|zor
 7 * (9 - 4) + 12 / 3 işleminin sonucu nedir?|39|7 * (9 - 4) + 12 / 3 = 35 + 4 = 39.|zor
 48 / (2 * 3) + 5 * 2 işleminin sonucu nedir?|18|48 / (2 * 3) + 5 * 2 = 8 + 10 = 18.|zor
 60 - (8 + 4) * 3 işleminin sonucu nedir?|24|60 - (8 + 4) * 3 = 60 - 36 = 24.|zor
-DEĞİL ((8 > 3) VE (5 = 5)) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL (Doğru VE Doğru) = Yanlış.|zor
+DEĞİL ((8 > 3) VE (5 == 5)) işleminin sonucu nedir?|Yanlış/Y/False|DEĞİL (Doğru VE Doğru) = Yanlış.|zor
 DEĞİL ((4 >= 7) VE (2 < 9)) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Yanlış VE Doğru) = Doğru.|zor
 DEĞİL ((6 != 6) VE (8 <= 5)) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Yanlış VE Yanlış) = Doğru.|zor
 DEĞİL ((9 <= 9) VE (7 < 4)) işleminin sonucu nedir?|Doğru/D/True|DEĞİL (Doğru VE Yanlış) = Doğru.|zor
-((3 + 4 = 7) VEYA (8 / 2 > 3)) VE (5 >= 6) işleminin sonucu nedir?|Yanlış/Y/False|(Doğru VEYA Doğru) VE Yanlış = Yanlış.|zor
-((2 * 5 < 9) VEYA (12 - 4 = 8)) VE (7 <= 7) işleminin sonucu nedir?|Doğru/D/True|(Yanlış VEYA Doğru) VE Doğru = Doğru.|zor
+((3 + 4 == 7) VEYA (8 / 2 > 3)) VE (5 >= 6) işleminin sonucu nedir?|Yanlış/Y/False|(Doğru VEYA Doğru) VE Yanlış = Yanlış.|zor
+((2 * 5 < 9) VEYA (12 - 4 == 8)) VE (7 <= 7) işleminin sonucu nedir?|Doğru/D/True|(Yanlış VEYA Doğru) VE Doğru = Doğru.|zor
 ((15 / 3 != 5) VEYA (3 * 3 >= 10)) VE (8 < 2) işleminin sonucu nedir?|Yanlış/Y/False|(Yanlış VEYA Yanlış) VE Yanlış = Yanlış.|zor
 ((7 - 2 <= 5) VEYA (4 + 6 < 9)) VE (6 != 1) işleminin sonucu nedir?|Doğru/D/True|(Doğru VEYA Yanlış) VE Doğru = Doğru.|zor
-(6 * 2 > 10) VEYA (DEĞİL (9 - 3 <= 6) VE (8 = 8)) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA (DEĞİL Doğru VE Doğru) = Doğru.|zor
+(6 * 2 > 10) VEYA (DEĞİL (9 - 3 <= 6) VE (8 == 8)) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA (DEĞİL Doğru VE Doğru) = Doğru.|zor
 (18 / 3 >= 7) VEYA (DEĞİL (2 + 3 != 4) VE (9 > 2)) işleminin sonucu nedir?|Yanlış/Y/False|Yanlış VEYA (DEĞİL Doğru VE Doğru) = Yanlış.|zor
-(5 + 4 < 8) VEYA (DEĞİL (16 / 4 = 5) VE (7 >= 3)) işleminin sonucu nedir?|Doğru/D/True|Yanlış VEYA (DEĞİL Yanlış VE Doğru) = Doğru.|zor
-(10 - 3 = 7) VEYA (DEĞİL (3 * 4 <= 11) VE (5 < 1)) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA (DEĞİL Yanlış VE Yanlış) = Doğru.|zor
+(5 + 4 < 8) VEYA (DEĞİL (16 / 4 == 5) VE (7 >= 3)) işleminin sonucu nedir?|Doğru/D/True|Yanlış VEYA (DEĞİL Yanlış VE Doğru) = Doğru.|zor
+(10 - 3 == 7) VEYA (DEĞİL (3 * 4 <= 11) VE (5 < 1)) işleminin sonucu nedir?|Doğru/D/True|Doğru VEYA (DEĞİL Yanlış VE Yanlış) = Doğru.|zor

@@ -83,3 +83,23 @@ def test_operators_are_written_as_in_python():
     units = Path(__file__).resolve().parent.parent / "pytest_pro" / "questions" / "units"
     for f in [*units.glob("*.psv"), *units.glob("*.py")]:
         assert not re.search("[≥≤≠÷×]", f.read_text(encoding="utf-8")), f.name
+
+
+def test_logic_questions_evaluate_to_their_answer_in_python():
+    """'... işleminin sonucu nedir?' sorularının ifadesi Python'da çalıştırılınca cevapla aynı sonucu verir."""
+    from pathlib import Path
+    psv = Path(__file__).resolve().parent.parent / "pytest_pro" / "questions" / "units" / "programlama.psv"
+    checked = 0
+    for line in psv.read_text(encoding="utf-8").splitlines():
+        text, answer, *_ = line.split("|") + ["", ""]
+        if not text.endswith(" işleminin sonucu nedir?"):
+            continue
+        expr = text[: -len(" işleminin sonucu nedir?")]
+        expr = expr.replace("Doğru", "True").replace("Yanlış", "False").replace("DEĞİL", " not ").replace("VEYA", " or ").replace("VE", " and ")
+        value = eval(expr, {"__builtins__": {}})
+        if answer.split("/")[0] in ("Doğru", "Yanlış"):
+            assert value is (answer.startswith("Doğru")), text
+        else:
+            assert value == float(answer), text
+        checked += 1
+    assert checked >= 40
