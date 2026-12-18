@@ -1,10 +1,8 @@
 ## Bu sürümde yenilikler
 
-- **Sınavı başlat düğmesi:** Öğretmen panelinde "Ayarları kaydet"in yanında. Ayarlar kaydedilmeden tıklanamaz; kayıttan sonra ayar değişirse yeniden kaydetmek gerekir.
-- **Konu bazında soru seçimi:** Her ünitenin altında "Konuları seç" listesi var. Örneğin 3. ünitede yalnız "Operatörler ve değişkenler" bırakılırsa sınav sadece operatör sorularından oluşur.
-- **48 yeni soru:** Programlama ünitesine aritmetik, karşılaştırma ve mantıksal (VE, VEYA, DEĞİL) işlem sonucu soran sorular eklendi (banka 464 soru).
-- **Tıklanabilir adresler:** Paneldeki sınav ve pratik adresleri tıklanınca yeni sekmede açılır.
-- **Sınav kapalı başlar:** İlk kurulumda sınav kapalıdır; öğretmen ayarları kaydedip "Sınavı başlat" der. Var olan kurulumların ayarları değişmez.
+- **Operatörler Python yazımıyla:** Sorularda büyük eşit `>=`, küçük eşit `<=`, eşit değil `!=`, bölme `/` ve çarpma `*` kullanılıyor (önceden ≥, ≤, ≠, ÷, × simgeleri vardı).
+- **Eşitlik karşılaştırması `==`:** Cevabı Doğru/Yanlış olan karşılaştırma sorularında eşitlik `==` ile yazılıyor (ör. `(3 + 4 == 7) VEYA (8 / 2 > 3)`). Değer atamaları (`A = 5`) `=` olarak kaldı.
+- **İndirme dosyalarında sürüm numarası:** Dosya adları artık sürümü gösteriyor (ör. `PGA-Test-Pro-1.4.1-Windows.exe`).
 
 ## İndirme
 
