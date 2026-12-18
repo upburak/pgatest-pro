@@ -100,17 +100,4 @@ jobs:
           name: PGA Test Pro ${{ env.SURUM }}
           target_commitish: ${{ github.sha }}
           files: dosyalar/*
-          body: |
-            ## İndirme
-            - **Windows:** `PGA-Test-Pro-Windows.exe` dosyasını indirip çift tıklayın.
-            - **Mac (M1/M2/M3/M4):** `PGA-Test-Pro-Mac-Apple-Silicon.dmg`
-            - **Mac (Intel):** `PGA-Test-Pro-Mac-Intel.dmg`
-              DMG'yi açın, uygulamayı Uygulamalar (Applications) klasörüne sürükleyin.
-
-            Python kurmanız gerekmez. Uygulama açılınca öğretmen paneli kendiliğinden gelir; terminal penceresi açılmaz.
-
-            ## İlk açılışta güvenlik uyarısı
-            Uygulama imzasız olduğu için sistem bir kez uyarır:
-            - **Windows:** "Windows bilgisayarınızı korudu" → **Ek bilgi** → **Yine de çalıştır**.
-            - **Mac:** Uygulama açılmazsa **Sistem Ayarları → Gizlilik ve Güvenlik** → en altta **Yine de Aç**.
-              Mac ağ bağlantılarına izin isterse **İzin Ver** deyin (öğrenciler bu sayede bağlanır).
+          body_path: SURUM_NOTLARI.md

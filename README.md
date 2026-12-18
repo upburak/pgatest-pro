@@ -18,8 +18,9 @@ Sonuç veritabanı, öğretmen şifresi ve kayıt dosyası (`pgatest-pro.log`) k
 ### Yeni sürüm yayınlama
 
 1. `pytest_pro/__init__.py` içindeki `__version__` numarasını artırın.
-2. GitHub'da **Actions → Sürüm (Windows ve Mac uygulaması) → Run workflow** düğmesine basın.
-3. Testler geçer, Windows ve Mac uygulamaları derlenip açılarak denenir, ardından Release kendiliğinden oluşur.
+2. `SURUM_NOTLARI.md` dosyasına bu sürümdeki yenilikleri yazın (Release açıklaması bu dosyadan alınır).
+3. GitHub'da **Actions → Sürüm (Windows ve Mac uygulaması) → Run workflow** düğmesine basın.
+4. Testler geçer, Windows ve Mac uygulamaları derlenip açılarak denenir, ardından Release kendiliğinden oluşur.
 
 ### Kaynaktan çalıştırma (geliştiriciler)
 
