@@ -4,7 +4,7 @@ from pytest_pro.questions import UNITS, catalog, grade, public_question
 
 
 def test_book_order_counts_and_grading():
-    assert [u["templates"] for u in catalog()] == [35, 140, 139, 75, 75]
+    assert [u["templates"] for u in catalog()] == [35, 140, 165, 75, 75]
     assert list(UNITS) == ["bilisim", "algoritma", "programlama", "test_etme", "ileri"]
     for unit in UNITS.values():
         assert len({g.name for g in unit.generators}) == len(unit.generators)
@@ -103,3 +103,18 @@ def test_logic_questions_evaluate_to_their_answer_in_python():
             assert value == float(answer), text
         checked += 1
     assert checked >= 40
+
+
+def test_logic_questions_accept_common_boolean_spellings():
+    """Mantık sorularında 1/true/t/T/doğru ve 0/false/f/F/yanlış biçimleri kabul edilir."""
+    checked = 0
+    for g in UNITS["programlama"].generators:
+        q = g()
+        if q["type"] != "short" or q["answer"] not in ("Doğru", "Yanlış"):
+            continue
+        right, wrong = (["1", "true", "TRUE", "t", "T", "doğru", "Doğru", "D"], ["0", "false", "f", "yanlış", "Y"]) \
+            if q["answer"] == "Doğru" else (["0", "false", "f", "F", "yanlış", "YANLIŞ", "Y"], ["1", "true", "t", "doğru"])
+        assert all(grade(q, a)[0] for a in right), q["text"]
+        assert not any(grade(q, a)[0] for a in wrong), q["text"]
+        checked += 1
+    assert checked == 52

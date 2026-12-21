@@ -43,11 +43,11 @@ Kaynak kitap MEB, *Bilişim Teknolojileri ve Yazılım — Programlamaya Giriş 
 |---|---|---:|
 | Bilişim Teknolojilerinin Programlamadaki Yeri | 12–39 | 35 |
 | Algoritma ile Problem Çözme ve Akış Diyagramı | 40–81 | 140 |
-| Programlamanın Temel Kavramları | 82–121 | 139 |
+| Programlamanın Temel Kavramları | 82–121 | 165 |
 | Algoritma ve Akış Diyagramını Test Etme | 122–161 | 75 |
 | İleri Düzey Algoritma Uygulamaları | 162–193 | 75 |
 
-Bankada **464 soru örneği** vardır. Bunların 215'i 43 algoritma ve problem türünün beşer sayısal varyasyonudur. 48 soru doğrudan aritmetik, karşılaştırma ve mantık işlemlerinin sonucunu sorar. Diğer 177 soru farklı kavram ve durumları ele alır. Algoritma yazma ve akış diyagramı çizme veya tamamlama için 24 uygulamalı görev vardır.
+Bankada **490 soru örneği** vardır. Bunların 215'i 43 algoritma ve problem türünün beşer sayısal varyasyonudur. 74 soru doğrudan aritmetik, karşılaştırma ve mantık işlemlerinin sonucunu sorar. Diğer 177 soru farklı kavram ve durumları ele alır. Algoritma yazma ve akış diyagramı çizme veya tamamlama için 24 uygulamalı görev vardır.
 
 Öğretmen sınav ayarlarından basit, orta, zor veya karma düzeyini seçebilir. Zorluk etiketleri kavram tanıma, uygulama ve çok adımlı akıl yürütme ölçütleriyle soru grubu bazında belirlenmiştir. Seçili ünitelerde veya türde yeterli soru yoksa ayarlar kaydedilmez. Karma sınavda mevcut düzeyler sırayla tercih edilir.
 

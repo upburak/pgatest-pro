@@ -1,8 +1,8 @@
 ## Bu sürümde yenilikler
 
-- **Operatörler Python yazımıyla:** Sorularda büyük eşit `>=`, küçük eşit `<=`, eşit değil `!=`, bölme `/` ve çarpma `*` kullanılıyor (önceden ≥, ≤, ≠, ÷, × simgeleri vardı).
-- **Eşitlik karşılaştırması `==`:** Cevabı Doğru/Yanlış olan karşılaştırma sorularında eşitlik `==` ile yazılıyor (ör. `(3 + 4 == 7) VEYA (8 / 2 > 3)`). Değer atamaları (`A = 5`) `=` olarak kaldı.
-- **İndirme dosyalarında sürüm numarası:** Dosya adları artık sürümü gösteriyor (ör. `PGA-Test-Pro-1.4.1-Windows.exe`).
+- **Daha zor işlem sonucu soruları:** Programlama ünitesine 26 yeni "işleminin sonucu nedir?" sorusu eklendi (zor düzey). İç içe parantezler, işlem önceliği (`*` `/` önce, `+` `-` sonra), soldan sağa bölme ve çarpma, `DEĞİL`, `VE`, `VEYA` önceliği ve dört koşullu mantık ifadeleri var. Her sorunun çözümü adım adım gösterilir.
+- **Kabul edilen Doğru/Yanlış yazımları genişledi:** Mantık sorularında Doğru için `1`, `true`, `t`, `T`, `doğru`, Yanlış için `0`, `false`, `f`, `F`, `yanlış` yazılabilir. Büyük/küçük harf ve Türkçe karakter farkı önemsenmez. `D`/`Y` de geçerlidir.
+- **Soru sayısı:** Programlama ünitesi 165, toplam soru bankası 490 soru oldu.
 
 ## İndirme
 

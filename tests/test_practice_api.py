@@ -20,7 +20,7 @@ def test_practice_answers(client, app):
 def test_practice_catalog(client):
     client.put("/api/settings", json={"practice_open": True}, headers=TEACHER)
     units = client.get("/api/practice/units").get_json()
-    assert [u["templates"] for u in units] == [35, 116, 139, 75, 75]
+    assert [u["templates"] for u in units] == [35, 116, 165, 75, 75]
     avoid = [g.name for g in UNITS["ileri"].generators]
     assert client.post("/api/practice/next", json={"unit": "ileri", "avoid": avoid}).status_code == 200
     assert client.post("/api/practice/next", json={"unit": "bilisim", "gen": "algoritma.soru_01"}).status_code == 400
