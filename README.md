@@ -4,7 +4,7 @@
 
 ## Kurulum
 
-Python gerekmez. GitHub'daki **Releases** bölümünden işletim sisteminize uygun dosyayı indirin. Dosya adında sürüm numarası yazar (ör. `PGA-Test-Pro-1.5.0-Windows.exe`):
+Python gerekmez. GitHub'daki **Releases** bölümünden işletim sisteminize uygun dosyayı indirin. Dosya adında sürüm numarası yazar (ör. `PGA-Test-Pro-1.6.0-Windows.exe`):
 
 - **Windows:** `PGA-Test-Pro-<sürüm>-Windows.exe` — çift tıklayın.
 - **Mac (M1/M2/M3/M4):** `PGA-Test-Pro-<sürüm>-Mac-Apple-Silicon.dmg`, **Mac (Intel):** `PGA-Test-Pro-<sürüm>-Mac-Intel.dmg` — DMG'yi açıp uygulamayı Uygulamalar klasörüne sürükleyin.

@@ -133,6 +133,7 @@
     $('btn-hint').classList.toggle('hidden', !hasHint);
     $('btn-hint').disabled = false;
     $('btn-check').disabled = false;
+    window.scrollTo(0, 0); // yeni soru ekranın üstünde, görünür başlasın
   }
 
   async function showHint() {

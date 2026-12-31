@@ -140,6 +140,7 @@
     $('btn-next').textContent = last ? 'Gönder' : 'Sonraki';
     $('btn-next').className = 'btn ' + (last ? 'primary' : 'dark');
     renderNav();
+    window.scrollTo(0, 0); // cevap kutusuna odaklanmak sayfayı kaydırabilir; soru hep görünür kalsın
   }
 
   function go(delta) {

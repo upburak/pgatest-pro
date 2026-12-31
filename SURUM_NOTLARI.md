@@ -1,8 +1,8 @@
 ## Bu sürümde yenilikler
 
-- **Daha zor işlem sonucu soruları:** Programlama ünitesine 26 yeni "işleminin sonucu nedir?" sorusu eklendi (zor düzey). İç içe parantezler, işlem önceliği (`*` `/` önce, `+` `-` sonra), soldan sağa bölme ve çarpma, `DEĞİL`, `VE`, `VEYA` önceliği ve dört koşullu mantık ifadeleri var. Her sorunun çözümü adım adım gösterilir.
-- **Kabul edilen Doğru/Yanlış yazımları genişledi:** Mantık sorularında Doğru için `1`, `true`, `t`, `T`, `doğru`, Yanlış için `0`, `false`, `f`, `F`, `yanlış` yazılabilir. Büyük/küçük harf ve Türkçe karakter farkı önemsenmez. `D`/`Y` de geçerlidir.
-- **Soru sayısı:** Programlama ünitesi 165, toplam soru bankası 490 soru oldu.
+- **Kalan, tam bölme ve üs alma soruları:** "Operatörler ve değişkenler" konusuna `%`, `//` ve `**` için 32 yeni soru eklendi (9 basit, 12 orta, 11 zor). İşlem sonucu, Doğru/Yanlış, günlük hayat problemi ve adım adım izlenen algoritma soruları var. Her sorunun çözümü gösterilir.
+- **Yeni soru artık hep görünür:** Uzun sınavlarda "Sonraki" düğmesine basınca soru ekranın üstünde, görünmeyen kısımda kalıyordu. Soru değişince sayfa artık başa döner. Pratik ekranında da aynı düzeltme yapıldı.
+- **Soru sayısı:** Programlama ünitesi 197, toplam soru bankası 522 soru oldu.
 
 ## İndirme
 
