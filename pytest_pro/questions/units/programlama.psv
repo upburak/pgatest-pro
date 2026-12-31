@@ -209,3 +209,37 @@ DEĞİL (DEĞİL (4 * 3 == 12)) işleminin sonucu nedir?|Doğru/D/True/T/1|DEĞ�
 DEĞİL (DEĞİL (6 / 3 > 2)) işleminin sonucu nedir?|Yanlış/Y/False/F/0|DEĞİL (DEĞİL Yanlış) = DEĞİL Doğru = Yanlış.|zor
 ((2 * 4 > 9) VEYA (15 / 3 == 5)) VE ((7 - 7 == 1) VEYA (6 + 2 * 3 == 12)) işleminin sonucu nedir?|Doğru/D/True/T/1|(Yanlış VEYA Doğru) VE (Yanlış VEYA Doğru) = Doğru VE Doğru = Doğru.|zor
 ((3 + 5 == 8) VE (9 / 3 > 3)) VEYA ((4 * 4 != 16) VE (2 + 2 <= 4)) işleminin sonucu nedir?|Yanlış/Y/False/F/0|(Doğru VE Yanlış) VEYA (Yanlış VE Doğru) = Yanlış VEYA Yanlış = Yanlış.|zor
+
+# Operatörler ve değişkenler · 84–90
+17 % 5 işleminin sonucu nedir?|2|% kalanı bulur: 17 içinde 5 üç kez vardır (15), kalan 2'dir.|basit
+20 % 4 işleminin sonucu nedir?|0|20, 4'e tam bölünür; kalan 0'dır.|basit
+17 // 5 işleminin sonucu nedir?|3|// tam bölmedir: 17 / 5 = 3.4, tam kısmı 3'tür.|basit
+20 // 6 işleminin sonucu nedir?|3|20 içinde 6 üç kez vardır (18); bölümün tam kısmı 3'tür.|basit
+2 ** 3 işleminin sonucu nedir?|8|** üs almadır: 2 * 2 * 2 = 8.|basit
+5 ** 2 işleminin sonucu nedir?|25|** üs almadır: 5 * 5 = 25.|basit
+Programlamada % operatörü, bir bölme işleminin nesini bulur?|kalan/kalanı/kalanını/kalan bulma/mod|% operatörü bölme işleminin kalanını verir: 9 % 4 = 1.|basit
+Pozitif sayılarda // operatörü, bölme sonucunun ondalık kısmını atar.|D|7 / 2 = 3.5 iken 7 // 2 = 3 olur.|basit
+2 ** 3 ile 3 ** 2 aynı sonucu verir.|Y|2 ** 3 = 8, 3 ** 2 = 9.|basit
+19 // 4 + 19 % 4 işleminin sonucu nedir?|7|19 // 4 + 19 % 4 = 4 + 3 = 7.|orta
+3 * 2 ** 3 işleminin sonucu nedir?|24|Üs alma çarpmadan önce yapılır: 3 * 2 ** 3 = 3 * 8 = 24.|orta
+(3 * 2) ** 2 işleminin sonucu nedir?|36|Önce parantez yapılır: (3 * 2) ** 2 = 6 ** 2 = 36.|orta
+10 + 14 % 4 işleminin sonucu nedir?|12|% işlemi toplamadan önce yapılır: 10 + 14 % 4 = 10 + 2 = 12.|orta
+3 ** 2 - 2 ** 3 işleminin sonucu nedir?|1|3 ** 2 - 2 ** 3 = 9 - 8 = 1.|orta
+(15 % 2 == 1) VE (15 % 3 == 0) işleminin sonucu nedir?|Doğru/D/True/T/1|15 % 2 = 1 ve 15 % 3 = 0: Doğru VE Doğru = Doğru.|orta
+(2 ** 4 == 16) VE (20 // 3 == 7) işleminin sonucu nedir?|Yanlış/Y/False/F/0|2 ** 4 = 16 ama 20 // 3 = 6: Doğru VE Yanlış = Yanlış.|orta
+7 / 2 ile 7 // 2 aynı sonucu verir.|Y|7 / 2 = 3.5, 7 // 2 = 3.|orta
+Pozitif bir tam sayının son basamağı, sayı % 10 işlemiyle bulunur.|D|10'a bölümden kalan son basamaktır: 358 % 10 = 8.|orta
+200 saniye kaç tam dakika eder? (200 // 60)|3|60 * 3 = 180, 60 * 4 = 240 olduğundan 200 // 60 = 3.|orta
+47 yumurta altışarlı kolilere yerleştirilirse kaç yumurta artar? (47 % 6)|5|6 * 7 = 42, 47 - 42 = 5 olduğundan 47 % 6 = 5.|orta
+1. Başla  2. Sayı = 58  3. Sayı = Sayı // 10  4. Sayıyı yaz  5. Bitir. Çıktı nedir?|5|58 // 10 = 5; son basamak atılır.|orta
+3 ** 2 ** 2 işleminin sonucu nedir?|81|Üs alma sağdan sola yapılır: 3 ** 2 ** 2 = 3 ** 4 = 81.|zor
+60 - 5 * 2 ** 3 // 4 işleminin sonucu nedir?|50|60 - 5 * 2 ** 3 // 4 = 60 - 5 * 8 // 4 = 60 - 40 // 4 = 60 - 10 = 50.|zor
+(38 % 7 + 2) ** 2 // 5 işleminin sonucu nedir?|5|(38 % 7 + 2) ** 2 // 5 = (3 + 2) ** 2 // 5 = 25 // 5 = 5.|zor
+90 // 7 % 5 * 4 işleminin sonucu nedir?|8|Soldan sağa yapılır: 90 // 7 % 5 * 4 = 12 % 5 * 4 = 2 * 4 = 8.|zor
+(14 - 3 * 4) ** 4 % 7 işleminin sonucu nedir?|2|(14 - 3 * 4) ** 4 % 7 = 2 ** 4 % 7 = 16 % 7 = 2.|zor
+2 ** 5 - 3 ** 2 * 3 + 17 % 4 işleminin sonucu nedir?|6|2 ** 5 - 3 ** 2 * 3 + 17 % 4 = 32 - 27 + 1 = 6.|zor
+DEĞİL (13 % 4 == 1) VEYA (2 ** 3 < 3 ** 2) işleminin sonucu nedir?|Doğru/D/True/T/1|(DEĞİL Doğru) VEYA (8 < 9) = Yanlış VEYA Doğru = Doğru.|zor
+(25 // 4 * 4 + 25 % 4 == 25) VE DEĞİL (5 ** 2 != 25) işleminin sonucu nedir?|Doğru/D/True/T/1|(24 + 1 == 25) VE (DEĞİL Yanlış) = Doğru VE Doğru = Doğru.|zor
+(18 % 5 > 3) VEYA (18 // 5 == 3) VE (2 ** 3 == 6) işleminin sonucu nedir?|Yanlış/Y/False/F/0|VE önce işlenir: Yanlış VEYA (Doğru VE Yanlış) = Yanlış VEYA Yanlış = Yanlış.|zor
+1. Başla  2. Sayı = 264, T = 0  3. T = T + Sayı % 10  4. Sayı = Sayı // 10  5. Sayı > 0 ise 3. adıma git  6. T'yi yaz  7. Bitir. Çıktı nedir?|12|Basamaklar toplanır: 4 + 6 + 2 = 12.|zor
+1. Başla  2. X = 2, i = 1  3. X = X ** 2  4. i = i + 1  5. i <= 3 ise 3. adıma git  6. X'i yaz  7. Bitir. Çıktı nedir?|256|X sırasıyla 4, 16 ve 256 olur.|zor

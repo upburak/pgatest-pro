@@ -4,7 +4,7 @@ from pytest_pro.questions import UNITS, catalog, grade, public_question
 
 
 def test_book_order_counts_and_grading():
-    assert [u["templates"] for u in catalog()] == [35, 140, 165, 75, 75]
+    assert [u["templates"] for u in catalog()] == [35, 140, 197, 75, 75]
     assert list(UNITS) == ["bilisim", "algoritma", "programlama", "test_etme", "ileri"]
     for unit in UNITS.values():
         assert len({g.name for g in unit.generators}) == len(unit.generators)
@@ -117,4 +117,13 @@ def test_logic_questions_accept_common_boolean_spellings():
         assert all(grade(q, a)[0] for a in right), q["text"]
         assert not any(grade(q, a)[0] for a in wrong), q["text"]
         checked += 1
-    assert checked == 52
+    assert checked == 57
+
+
+def test_bank_asks_modulo_floor_division_and_power():
+    """Kalan (%), tam bölme (//) ve üs alma (**) her zorluk düzeyinde sorulur."""
+    items = [(g.func.difficulty, g()["text"]) for g in UNITS["programlama"].generators
+             if g.topic == "Operatörler ve değişkenler · 84–90"]
+    for op in ("%", "//", "**"):
+        for level in ("basit", "orta", "zor"):
+            assert any(d == level and f" {op} " in t for d, t in items), (op, level)
